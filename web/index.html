@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 <p><b>Tendencia:</b> compara la demanda con las semanas anteriores; 50 es estable. Necesita 4 semanas de datos.</p>
 <p><b>Facilidad con IA:</b> valoración editorial fija, no una medición.</p>
 <p><b>Indicios de IA:</b> estimación según título, descripción y etiquetas. Muchos vídeos con IA no lo dicen, así que la cifra real puede ser mayor.</p>
-<p>Los criterios sin datos no puntúan y su peso se reparte entre los demás. Es una muestra de resultados de búsqueda, no todo YouTube.</p>
+<p>Los criterios sin datos no puntúan y su peso se reparte entre los demás. Es una muestra de resultados de búsqueda, no todo YouTube: el buscador enseña sobre todo vídeos que ya funcionan, así que las notas sirven para comparar nichos, no para calcular tus probabilidades de éxito.</p>
 </details>
 </div>
 <p class="sub" style="margin-top:32px">Las notas son cálculos propios a partir de datos públicos de YouTube. Este sitio no está afiliado a YouTube.</p>
@@ -111,7 +111,7 @@ else{
   const d=new Date(informe.fecha+'T12:00:00');
   $('fecha').textContent=`Actualizado el ${d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})} · ${num(informe.videos)} vídeos analizados`;
   if(informe.demo)aviso('Datos inventados para probar la página. No sirven para decidir.');
-  if((Date.now()-d)/864e5>10)aviso('Este informe tiene más de 10 días: el último escaneo automático no ha terminado bien.');
+  if((Date.now()-d)/864e5>10)aviso('Este informe tiene más de 10 días: puede estar desfasado.');
   if(informe.semanas<4)aviso(`Escaneo ${informe.semanas} de 4: aún no hay histórico suficiente para medir tendencias.`);
   for(const t of new Set(informe.nichos.map(n=>n.tema)))$('tema').append(h('option',{value:t},t));
   const x=informe.exploracion;

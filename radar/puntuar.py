@@ -135,9 +135,10 @@ def nota_oportunidad(videos):
     pequenos = [v for v in videos if v["subs"] and v["subs"] <= 100000]
     if len(pequenos) < MINIMO:
         return None
-    # Suavizado: con pocos vídeos la nota se acerca al centro. Un 50 % de éxitos ya es un 100.
-    proporcion = (sum(map(destaca, pequenos)) + 1) / (len(pequenos) + 4)
-    return min(100, proporcion * 200)
+    # Suavizado: con pocos vídeos la nota se acerca al centro. Sin tope intermedio, para
+    # que se distingan los nichos: el buscador ya enseña sobre todo vídeos que han funcionado.
+    proporcion = (sum(map(destaca, pequenos)) + 1) / (len(pequenos) + 2)
+    return proporcion * 100
 
 
 def nota_hueco(es, en, formato):

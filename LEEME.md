@@ -4,6 +4,15 @@ Analiza vídeos recientes de YouTube, puntúa nichos y publica una web.
 
 **Los escaneos automáticos y Apify están desactivados.** GitHub solo publica la web.
 
+## Hacer un escaneo nuevo
+Se hace en el Mac con yt-dlp, dentro de una zona aislada, sin cuentas ni descargas de vídeo. Unos 300 vídeos tardan hora y media.
+1. `python3 -m radar.recoger_local --maximo 300 --largos 10 --shorts 10`
+2. `python3 -m radar.puntuar`
+3. Guarda los cambios en GitHub y republica la web.
+
+Si aparece "PARADA", YouTube ha frenado las peticiones: no insistas ese día.
+Lo más fácil es pedírselo a Claude. Las ideas de vídeo están en `config/ideas.json`.
+
 ## Republicar la web
 En GitHub: **Actions** → **Radar de nichos** → **Run workflow**. No escanea ni gasta.
 
