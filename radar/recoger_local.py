@@ -13,7 +13,7 @@ import subprocess
 import time
 import urllib.parse
 
-from radar.comun import guardar, leer, ruta
+from radar.comun import guardar, leer, lista_nichos, ruta
 
 YTDLP = os.path.expanduser("~/.local/share/radar-ytdlp/ytdlp.sh")
 PAUSA = (8, 13)          # segundos entre peticiones: por debajo de ~300 vídeos por hora
@@ -82,20 +82,25 @@ def main():
     a.add_argument("--maximo", type=int, default=300)
     a.add_argument("--largos", type=int, default=5)
     a.add_argument("--shorts", type=int, default=4)
+    a.add_argument("--continuar", action="store_true", help="suma a los datos de ayer si se pasa de medianoche")
+    a.add_argument("--exploracion", action="store_true", help="incluye los temas de exploración (vídeo largo)")
     a = a.parse_args()
     config = leer(ruta("config", "nichos.json"))
     hoy = dt.date.today().isoformat()
     p_cola, p_bruto = ruta("datos", "bruto_cola.json"), ruta("datos", "bruto.json")
     cola = leer(p_cola, {})
-    if cola.get("fecha") != hoy:
+    if cola.get("fecha") != hoy and not (a.continuar and cola):
         cola = {"fecha": hoy, "listas": {}, "vistos": []}
         guardar(p_bruto, [])
     bruto = leer(p_bruto, [])
+    todos = lista_nichos(config, leer(ruta("datos", "exploracion.json"), {})) if a.exploracion else config["nichos"]
     fallos = nuevos = 0
     try:
         for formato in ("largo", "short"):
-            for n in config["nichos"]:
+            for n in todos:
                 for idioma in ("es", "en"):
+                    if not n.get(idioma if formato == "largo" else "etiqueta_" + idioma):
+                        continue
                     clave = "|".join((n["id"], idioma, formato))
                     if clave not in cola["listas"]:
                         cola["listas"][clave] = buscar(n, idioma, formato, config["visitas_minimas"])
@@ -111,8 +116,8 @@ def main():
                     cola["ampliadas"].append(clave)
                     guardar(p_cola, cola)
                     print("ampliada %s: %d" % (clave, len(lista)), flush=True)
-        nichos = {n["id"]: n for n in config["nichos"]}
-        listas = {tuple(k.split("|")): v for k, v in cola["listas"].items()}
+        nichos = {n["id"]: n for n in todos}
+        listas = {tuple(k.split("|")): v for k, v in cola["listas"].items() if k.split("|")[0] in nichos}
         for vid, nid, idioma, formato in turnos(listas, {"largo": a.largos, "short": a.shorts}):
             marca = "|".join((vid, nid, idioma))
             if marca in cola["vistos"]:
