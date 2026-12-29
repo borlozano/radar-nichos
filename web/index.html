@@ -47,13 +47,15 @@ ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(
 <label>Formato<select id="formato"><option value="largo">Vídeo largo</option><option value="short">Shorts</option></select></label>
 <label>Tema<select id="tema"><option value="">Todos</option></select></label>
 <label>Idioma de los datos<select id="idioma"><option value="">Español e inglés</option><option value="es">Español</option><option value="en">Inglés</option></select></label>
-<label>Ordenar por<select id="orden"><option value="total">Nota total</option><option value="demanda">Demanda</option><option value="oportunidad">Canales pequeños</option><option value="hueco">Hueco en español</option><option value="tendencia">Tendencia</option></select></label>
+<label>Ordenar por<select id="orden"><option value="total">Nota total</option><option value="demanda">Demanda</option><option value="oportunidad">Canales pequeños</option><option value="ingresos">Potencial de ingresos</option><option value="hueco">Hueco en español</option><option value="tendencia">Tendencia</option></select></label>
 </div>
+<p class="nota" id="notaShorts" hidden>Desde el 1 de febrero de 2027, los Shorts solo reparten ingresos por anuncios a canales con 10 millones de visitas válidas en 90 días. Úsalos para darte a conocer, no como fuente principal de ingresos.</p>
 <div id="lista"></div>
 <p class="sub" id="explora" style="margin-top:16px"></p>
 <details class="ayuda"><summary>Cómo leer las notas</summary>
 <p><b>Demanda:</b> visitas por día del vídeo típico, no del más viral. El español pesa un 60 % y el inglés un 40 %.</p>
 <p><b>Canales pequeños:</b> con qué frecuencia un canal de hasta 100.000 suscriptores consigue más visitas que suscriptores tiene.</p>
+<p><b>Potencial de ingresos:</b> estimación editorial según lo que suelen pagar los anuncios en cada tema y el riesgo de que YouTube los limite. No es una previsión de lo que ganarás.</p>
 <p><b>Hueco en español:</b> alto si el tema funciona en inglés y en español hay pocos vídeos fuertes.</p>
 <p><b>Tendencia:</b> compara la demanda con las semanas anteriores; 50 es estable. Necesita 4 semanas de datos.</p>
 <p><b>Facilidad con IA:</b> valoración editorial fija, no una medición.</p>
@@ -70,7 +72,7 @@ const $=id=>document.getElementById(id);
 const h=(t,p={},...hijos)=>{const e=document.createElement(t);for(const k in p)k==='style'?e.style.cssText=p[k]:k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...hijos.filter(x=>x!=null&&x!==false));return e};
 const num=n=>new Intl.NumberFormat('es',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n);
 const barra=v=>h('span',{className:'pista'},h('i',{style:`width:${v??0}%`}));
-const CRIT=[['demanda','Demanda'],['oportunidad','Canales pequeños'],['hueco','Hueco en español'],['tendencia','Tendencia'],['facilidad','Facilidad con IA']];
+const CRIT=[['demanda','Demanda'],['oportunidad','Canales pequeños'],['ingresos','Potencial de ingresos'],['hueco','Hueco en español'],['tendencia','Tendencia'],['facilidad','Facilidad con IA']];
 const aviso=t=>$('avisos').append(h('p',{className:'nota'},t));
 
 function cambio(n){
@@ -101,6 +103,7 @@ function pintar(){
   const f=$('formato').value,t=$('tema').value,i=$('idioma').value,o=$('orden').value;
   const val=n=>o==='total'?n.total:o==='demanda'&&i?n['demanda_'+i]:n.notas[o];
   const l=informe.nichos.filter(n=>n.formato===f&&(!t||n.tema===t)&&(!i||n['n_'+i]>0)).sort((a,b)=>(val(b)??-1)-(val(a)??-1)||(b.total??-1)-(a.total??-1));
+  $('notaShorts').hidden=f!=='short';
   $('lista').replaceChildren(...(l.length?l.map(n=>ficha(n,i)):[h('p',{className:'sub',style:'padding:16px;margin:0'},'Ningún nicho cumple estos filtros.')]));
 }
 if(!informe){aviso('Todavía no hay ningún escaneo completo. El informe aparecerá aquí después del primero.')}

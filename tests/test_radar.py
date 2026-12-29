@@ -7,8 +7,8 @@ from radar.comun import leer, lista_nichos, ruta
 from radar.generar_web import generar
 
 AHORA = dt.datetime(2027, 1, 4, tzinfo=dt.timezone.utc)
-PESOS = {"demanda": 30, "oportunidad": 25, "hueco": 20, "tendencia": 15, "facilidad": 10}
-NICHO = {"id": "roma", "nombre": "Roma", "tema": "Historia", "es": "imperio romano", "en": "roman empire", "facilidad_ia": 3}
+PESOS = {"demanda": 25, "oportunidad": 20, "ingresos": 20, "hueco": 15, "tendencia": 10, "facilidad": 10}
+NICHO = {"id": "roma", "nombre": "Roma", "tema": "Historia", "es": "imperio romano", "en": "roman empire", "facilidad_ia": 3, "ingresos": 3}
 
 
 def video(i, idioma="es", visitas=5000, subs=1000, tipo="video", dias=10, **extra):
@@ -95,7 +95,7 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(len(c["nichos"]), len({n["id"] for n in c["nichos"]}))
         n = lista_nichos(c, {})
         self.assertEqual(len(n), 20)
-        self.assertTrue(all(x["etiqueta_es"] and x["etiqueta_en"] for x in c["nichos"]))
+        self.assertTrue(all(x["etiqueta_es"] and x["etiqueta_en"] and 1 <= x["ingresos"] <= 5 for x in c["nichos"]))
 
     def test_portugues_con_titulo_traducido(self):
         v, d = p.limpiar([video(1, title="Historia completa de Roma", hashtags=["história", "império romano"])], [NICHO], AHORA, 45)

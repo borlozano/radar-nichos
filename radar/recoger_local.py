@@ -73,7 +73,7 @@ def ficha(d, busqueda):
     return {"id": d.get("id"), "title": d.get("title"), "viewCount": d.get("view_count"), "date": fecha,
             "type": "stream" if vivo else "shorts" if d.get("media_type") == "short" else "video",
             "input": busqueda, "numberOfSubscribers": d.get("channel_follower_count"),
-            "channelName": d.get("channel"), "text": (d.get("description") or "")[:1500],
+            "channelName": d.get("channel"), "duration": d.get("duration"), "text": (d.get("description") or "")[:1500],
             "hashtags": (d.get("tags") or [])[:40]}
 
 

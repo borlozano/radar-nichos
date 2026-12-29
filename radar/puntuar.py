@@ -184,7 +184,7 @@ def puntuar(videos, nichos, pesos, historico):
                        if s["demanda"].get(n["id"], {}).get(formato) is not None]
             notas = {"demanda": demanda, "oportunidad": nota_oportunidad(todos),
                      "hueco": nota_hueco(es, en, formato), "tendencia": nota_tendencia(demanda, previas),
-                     "facilidad": (n["facilidad_ia"] - 1) * 25}
+                     "facilidad": (n["facilidad_ia"] - 1) * 25, "ingresos": (n["ingresos"] - 1) * 25}
             total = None
             if demanda is not None:
                 validas = {k: x for k, x in notas.items() if x is not None}

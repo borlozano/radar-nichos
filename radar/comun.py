@@ -48,5 +48,5 @@ def lista_nichos(config, estado):
     nichos = list(config["nichos"])
     for e in exploracion_activa(config, estado):
         nichos.append({"id": e["id"], "nombre": e["termino"].capitalize(), "tema": "Exploración",
-                       e["idioma"]: e["termino"], "facilidad_ia": 3, "exploracion": True})
+                       e["idioma"]: e["termino"], "facilidad_ia": 3, "ingresos": 3, "exploracion": True})
     return nichos
