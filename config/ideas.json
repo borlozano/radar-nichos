@@ -1,6 +1,7 @@
 {
   "que-pasaria-si": {
     "largo": [
+      "Tu vida si hubieras nacido en 1348, el año de la peste: en segunda persona, de la infancia a la vejez, señalando qué está documentado y qué es reconstrucción.",
       "¿Qué pasaría si la Luna desapareciera esta noche? Primera hora, primer año y primer millón de años, separando lo demostrado de lo que es especulación.",
       "¿Qué pasaría si Internet se apagara durante 30 días? Cuenta la crisis por capas: pagos, comida, hospitales y energía.",
       "¿Y si el Imperio romano hubiera tenido máquina de vapor? Parte de la eolípila de Herón y explica qué faltaba para una revolución industrial."
@@ -23,6 +24,7 @@
   },
   "espacio": {
     "largo": [
+      "Por qué las distancias del espacio nos dejan solos: del viaje a la Luna a la estrella más cercana, con una misma escala que se entienda.",
       "Viaje de la Tierra al borde del universo observable: en cada parada, qué sabemos, cómo lo sabemos y qué falta por saber.",
       "¿Qué quedará de las Voyager dentro de un millón de años? La historia de una nave que nos sobrevivirá.",
       "Cinco titulares sobre el telescopio James Webb, revisados: qué decía la noticia y qué decía el estudio."
@@ -34,6 +36,7 @@
   },
   "edad-media": {
     "largo": [
+      "Tu vida si nacieras campesino en la Castilla del siglo XIII: las decisiones que tomarías y las que otros tomarían por ti.",
       "24 horas en una aldea medieval en pleno invierno: un día completo, de la primera luz a la última brasa, con las fuentes en pantalla.",
       "¿Qué pasaba al cerrar las puertas de la ciudad? La noche medieval en Castilla: guardias, tabernas, incendios y miedo.",
       "Cuánto costaba vivir en la Edad Media: sueldo, pan, ropa e impuestos de una familia, explicado con cuentas sencillas."
@@ -67,6 +70,7 @@
   },
   "imperio-romano": {
     "largo": [
+      "Un paseo por la Roma del siglo II: qué verías, olerías y pagarías desde que cruzas la puerta hasta que anochece.",
       "Un día en la Roma de los pobres: vivir en una ínsula sin cocina, con ruido e incendios.",
       "El centurión: quién mandaba de verdad en la legión, contado a través de un ascenso y un castigo.",
       "Bizancio, la Roma que siguió mil años más: por qué nos la saltamos en el colegio."
@@ -108,5 +112,24 @@
       "Un misterio, dos teorías y la prueba que falla en cada una.",
       "El detalle inventado que todos repiten sobre un caso famoso."
     ]
+  },
+  "antiguo-egipto": {
+    "largo": [
+      "Tu vida si trabajaras en las tumbas del Valle de los Reyes: casa, sueldo, comida y conflictos en el poblado de Deir el-Medina.",
+      "La primera huelga documentada: por qué los artesanos de Ramsés III dejaron de trabajar.",
+      "Tres mentiras del cine sobre el antiguo Egipto y las pruebas que las desmontan."
+    ],
+    "short": [
+      "Qué comía un obrero egipcio, plato a plato.",
+      "Un objeto egipcio que parece moderno y para qué servía de verdad."
+    ]
+  },
+  "exp-how-ancient-people-lived": {
+    "largo": [
+      "¿Qué hacían los humanos prehistóricos cuando caía la noche? Fuego, sueño, miedo e historias, y cómo lo saben los arqueólogos.",
+      "¿Existía la intimidad antes de las puertas? De las cuevas a las casas romanas.",
+      "Un invierno en la prehistoria: comida, ropa y enfermedades, distinguiendo pruebas de suposiciones."
+    ],
+    "short": []
   }
 }

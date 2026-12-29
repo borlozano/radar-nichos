@@ -1,0 +1,48 @@
+{
+ "semana": 1,
+ "activos": [
+  {
+   "id": "exp-ancient-humans",
+   "termino": "ancient humans",
+   "idioma": "en",
+   "semanas": 0
+  },
+  {
+   "id": "exp-deep-sea",
+   "termino": "deep sea",
+   "idioma": "en",
+   "semanas": 0
+  },
+  {
+   "id": "exp-comportamiento-humano",
+   "termino": "comportamiento humano",
+   "idioma": "es",
+   "semanas": 0
+  },
+  {
+   "id": "exp-antigua-roma",
+   "termino": "antigua roma",
+   "idioma": "es",
+   "semanas": 0
+  }
+ ],
+ "entran": [
+  "ancient humans",
+  "deep sea",
+  "comportamiento humano",
+  "antigua roma"
+ ],
+ "salen": [
+  "mitologia griega historia",
+  "megaprojects engineering",
+  "how ancient people lived",
+  "inventos olvidados"
+ ],
+ "probados": {
+  "exp-mitologia-griega-historia": 1,
+  "exp-inventos-olvidados": 1,
+  "exp-how-ancient-people-lived": 1,
+  "exp-megaprojects-engineering": 1
+ },
+ "fecha": "2026-12-29"
+}

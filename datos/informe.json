@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-29",
  "semanas": 1,
- "videos": 466,
+ "videos": 860,
  "pesos": {
   "demanda": 25,
   "oportunidad": 20,
@@ -24,20 +24,20 @@
    },
    "total": 64,
    "notas": {
-    "demanda": 77.1,
-    "oportunidad": 53.3,
-    "hueco": 36.1,
+    "demanda": 71.2,
+    "oportunidad": 57.1,
+    "hueco": 42.0,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 74.4,
-   "demanda_en": 81.2,
-   "mediana_dia": 5933,
-   "n_es": 9,
-   "n_en": 10,
+   "demanda_es": 68.9,
+   "demanda_en": 74.6,
+   "mediana_dia": 5603,
+   "n_es": 16,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 5,
+   "pct_ia": 3,
    "ejemplos": [
     {
      "id": "Vk78JbEVfr4",
@@ -47,6 +47,17 @@
      "subs": 456,
      "dias": 10,
      "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "Cl32I1msrnY",
+     "titulo": "El asedio de Masada: la conquista romana de una fortaleza inexpugnable",
+     "canal": "Narradorro01",
+     "visitas": 79732,
+     "subs": 407,
+     "dias": 3,
+     "idioma": "es",
      "ia": false,
      "destaca": true
     },
@@ -62,46 +73,35 @@
      "destaca": true
     },
     {
-     "id": "a-GOjOlUA5E",
-     "titulo": "Imperio bizantino: la última Roma que sobrevivió mil años",
-     "canal": "ALMENA",
-     "visitas": 198404,
-     "subs": 231,
-     "dias": 22,
+     "id": "KmrwYrLsEpU",
+     "titulo": "¿Por qué era un INFIERNO ser esclavo de una mujer rica en la Antigua Roma?",
+     "canal": "DocuAntiguo",
+     "visitas": 37989,
+     "subs": 223,
+     "dias": 2,
      "idioma": "es",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "HFYGUL5iJvs",
-     "titulo": "¿Por qué cayó el Imperio romano? 5 expertos responden",
-     "canal": "El Pasado En Debate",
-     "visitas": 88845,
-     "subs": 672,
-     "dias": 15,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "43BROl9q_hI",
-     "titulo": "The BRUTAL Men Who Actually Ran Rome's Legions | Full History of the Roman Centurion",
-     "canal": "TimeWarp Cities",
-     "visitas": 87576,
-     "subs": 705,
-     "dias": 27,
+     "id": "DE23N62DoOo",
+     "titulo": "The Entire History Of Rome: 2,200 Years From Village To Empire (Full Documentary)",
+     "canal": "History's Mysteries",
+     "visitas": 493324,
+     "subs": 662,
+     "dias": 31,
      "idioma": "en",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "FfUYh9xiIfM",
-     "titulo": "La Historia Completa del Imperio Romano: Cómo Nació, Dominó el Mundo y Cayó | Documental",
-     "canal": "Pergaminos del Desierto",
-     "visitas": 22631,
-     "subs": 1330,
-     "dias": 31,
-     "idioma": "es",
+     "id": "s6MGpywPUms",
+     "titulo": "The Roman Garrisons That REFUSED to Fall | 12 Last Stands of the Roman Empire",
+     "canal": "TimeWarp Cities",
+     "visitas": 137795,
+     "subs": 705,
+     "dias": 9,
+     "idioma": "en",
      "ia": false,
      "destaca": true
     }
@@ -118,23 +118,56 @@
     "es": "historia del imperio romano",
     "en": "roman empire history"
    },
-   "total": 59,
+   "total": 61,
    "notas": {
-    "demanda": 29.0,
-    "oportunidad": 94.1,
-    "hueco": 30.7,
+    "demanda": 33.0,
+    "oportunidad": 90.0,
+    "hueco": 38.3,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 24.9,
-   "demanda_en": 35.1,
-   "mediana_dia": 483,
-   "n_es": 8,
-   "n_en": 8,
+   "demanda_es": 27.6,
+   "demanda_en": 41.2,
+   "mediana_dia": 723,
+   "n_es": 14,
+   "n_en": 15,
    "confianza": "alta",
-   "pct_ia": 12,
+   "pct_ia": 7,
    "ejemplos": [
+    {
+     "id": "jIA5yKEh0UQ",
+     "titulo": "■Countries that Doubled in Their Size□🧐⚡️ #history #geography #edit #map 🔥",
+     "canal": "M.G",
+     "visitas": 278915,
+     "subs": 13000,
+     "dias": 18,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "7tkABf0V4r4",
+     "titulo": "Why Cleopatra Didn't Need Beauty to Rule Rome #history #fyp",
+     "canal": "Some Stories",
+     "visitas": 59177,
+     "subs": 4790,
+     "dias": 4,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "FbOWREEHNuw",
+     "titulo": "Evolution of Italy 🇮🇹 #shorts #italy #primeministers #monarchs #evolution #history #romanempire",
+     "canal": "JakeTheCountriesFan",
+     "visitas": 88386,
+     "subs": 6670,
+     "dias": 15,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "V71DP7raXUc",
      "titulo": "Countries Biggest EXTENT!  #countryballs",
@@ -147,56 +180,23 @@
      "destaca": true
     },
     {
-     "id": "IhVaYX9Xoyg",
-     "titulo": "People Wait Hours to Enter This Magical Cave! 🤯",
-     "canal": "Zivro",
-     "visitas": 38999,
-     "subs": 19600,
-     "dias": 23,
+     "id": "j8hDqO0MO1c",
+     "titulo": "Countries: Past vs Present 👑💀",
+     "canal": "MAP RANK",
+     "visitas": 44848,
+     "subs": 2690,
+     "dias": 20,
      "idioma": "en",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "xhOhMvVHS4Q",
-     "titulo": "😂 What If Modern Machines Arrived in the Roman Era?!",
-     "canal": "Funny stories and tales",
-     "visitas": 11260,
-     "subs": 44,
-     "dias": 8,
-     "idioma": "en",
-     "ia": true,
-     "destaca": true
-    },
-    {
-     "id": "a4iwFq4YMBw",
-     "titulo": "When in Rome…",
-     "canal": "artaifx",
-     "visitas": 23071,
-     "subs": 64,
-     "dias": 30,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "h3-DiY3r1UY",
-     "titulo": "How a Status Symbol in Rome Was Built on Stolen Hair #shorts",
-     "canal": "The Past Port",
-     "visitas": 15757,
-     "subs": 7450,
-     "dias": 21,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Bm5vIOORQ0U",
-     "titulo": "Monkey Rides Shield Down The Hill! 😂 | Monkey Of The Legion",
-     "canal": "Sapere Aude",
-     "visitas": 12587,
-     "subs": 110,
-     "dias": 17,
+     "id": "sI-H7fD7eqA",
+     "titulo": "Dark History Behind Blonde Hair in Ancient Rome #history #historyfacts  #ancienthistory #ancients",
+     "canal": "Rose In History",
+     "visitas": 46886,
+     "subs": 44000,
+     "dias": 24,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -214,23 +214,78 @@
     "es": "antiguo egipto documental",
     "en": "ancient egypt documentary"
    },
-   "total": 59,
+   "total": 63,
    "notas": {
-    "demanda": 67.9,
-    "oportunidad": 41.7,
-    "hueco": 34.3,
+    "demanda": 66.9,
+    "oportunidad": 57.1,
+    "hueco": 37.6,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 67.4,
-   "demanda_en": 68.6,
-   "mediana_dia": 3444,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 64.2,
+   "demanda_en": 71.0,
+   "mediana_dia": 3632,
+   "n_es": 17,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 5,
+   "pct_ia": 3,
    "ejemplos": [
+    {
+     "id": "C_naQtxuWNg",
+     "titulo": "¿Cómo trabajaban los egipcios a 137 metros de profundidad en total oscuridad?",
+     "canal": "Unsolved Mysteries",
+     "visitas": 96325,
+     "subs": 237,
+     "dias": 8,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "w6dwf-skW4M",
+     "titulo": "Vampiros en Egipto: El secreto de la inmortalidad",
+     "canal": "Clanes Vampíricos ",
+     "visitas": 140094,
+     "subs": 3490,
+     "dias": 17,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "Q8BibRmh0P8",
+     "titulo": "The Ancient Egyptian Sites the Public Isn't Allowed to See",
+     "canal": "Novus",
+     "visitas": 189827,
+     "subs": 7390,
+     "dias": 24,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "PEoVkyw_Xlg",
+     "titulo": "Inside Egyptian Museums (FULL DOCUMENTARY) MEGA EPISODE MARATHON",
+     "canal": "Curtis Ryan Woodside",
+     "visitas": 115306,
+     "subs": 100000,
+     "dias": 18,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "5fRIZUSNY7c",
+     "titulo": "Ancient Egypt Episode 10 | Ancient Egypt Full Movie in English | History by Qamri",
+     "canal": "History by Qamri",
+     "visitas": 5338,
+     "subs": 1760,
+     "dias": 1,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "iDGTZdY08j8",
      "titulo": "¿Qué encontraron los faraones en Guiza antes de construir las pirámides?",
@@ -241,61 +296,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "t3QagzukUFc",
-     "titulo": "TODA la Historia del Antiguo Egipto | Historia para Dormir (+4 Horas)",
-     "canal": "Murmullos de la Historia",
-     "visitas": 78000,
-     "subs": 6480,
-     "dias": 31,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "_6_ivBhEK2M",
-     "titulo": "¿Quién fue Meritatón? | La misteriosa hija de Nefertiti | ANTIGUO EGIPTO",
-     "canal": "Egipto Eterno",
-     "visitas": 59470,
-     "subs": 8940,
-     "dias": 27,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "PkSJlPK0C-w",
-     "titulo": "¿Quién fue ANKHESENAMÓN? | La misteriosa esposa de Tutankamón | ANTIGUO EGIPTO",
-     "canal": "Egipto Eterno",
-     "visitas": 39467,
-     "subs": 8930,
-     "dias": 18,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "s1TPA3h0anI",
-     "titulo": "¡NOTICIÓN! Descubren una TUMBA REAL en EGIPTO",
-     "canal": "Rubén Villalobos",
-     "visitas": 335421,
-     "subs": 345000,
-     "dias": 6,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
-    },
-    {
-     "id": "A4ucnFSjDrU",
-     "titulo": "They Found A NEW Tomb From King Tut's Time In Egypt... What's Inside?",
-     "canal": "National Geographic",
-     "visitas": 1046540,
-     "subs": 26700000,
-     "dias": 23,
-     "idioma": "en",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -310,23 +310,34 @@
     "es": "antiguo egipto documental",
     "en": "ancient egypt documentary"
    },
-   "total": 61,
+   "total": 62,
    "notas": {
-    "demanda": 38.5,
-    "oportunidad": 81.8,
-    "hueco": 40.5,
+    "demanda": 37.5,
+    "oportunidad": 85.7,
+    "hueco": 46.6,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 30.4,
-   "demanda_en": 50.7,
-   "mediana_dia": 1376,
-   "n_es": 5,
-   "n_en": 6,
-   "confianza": "media",
+   "demanda_es": 28.2,
+   "demanda_en": 51.3,
+   "mediana_dia": 1209,
+   "n_es": 11,
+   "n_en": 11,
+   "confianza": "alta",
    "pct_ia": 18,
    "ejemplos": [
+    {
+     "id": "6O6TXFcCB3c",
+     "titulo": "1260 BC Egypt CCTV: Temple Guard vs 16-Foot Nile Crocodile — Never Slip on Wet Stairs #Shorts",
+     "canal": "Ancient CCTV Archives",
+     "visitas": 2917998,
+     "subs": 7700,
+     "dias": 23,
+     "idioma": "en",
+     "ia": true,
+     "destaca": true
+    },
     {
      "id": "uCPdatK5rHw",
      "titulo": "Cuando los dioses delegan el trabajo sucio 😂",
@@ -350,6 +361,17 @@
      "destaca": true
     },
     {
+     "id": "rKcMK8z83J4",
+     "titulo": "🔥 Tung Tung Sahur & Ballerina Cappuccina in Ancient Egypt! 🇪🇬☀️ #shorts #papercraft",
+     "canal": "Paper Flip Fun",
+     "visitas": 31097,
+     "subs": 6900,
+     "dias": 4,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "hfBSSE8HL_8",
      "titulo": "Jane Turns Cleopatra’s Fan to MAX… 💨 #VisualComedy #NoDialogueComedy",
      "canal": "Jane the Fixer",
@@ -361,36 +383,14 @@
      "destaca": true
     },
     {
-     "id": "yofeJQJJumo",
-     "titulo": "Cleopatra Asked for MORE Speed...",
-     "canal": "Cleopatra Again?!",
-     "visitas": 73439,
-     "subs": 4650,
-     "dias": 32,
-     "idioma": "en",
-     "ia": true,
-     "destaca": true
-    },
-    {
-     "id": "jie7v6dlv2c",
-     "titulo": "Cleopatra asked her servants to go a little faster…",
-     "canal": "Cleopatra Again?!",
-     "visitas": 47765,
-     "subs": 4650,
-     "dias": 35,
-     "idioma": "en",
-     "ia": true,
-     "destaca": true
-    },
-    {
-     "id": "fV-HCmNhHtk",
-     "titulo": "Los antiguos egipcios querían que los muertos pudieran hablar 🤯 #shorts  #egipto  #antiguoegipto",
-     "canal": "CurioX",
-     "visitas": 31909,
-     "subs": 291,
-     "dias": 28,
+     "id": "cm5FTNytpEk",
+     "titulo": "They Covered His Hand and Walked Away",
+     "canal": "Marsel | History at the Fork",
+     "visitas": 23688,
+     "subs": 124,
+     "dias": 7,
      "idioma": "es",
-     "ia": false,
+     "ia": true,
      "destaca": true
     }
    ]
@@ -406,22 +406,22 @@
     "es": "civilizaciones perdidas",
     "en": "lost civilizations"
    },
-   "total": 60,
+   "total": 61,
    "notas": {
-    "demanda": 80.1,
-    "oportunidad": 30.8,
-    "hueco": 54.5,
+    "demanda": 77.7,
+    "oportunidad": 38.1,
+    "hueco": 51.4,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 50
    },
-   "demanda_es": 75.4,
-   "demanda_en": 87.2,
-   "mediana_dia": 12555,
-   "n_es": 8,
-   "n_en": 10,
+   "demanda_es": 76.3,
+   "demanda_en": 79.9,
+   "mediana_dia": 7631,
+   "n_es": 14,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 6,
+   "pct_ia": 3,
    "ejemplos": [
     {
      "id": "6E2VEqt6Er0",
@@ -457,6 +457,17 @@
      "destaca": true
     },
     {
+     "id": "MsOjePfIUdA",
+     "titulo": "La Estructura de Madera Más Antigua del Mundo Es Anterior a Nuestra Especie",
+     "canal": "Expediente Antiguo",
+     "visitas": 140264,
+     "subs": 1270,
+     "dias": 8,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "rut18L7RSO8",
      "titulo": "Why Ancient Civilizations Remembered a World With No Moon",
      "canal": "The Cosmographer",
@@ -468,26 +479,15 @@
      "destaca": true
     },
     {
-     "id": "pzZVrHoyXjU",
-     "titulo": "They Entered a Forbidden Zone in The Amazon — What Scientists Found Defies All Explanation",
-     "canal": "Curious Explorer",
-     "visitas": 76835,
-     "subs": 77200,
-     "dias": 1,
-     "idioma": "en",
-     "ia": false,
-     "destaca": false
-    },
-    {
-     "id": "zhz0dQvj2Js",
-     "titulo": "GÖBEKLI TEPE: El lugar que no debería existir",
-     "canal": "Magnus Mefisto",
-     "visitas": 71406,
-     "subs": 2240000,
+     "id": "-_-dzEvk8QE",
+     "titulo": "Bajo un antiguo SANTUARIO encontraron 24 ESTATUAS y una de ellas desconcertó a los científicos",
+     "canal": "Pasado Sellado",
+     "visitas": 8293,
+     "subs": 761,
      "dias": 1,
      "idioma": "es",
      "ia": false,
-     "destaca": false
+     "destaca": true
     }
    ]
   },
@@ -502,22 +502,22 @@
     "es": "civilizaciones perdidas",
     "en": "lost civilizations"
    },
-   "total": 50,
+   "total": 55,
    "notas": {
-    "demanda": 38.2,
-    "oportunidad": 58.3,
-    "hueco": 26.7,
+    "demanda": 41.8,
+    "oportunidad": 66.7,
+    "hueco": 39.1,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 50
    },
-   "demanda_es": 40.0,
-   "demanda_en": 35.6,
-   "mediana_dia": 794,
-   "n_es": 4,
-   "n_en": 7,
-   "confianza": "baja",
-   "pct_ia": 0,
+   "demanda_es": 39.9,
+   "demanda_en": 44.7,
+   "mediana_dia": 1645,
+   "n_es": 8,
+   "n_en": 13,
+   "confianza": "alta",
+   "pct_ia": 10,
    "ejemplos": [
     {
      "id": "3q4ZwJeL4DM",
@@ -527,6 +527,39 @@
      "subs": 25500,
      "dias": 13,
      "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "UwTkxZ3N1TQ",
+     "titulo": "The Details of Ancient Egyptian Art | History",
+     "canal": "Ancient Treasures",
+     "visitas": 45589,
+     "subs": 9840,
+     "dias": 5,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "sjqX4xFsigo",
+     "titulo": "What do they eat in this African tribe?",
+     "canal": "African tribe life v0.6v",
+     "visitas": 18508,
+     "subs": 3780,
+     "dias": 2,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "nJXGwarDZzM",
+     "titulo": "Chaba is afraid of being scalded, so he eats while it's hot",
+     "canal": "African tribe life v0.6v",
+     "visitas": 14280,
+     "subs": 3780,
+     "dias": 2,
+     "idioma": "en",
      "ia": false,
      "destaca": true
     },
@@ -551,39 +584,6 @@
      "idioma": "en",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "Fe1Wp6II8lY",
-     "titulo": "Moda del Antiguo Egipto vs. moda de la Antigua Grecia 👑",
-     "canal": "El Risa",
-     "visitas": 43069,
-     "subs": 7900,
-     "dias": 26,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "7naHJRk2Xds",
-     "titulo": "Is This a Real Mummified Crocodile? | Ancient Egypt History",
-     "canal": "Ancient Treasures",
-     "visitas": 24757,
-     "subs": 9840,
-     "dias": 31,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "FLElCSnRClw",
-     "titulo": "Ruinas del Perú que quiero volver a ver 😍 #shorts",
-     "canal": "Viajando Con Marko",
-     "visitas": 5803,
-     "subs": 1090,
-     "dias": 10,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
     }
    ]
   },
@@ -598,20 +598,20 @@
     "es": "vida en la edad media",
     "en": "life in medieval times"
    },
-   "total": 66,
+   "total": 64,
    "notas": {
-    "demanda": 68.1,
-    "oportunidad": 60.0,
-    "hueco": 54.2,
+    "demanda": 54.0,
+    "oportunidad": 65.0,
+    "hueco": 59.1,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 62.0,
-   "demanda_en": 77.4,
-   "mediana_dia": 4298,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 38.7,
+   "demanda_en": 76.8,
+   "mediana_dia": 3969,
+   "n_es": 13,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
@@ -632,6 +632,17 @@
      "canal": "Gone Medieval",
      "visitas": 318513,
      "subs": 30700,
+     "dias": 26,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "G7buIXLXqMU",
+     "titulo": "Everything You Know About The Middle Ages Is Wrong - Dan Jones (4K)",
+     "canal": "Chris Williamson",
+     "visitas": 284917,
+     "subs": 456,
      "dias": 26,
      "idioma": "en",
      "ia": false,
@@ -669,17 +680,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "VERC9Kn44uI",
-     "titulo": "LA EDAD MEDIA: ¿Realmente Fue una Época Oscura?",
-     "canal": "Historium Cron",
-     "visitas": 28566,
-     "subs": 108,
-     "dias": 23,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
     }
    ]
   },
@@ -694,21 +694,21 @@
     "es": "vida en la edad media",
     "en": "life in medieval times"
    },
-   "total": 63,
+   "total": 65,
    "notas": {
-    "demanda": 60.4,
-    "oportunidad": 87.5,
-    "hueco": 8.0,
+    "demanda": 56.1,
+    "oportunidad": 93.8,
+    "hueco": 19.8,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 74.1,
-   "demanda_en": 39.8,
-   "mediana_dia": 6978,
-   "n_es": 5,
-   "n_en": 5,
-   "confianza": "media",
+   "demanda_es": 63.8,
+   "demanda_en": 44.5,
+   "mediana_dia": 2854,
+   "n_es": 9,
+   "n_en": 10,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
     {
@@ -729,6 +729,17 @@
      "visitas": 804331,
      "subs": 206000,
      "dias": 8,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "a0JJ9fLyofI",
+     "titulo": "Cuando contratas a alguien sin experiencia 😂",
+     "canal": "BrothersTime",
+     "visitas": 2946841,
+     "subs": 206000,
+     "dias": 43,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -756,23 +767,12 @@
      "destaca": true
     },
     {
-     "id": "ZsilaSnSdWw",
-     "titulo": "How Henry VIII's six wives may have looked like.... | Tudor History | #history #art #painting #fyp",
-     "canal": "Nisha The History Girl ",
-     "visitas": 102899,
-     "subs": 2640,
-     "dias": 32,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "yVirBh29j4A",
-     "titulo": "The Ancient Clay Bell That Waters Like Gentle Rain",
-     "canal": "Ace Atlantis",
-     "visitas": 35104,
-     "subs": 18700,
-     "dias": 30,
+     "id": "SydeELyAqGc",
+     "titulo": "How Did People Use Toilets in Medieval Castles? 🏰🎥video credit : @zackdfilms",
+     "canal": "বিনোদন টিভি 25",
+     "visitas": 421788,
+     "subs": 25,
+     "dias": 16,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -790,20 +790,20 @@
     "es": "segunda guerra mundial documental",
     "en": "world war 2 documentary"
    },
-   "total": 61,
+   "total": 62,
    "notas": {
-    "demanda": 78.7,
-    "oportunidad": 88.9,
-    "hueco": 15.9,
+    "demanda": 80.1,
+    "oportunidad": 91.7,
+    "hueco": 15.6,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 50
    },
    "demanda_es": 78.0,
-   "demanda_en": 79.7,
-   "mediana_dia": 8338,
-   "n_es": 10,
-   "n_en": 8,
+   "demanda_en": 83.3,
+   "mediana_dia": 9681,
+   "n_es": 16,
+   "n_en": 14,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
@@ -814,6 +814,28 @@
      "visitas": 11382061,
      "subs": 1390000,
      "dias": 6,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "cd4u9Kpu7Ao",
+     "titulo": "The Final Days of the Third Reich Caught on Camera (upscale 4K)",
+     "canal": "World at War",
+     "visitas": 3014558,
+     "subs": 1390000,
+     "dias": 3,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "GEkhPqZq1NA",
+     "titulo": "OPERATION OVERLORD: The Day That Changed WWII",
+     "canal": "Investigations",
+     "visitas": 5773129,
+     "subs": 5490000,
+     "dias": 19,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -830,46 +852,24 @@
      "destaca": true
     },
     {
-     "id": "Sggn0IlfCKY",
-     "titulo": "¡El Hijo de Rommel Desvela la Oscura Verdad Sobre la Muerte de su Padre! | Documental",
-     "canal": "Der Legionär Español",
-     "visitas": 224285,
-     "subs": 70500,
-     "dias": 12,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "_A5-D0uIDuI",
-     "titulo": "La Segunda Guerra Mundial Como Nunca Te La Habían Contado | Jesús Hernández",
-     "canal": "Morir de éxito",
-     "visitas": 213573,
-     "subs": 148000,
-     "dias": 16,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Zf4rg3gp6to",
-     "titulo": "¡Los Descubrimientos Más Terroríficos de la 2ª Guerra Mundial Hallados en 2026!",
-     "canal": "Der Legionär Español",
-     "visitas": 138166,
-     "subs": 70500,
-     "dias": 15,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "AhJ2A2rylI4",
-     "titulo": "How Germans Actually Reacted When Hitler Declared War on America | WW2 Documentary",
-     "canal": "WW2 Lost Chronicles",
-     "visitas": 208548,
-     "subs": 9150,
-     "dias": 28,
+     "id": "YsRDTu1DfuM",
+     "titulo": "They Asked Rundstedt What Went Wrong in Russia - He Revealed the Problem ",
+     "canal": "WW2 Recap ",
+     "visitas": 244667,
+     "subs": 3700,
+     "dias": 9,
      "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "6t1Qiti2t2U",
+     "titulo": "La Segunda Guerra Mundial que te ocultaron",
+     "canal": "La Guerra Que Te Ocultaron",
+     "visitas": 130008,
+     "subs": 360,
+     "dias": 6,
+     "idioma": "es",
      "ia": false,
      "destaca": true
     }
@@ -886,21 +886,21 @@
     "es": "segunda guerra mundial documental",
     "en": "world war 2 documentary"
    },
-   "total": 55,
+   "total": 57,
    "notas": {
-    "demanda": 45.9,
-    "oportunidad": 88.2,
-    "hueco": 37.1,
+    "demanda": 52.0,
+    "oportunidad": 86.2,
+    "hueco": 39.9,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 50
    },
-   "demanda_es": 41.9,
-   "demanda_en": 52.0,
-   "mediana_dia": 2043,
-   "n_es": 7,
-   "n_en": 9,
-   "confianza": "media",
+   "demanda_es": 52.0,
+   "demanda_en": 51.9,
+   "mediana_dia": 3590,
+   "n_es": 13,
+   "n_en": 15,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
     {
@@ -910,6 +910,17 @@
      "visitas": 649539,
      "subs": 32000,
      "dias": 6,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "bBVnzqBXksA",
+     "titulo": "Every army had a pill",
+     "canal": "Buck Builds",
+     "visitas": 1239071,
+     "subs": 17400,
+     "dias": 26,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -926,6 +937,17 @@
      "destaca": true
     },
     {
+     "id": "6142h8GfFDE",
+     "titulo": "El capitán no pensaba regresar con las manos vacías 💀",
+     "canal": "BrothersTime Retro",
+     "visitas": 351042,
+     "subs": 3990,
+     "dias": 26,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "Qkey_ap4wSc",
      "titulo": "Inside a Battlefield Trench #warprotectiontips #ww2history",
      "canal": "War short archives",
@@ -937,34 +959,12 @@
      "destaca": true
     },
     {
-     "id": "hOJ-gPRV2eA",
-     "titulo": "¿Por qué los MÉDICOS ocultaban sus cascos en la guerra? 😨",
-     "canal": "Carlos Toons",
-     "visitas": 137296,
-     "subs": 35100,
-     "dias": 19,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "8SbjzQZP0ps",
-     "titulo": "She Took a Bath in Hitler’s Bathtub the Day He Died 😳 | WW2 True Story (1945)",
-     "canal": "Battlefield Untold",
-     "visitas": 34770,
-     "subs": 1760,
-     "dias": 6,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Ovd4wBufl9c",
-     "titulo": "One Was Feared… The Other Was Questioned 😳",
-     "canal": "TriggOne",
-     "visitas": 35335,
-     "subs": 21500,
-     "dias": 7,
+     "id": "-0wqOKflYgo",
+     "titulo": "German soldiers shot their own tattoos. But why? #ww2history  #shorts",
+     "canal": "Bermingen",
+     "visitas": 41482,
+     "subs": 77,
+     "dias": 5,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -982,20 +982,20 @@
     "es": "biografia personaje historico",
     "en": "historical figure biography"
    },
-   "total": 67,
+   "total": 64,
    "notas": {
-    "demanda": 83.5,
-    "oportunidad": 92.9,
-    "hueco": 6.5,
+    "demanda": 84.7,
+    "oportunidad": 77.3,
+    "hueco": 3.6,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 75
    },
-   "demanda_es": 95.9,
-   "demanda_en": 64.9,
-   "mediana_dia": 7099,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 100,
+   "demanda_en": 61.8,
+   "mediana_dia": 12810,
+   "n_es": 17,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
@@ -1033,35 +1033,35 @@
      "destaca": true
     },
     {
-     "id": "22MKw3cwOQQ",
-     "titulo": "10 Biographies That Are Better Than Fiction",
-     "canal": "Benjamin Laird",
-     "visitas": 235955,
-     "subs": 31000,
-     "dias": 18,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Q0gEKsk7fl0",
-     "titulo": "Kazantzakis | The True Story of Nikos Kazantzakis | (FULL MOVIE)",
-     "canal": "Cosmo Extra",
-     "visitas": 43616,
-     "subs": 7670,
-     "dias": 6,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "yW9-TSYQmCA",
-     "titulo": "La Historia de Fernando Alonso | Documental Completo",
-     "canal": "Línea Roja",
-     "visitas": 74872,
-     "subs": 2430,
-     "dias": 11,
+     "id": "wJ3ryf4GyA4",
+     "titulo": "La Vida en MONTANA: El Último Rincón del Viejo Oeste Americano | Documental 4K",
+     "canal": "Pasos De Viaje",
+     "visitas": 483897,
+     "subs": 7660,
+     "dias": 9,
      "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "VwuW_dxrKDY",
+     "titulo": "La Vida Desconocida de los 12 Hombres que Cambiaron la Historia | Jorge Manuel Rodríguez Almenar",
+     "canal": "Inspira Podcast",
+     "visitas": 270487,
+     "subs": 795,
+     "dias": 9,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "Fm2zfXjIKig",
+     "titulo": "The Dark Reality of Jesse James | Full Documentary | American Experience PBS",
+     "canal": "American Experience | PBS",
+     "visitas": 777032,
+     "subs": 603000,
+     "dias": 27,
+     "idioma": "en",
      "ia": false,
      "destaca": true
     }
@@ -1078,30 +1078,41 @@
     "es": "biografia personaje historico",
     "en": "historical figure biography"
    },
-   "total": 60,
+   "total": 59,
    "notas": {
-    "demanda": 31.1,
-    "oportunidad": 90.9,
-    "hueco": 56.0,
+    "demanda": 29.9,
+    "oportunidad": 89.5,
+    "hueco": 54.4,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 75
    },
-   "demanda_es": 14.5,
-   "demanda_en": 56.0,
-   "mediana_dia": 2976,
-   "n_es": 5,
-   "n_en": 7,
-   "confianza": "media",
-   "pct_ia": 17,
+   "demanda_es": 13.6,
+   "demanda_en": 54.4,
+   "mediana_dia": 1498,
+   "n_es": 8,
+   "n_en": 13,
+   "confianza": "alta",
+   "pct_ia": 10,
    "ejemplos": [
+    {
+     "id": "f92XZ0ePaCM",
+     "titulo": "Stephen Hawking Evolution (1943-2018) #10millionview #subscribe #primeevolution #evolution #edit",
+     "canal": "Prime Evolution",
+     "visitas": 108231,
+     "subs": 1630,
+     "dias": 8,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "NDe914-Qv1g",
      "titulo": "Chistetsu Watanabe Evolution (1930–2020) 👴 | World's Oldest Man |Then vs Now Ep-5 #shorts",
      "canal": "Legends Echoes ",
      "visitas": 73158,
      "subs": 693,
-     "dias": 6,
+     "dias": 7,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -1129,6 +1140,17 @@
      "destaca": true
     },
     {
+     "id": "NO4yE6NINus",
+     "titulo": "Comparison by- Lamine Yamal vs Ines Garcia #yamal #inesgarcia #shorts #Foodballer #cristianoronaldo",
+     "canal": "EvoTC",
+     "visitas": 190771,
+     "subs": 10500,
+     "dias": 42,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "br5YsKP3gMU",
      "titulo": "XXXTENTACION Evolution (1998–2018) | Age 1 to 20 🕊️",
      "canal": "Starline Evolution ",
@@ -1136,28 +1158,6 @@
      "subs": 110000,
      "dias": 35,
      "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "oaTtPjC0tV0",
-     "titulo": "Ben Azelart - All You Need To Know #BenAzelart #Trending",
-     "canal": "World Celebrity Fan Club",
-     "visitas": 51574,
-     "subs": 465,
-     "dias": 28,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "A9vRZNFLSlE",
-     "titulo": "Cuatro disparos al heredero de Gucci. ¿Quién pagó?",
-     "canal": "CnyTheGoat",
-     "visitas": 3161,
-     "subs": 1230,
-     "dias": 2,
-     "idioma": "es",
      "ia": false,
      "destaca": true
     }
@@ -1174,22 +1174,22 @@
     "es": "universo documental espacio",
     "en": "space universe documentary"
    },
-   "total": 67,
+   "total": 72,
    "notas": {
-    "demanda": 75.6,
-    "oportunidad": 57.1,
-    "hueco": 0.0,
+    "demanda": 68.6,
+    "oportunidad": 60.0,
+    "hueco": 38.9,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 100
    },
-   "demanda_es": 67.7,
-   "demanda_en": 87.6,
-   "mediana_dia": 13501,
-   "n_es": 8,
-   "n_en": 10,
+   "demanda_es": 58.8,
+   "demanda_en": 83.3,
+   "mediana_dia": 3575,
+   "n_es": 15,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 0,
+   "pct_ia": 3,
    "ejemplos": [
     {
      "id": "IPbXJvRZnh8",
@@ -1214,12 +1214,23 @@
      "destaca": true
     },
     {
+     "id": "ZsM0cluyYJE",
+     "titulo": "We Finally Mapped the Milky Way… And We're Not Where We Thought",
+     "canal": "Today in the Space World",
+     "visitas": 376253,
+     "subs": 89800,
+     "dias": 24,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "eFuu7zI87F8",
      "titulo": "35 Misterios Inexplicables del Universo que te harán dudar de todo",
      "canal": "Científicos Condenados",
      "visitas": 214787,
      "subs": 1340,
-     "dias": 14,
+     "dias": 15,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -1236,24 +1247,13 @@
      "destaca": true
     },
     {
-     "id": "opgJcyzVdFk",
-     "titulo": "¿Qué tan grande es el universo? Un viaje de la Tierra al borde de todo",
-     "canal": "Fermiverso",
-     "visitas": 100145,
-     "subs": 1590,
-     "dias": 24,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Y8zZGolQXxc",
-     "titulo": "El viaje eterno: ¿Qué queda de una nave tras un millón de años?",
-     "canal": "Espacio Antes de Dormir",
-     "visitas": 67464,
-     "subs": 791,
-     "dias": 32,
-     "idioma": "es",
+     "id": "q6PmgkmjCTU",
+     "titulo": "What Actually Happens If You Travel Forever in One Direction Through Space?",
+     "canal": "Calm Space",
+     "visitas": 168027,
+     "subs": 123000,
+     "dias": 15,
+     "idioma": "en",
      "ia": false,
      "destaca": true
     }
@@ -1270,23 +1270,45 @@
     "es": "universo documental espacio",
     "en": "space universe documentary"
    },
-   "total": 76,
+   "total": 75,
    "notas": {
-    "demanda": 71.6,
-    "oportunidad": 75.0,
-    "hueco": 36.0,
+    "demanda": 60.7,
+    "oportunidad": 86.7,
+    "hueco": 33.7,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 100
    },
-   "demanda_es": 63.3,
-   "demanda_en": 83.9,
-   "mediana_dia": 14879,
-   "n_es": 7,
-   "n_en": 3,
-   "confianza": "baja",
+   "demanda_es": 50.7,
+   "demanda_en": 75.7,
+   "mediana_dia": 16736,
+   "n_es": 9,
+   "n_en": 9,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "T256fMkPZp8",
+     "titulo": "What If Earth Lost These Things? 🌍",
+     "canal": "Matrix Facts",
+     "visitas": 11150652,
+     "subs": 7010,
+     "dias": 21,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "j8wHmZfmlpU",
+     "titulo": "The True Size Of The Universe ⚛️🤔 | #space #astronomy #youtube #shorts #universe #cosmos #physics",
+     "canal": "Redyr",
+     "visitas": 9900310,
+     "subs": 11500,
+     "dias": 43,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "l4SckXtCoMk",
      "titulo": "The Oppressive Universe |A Ringed Giant and Jupiter Approaching Earth Together #shorts #universe",
@@ -1310,6 +1332,17 @@
      "destaca": true
     },
     {
+     "id": "6x5xXRe7jQg",
+     "titulo": "Our view if sun turns into a Blackhole🤯",
+     "canal": "BEYOND THE SKY",
+     "visitas": 894747,
+     "subs": 30000,
+     "dias": 28,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "uQty3IR8ZqM",
      "titulo": "This Appeared Outside a Plane Window… 😳✈️",
      "canal": "cosmicpulse.",
@@ -1317,39 +1350,6 @@
      "subs": 6700,
      "dias": 23,
      "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "c4X0mxkvwck",
-     "titulo": "¡El Misterioso Golpe que Aterrorizó a los Astronautas en el Espacio! 😱🚀",
-     "canal": "Jose talk",
-     "visitas": 555445,
-     "subs": 149000,
-     "dias": 26,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "fdhtbtgFGdw",
-     "titulo": "¿Y si un MEGALODÓN te TRAGARA? 🦈🤯",
-     "canal": "Carlos Toons",
-     "visitas": 214915,
-     "subs": 35100,
-     "dias": 21,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "XJJyG3uhXg4",
-     "titulo": "Observa esta increíble ilusión óptica",
-     "canal": "UniversoEspacial",
-     "visitas": 33674,
-     "subs": 23700,
-     "dias": 26,
-     "idioma": "es",
      "ia": false,
      "destaca": true
     }
@@ -1366,23 +1366,78 @@
     "es": "que pasaria si",
     "en": "what would happen if"
    },
-   "total": 70,
+   "total": 73,
    "notas": {
-    "demanda": 82.3,
-    "oportunidad": 81.8,
-    "hueco": 8.7,
+    "demanda": 87.9,
+    "oportunidad": 90.0,
+    "hueco": 5.6,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 75
    },
-   "demanda_es": 79.2,
-   "demanda_en": 86.8,
-   "mediana_dia": 15884,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 86.7,
+   "demanda_en": 89.8,
+   "mediana_dia": 18294,
+   "n_es": 16,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 0,
+   "pct_ia": 3,
    "ejemplos": [
+    {
+     "id": "JjM6StimdM4",
+     "titulo": "What If You Grew Up in 100x Gravity?",
+     "canal": "Miko",
+     "visitas": 8983146,
+     "subs": 208000,
+     "dias": 18,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "HaCMFaSJQmA",
+     "titulo": "What If You Could Understand Every Language?",
+     "canal": "IFNation",
+     "visitas": 3464344,
+     "subs": 115000,
+     "dias": 20,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "wK-AdhfaowQ",
+     "titulo": "If the US Attacks Cuba, This Is What Happens Next",
+     "canal": "The Float",
+     "visitas": 536832,
+     "subs": 2950,
+     "dias": 4,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "ihwYtjL6qfU",
+     "titulo": "¿Qué pasaría si le salvaras la vida a un desconocido… y fuera el narco?",
+     "canal": "¿Y luego qué?",
+     "visitas": 500942,
+     "subs": 9320,
+     "dias": 4,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "Cbg_tY8tx7w",
+     "titulo": "What Would Happen to Your Body If You Started Drinking From Copper Cups",
+     "canal": "Kashif Khan",
+     "visitas": 657320,
+     "subs": 53800,
+     "dias": 7,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "uilveMQDTkQ",
      "titulo": "¿Qué pasaría si fueras el ÚLTIMO HOMBRE del planeta… y todas te persiguieran? 😱",
@@ -1390,61 +1445,6 @@
      "visitas": 173620,
      "subs": 14800,
      "dias": 2,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "1DaaLPdpY9c",
-     "titulo": "What Would Happen If You Ate Every Element On The Periodic Table?",
-     "canal": "Bysmuth",
-     "visitas": 210119,
-     "subs": 489,
-     "dias": 6,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "sixeduDKz8E",
-     "titulo": "¿Qué pasaría si lloviera durante 5 años sin parar?",
-     "canal": "Zunami",
-     "visitas": 553102,
-     "subs": 6400,
-     "dias": 25,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "3fLQs1zJOWY",
-     "titulo": "What Would Happen If Muhammad Ali Fought Mike Tyson",
-     "canal": "Boxumentary",
-     "visitas": 50364,
-     "subs": 320,
-     "dias": 3,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "3dWYXUntzNg",
-     "titulo": "What Happens If America Attacks Cuba?",
-     "canal": "Bald Eagle Bureau",
-     "visitas": 63045,
-     "subs": 471,
-     "dias": 4,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "6q5Sb4cjYWg",
-     "titulo": "¿Qué Pasaría SI Tu PAPÁ Te ENTRENARA en SECRETO Durante 15 AÑOS?",
-     "canal": "Teoría del Y Si",
-     "visitas": 100487,
-     "subs": 464,
-     "dias": 7,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -1462,86 +1462,86 @@
     "es": "que pasaria si",
     "en": "what would happen if"
    },
-   "total": 70,
+   "total": 75,
    "notas": {
-    "demanda": 43.3,
-    "oportunidad": 81.8,
-    "hueco": null,
+    "demanda": 61.5,
+    "oportunidad": 87.0,
+    "hueco": 63.7,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 75
    },
-   "demanda_es": 43.3,
-   "demanda_en": null,
-   "mediana_dia": 1708,
-   "n_es": 9,
-   "n_en": 2,
-   "confianza": "baja",
-   "pct_ia": 0,
+   "demanda_es": 50.2,
+   "demanda_en": 78.4,
+   "mediana_dia": 5466,
+   "n_es": 16,
+   "n_en": 9,
+   "confianza": "alta",
+   "pct_ia": 4,
    "ejemplos": [
     {
-     "id": "6x5xXRe7jQg",
-     "titulo": "Our view if sun turns into a Blackhole🤯",
-     "canal": "BEYOND THE SKY",
-     "visitas": 894701,
-     "subs": 30000,
-     "dias": 28,
+     "id": "5f3-x3FITfk",
+     "titulo": "What if someone heavier sat on your seesaw every time?",
+     "canal": "WayPastMax",
+     "visitas": 1105226,
+     "subs": 1230,
+     "dias": 2,
      "idioma": "en",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "-OkKO1H-DxE",
-     "titulo": "¿Qué Superpoder Elegirías? 😱 ¡Pero Tienen una Maldición!#shorts",
-     "canal": "Historia Recargada",
-     "visitas": 350027,
-     "subs": 170000,
-     "dias": 28,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "pIj1xCaJN4Q",
-     "titulo": "What If You Jumps On Cloud 😱 #cloud #core",
-     "canal": "Facts Follow ",
-     "visitas": 239167,
-     "subs": 8630,
-     "dias": 25,
+     "id": "Rdo_zH4J_tk",
+     "titulo": "Stan Lee Knows Everything ☠️ #shorts",
+     "canal": "irongers edits",
+     "visitas": 3283564,
+     "subs": 1540000,
+     "dias": 13,
      "idioma": "en",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "QaSSZU2hJMY",
-     "titulo": "¿Qué pasaría si tuvieras los ojos en las rodillas? 👀🦵",
-     "canal": "L7arp",
-     "visitas": 16887,
-     "subs": 795,
-     "dias": 7,
-     "idioma": "es",
-     "ia": false,
+     "id": "IsZUB5Q6MM8",
+     "titulo": "army acadmy stories High series HD",
+     "canal": "TheSciFiPOV",
+     "visitas": 7315243,
+     "subs": 60800,
+     "dias": 36,
+     "idioma": "en",
+     "ia": true,
      "destaca": true
     },
     {
-     "id": "m2aZHQkv51w",
-     "titulo": "¿QUÉ PASARÍA SI INTENTARAS RESPIRAR DEBAJO DEL AGUA? #curiosamente #quepasariasi #curiosidad  #humor",
-     "canal": "Dani Desastre",
-     "visitas": 24438,
-     "subs": 12600,
-     "dias": 14,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "GJg10ye9z-E",
-     "titulo": "¿Qué te pasa si se cae el ascensor? 🛗😵",
-     "canal": "Mal Plan, Amigo",
-     "visitas": 29504,
-     "subs": 449,
+     "id": "rC5IGem0Wgg",
+     "titulo": "What If Tanjiro Kamado Died? 💔 | Demon Slayer #demonslayer #anime #animeopening",
+     "canal": "Kira ",
+     "visitas": 822600,
+     "subs": 4380,
      "dias": 18,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "h3NmFDjOBrg",
+     "titulo": "Se AGUANTÓ un PEDO en su primera cita… y le salió por la BOCA 💨",
+     "canal": "Más de Todo",
+     "visitas": 417889,
+     "subs": 1070,
+     "dias": 9,
      "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "NFrYa4OGHkM",
+     "titulo": "Our Father Will Hear About This 😐🍬",
+     "canal": "188 Studio · Lord Of Happyness",
+     "visitas": 1343688,
+     "subs": 3310,
+     "dias": 33,
+     "idioma": "en",
      "ia": false,
      "destaca": true
     }
@@ -1560,17 +1560,17 @@
    },
    "total": 66,
    "notas": {
-    "demanda": 80.7,
-    "oportunidad": 81.2,
-    "hueco": 38.0,
+    "demanda": 74.5,
+    "oportunidad": 78.3,
+    "hueco": 53.6,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 50
    },
-   "demanda_es": 83.8,
+   "demanda_es": 73.5,
    "demanda_en": 76.0,
-   "mediana_dia": 7580,
-   "n_es": 10,
+   "mediana_dia": 5855,
+   "n_es": 17,
    "n_en": 7,
    "confianza": "media",
    "pct_ia": 0,
@@ -1598,17 +1598,6 @@
      "destaca": true
     },
     {
-     "id": "ec_Kd58zhgM",
-     "titulo": "10 formas en que tu cuerpo te protege (y tú te quejas)",
-     "canal": "Tales de la Medicina",
-     "visitas": 92336,
-     "subs": 11200,
-     "dias": 4,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
      "id": "DU429jro7Bw",
      "titulo": "Why Aliens Would Be Terrified of Your Body",
      "canal": "BrainZap",
@@ -1616,6 +1605,17 @@
      "subs": 4940,
      "dias": 13,
      "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "ec_Kd58zhgM",
+     "titulo": "10 formas en que tu cuerpo te protege (y tú te quejas)",
+     "canal": "Tales de la Medicina",
+     "visitas": 92336,
+     "subs": 11200,
+     "dias": 4,
+     "idioma": "es",
      "ia": false,
      "destaca": true
     },
@@ -1654,23 +1654,45 @@
     "es": "curiosidades del cuerpo humano",
     "en": "human body facts"
    },
-   "total": 55,
+   "total": 58,
    "notas": {
-    "demanda": 57.4,
-    "oportunidad": 83.3,
-    "hueco": 6.7,
+    "demanda": 61.9,
+    "oportunidad": 90.0,
+    "hueco": 7.7,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 50
    },
-   "demanda_es": 55.7,
-   "demanda_en": 60.0,
-   "mediana_dia": 5057,
-   "n_es": 9,
-   "n_en": 4,
-   "confianza": "baja",
+   "demanda_es": 59.3,
+   "demanda_en": 65.7,
+   "mediana_dia": 8343,
+   "n_es": 17,
+   "n_en": 8,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "DOJO2-FwRYc",
+     "titulo": "What Happens If You Never Cut Your Nails?",
+     "canal": "QuuUuueeEee???",
+     "visitas": 455863,
+     "subs": 30200,
+     "dias": 2,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "QkvjzZRsC-Y",
+     "titulo": "Uma Picada de Aranha Pode Te Transformar no Homem-Aranha?! 🕷️😱",
+     "canal": "Mistério Diário",
+     "visitas": 939555,
+     "subs": 466000,
+     "dias": 9,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "COCf6V5vv-s",
      "titulo": "Si te CORTAS, NO te CHUPES el DEDO 😱",
@@ -1694,6 +1716,17 @@
      "destaca": true
     },
     {
+     "id": "jIi-rvDT7gE",
+     "titulo": "Seu CORPO NÃO VAI DEIXAR você fazer esses 3 DESAFIOS! 😱🧠",
+     "canal": "shortholmes",
+     "visitas": 324542,
+     "subs": 226000,
+     "dias": 22,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "1CjLIHYUteE",
      "titulo": "Your Body Won't Let You Do These Things...",
      "canal": "Plorgo",
@@ -1703,39 +1736,6 @@
      "idioma": "en",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "AU5f-ldRv2c",
-     "titulo": "Antes de nacer estabas cubierto de pelo… y te lo comiste",
-     "canal": "elporquedepipo",
-     "visitas": 26310,
-     "subs": 3910,
-     "dias": 5,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "k4I6jFqGu6I",
-     "titulo": "This Swimmer Tested His Body Sense Blindfolded.",
-     "canal": "Didunoze",
-     "visitas": 106360,
-     "subs": 39400,
-     "dias": 25,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "gaSSN7D4okQ",
-     "titulo": "🤧👀¿Por qué CIERRAS los OJOS cuando ESTORNUDAS?🤧👀  ¡La razón te sorprenderá!",
-     "canal": "Stranger Guy",
-     "visitas": 218725,
-     "subs": 1370000,
-     "dias": 20,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -1750,23 +1750,45 @@
     "es": "animales curiosidades",
     "en": "amazing animal facts"
    },
-   "total": 43,
+   "total": 50,
    "notas": {
-    "demanda": 68.5,
-    "oportunidad": 50.0,
-    "hueco": 12.5,
+    "demanda": 80.2,
+    "oportunidad": 63.6,
+    "hueco": 13.5,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 25
    },
-   "demanda_es": 72.4,
-   "demanda_en": 62.5,
-   "mediana_dia": 4428,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 82.6,
+   "demanda_en": 76.6,
+   "mediana_dia": 8895,
+   "n_es": 17,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "Etz7xgGIxu0",
+     "titulo": "ÁFRICA SALVAJE | Cuando las Presas Desafían a los Depredadores Más Audaces | animales salvajes",
+     "canal": "Reino Vida Salvaje",
+     "visitas": 559384,
+     "subs": 111000,
+     "dias": 4,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "J85mdZ6j1zU",
+     "titulo": "ÁFRICA SALVAJE | Las Presas Sobreviven en el Territorio de los Depredadores | animales salvajes",
+     "canal": "Reino Vida Salvaje",
+     "visitas": 466142,
+     "subs": 111000,
+     "dias": 5,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "9sB9ZAoN6MU",
      "titulo": "ÁFRICA SALVAJE – La Lucha Brutal por la Supervivencia del Rey León | animales salvajes",
@@ -1774,6 +1796,17 @@
      "visitas": 445022,
      "subs": 111000,
      "dias": 7,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "SefGyopijvw",
+     "titulo": "ÁFRICA SALVAJE | Cómo se Defienden las Presas de los Depredadores Feroces | animales salvajes",
+     "canal": "Reino Vida Salvaje",
+     "visitas": 817306,
+     "subs": 111000,
+     "dias": 18,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -1790,48 +1823,15 @@
      "destaca": true
     },
     {
-     "id": "gnOynypXIOc",
-     "titulo": "Crawling Animals for Kids | Learn Amazing Animal Names & Fun Facts | Toddler & Kindergarten",
-     "canal": "Mini Minds KidsTV",
-     "visitas": 3474,
-     "subs": 1060,
-     "dias": 10,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "7Ft4J-F6mYs",
-     "titulo": "1 HORA de CURIOSIDADES de ANIMALES EXTRAORDINARIOS para DORMIR | Datos que Desafían la Lógica",
-     "canal": "Ciencia a Oscuras",
-     "visitas": 3599,
-     "subs": 148,
-     "dias": 18,
+     "id": "D97S3Tk4blE",
+     "titulo": "DEPREDADORES ASESINOS: La Guerra Más Brutal de la Naturaleza | 4k",
+     "canal": "Sempre Curioso Español",
+     "visitas": 182534,
+     "subs": 10000,
+     "dias": 16,
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "q3X2pHOgU84",
-     "titulo": "Polar Bears Have BLACK Skin?! 🐻‍❄️ 10 Amazing Animal Facts for Kids | VioletAndFriends",
-     "canal": "VioletAndFriends",
-     "visitas": 1329,
-     "subs": 184,
-     "dias": 25,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "jhn0Uu24lOU",
-     "titulo": "10 Animales Que Los Buceadores No Quieren Ver Jamás",
-     "canal": "CuriosoBen",
-     "visitas": 234750,
-     "subs": 7580000,
-     "dias": 3,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -1846,20 +1846,20 @@
     "es": "animales curiosidades",
     "en": "amazing animal facts"
    },
-   "total": 50,
+   "total": 53,
    "notas": {
-    "demanda": 64.6,
-    "oportunidad": 71.4,
-    "hueco": 30.3,
+    "demanda": 60.7,
+    "oportunidad": 80.0,
+    "hueco": 43.0,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 25
    },
-   "demanda_es": 47.2,
-   "demanda_en": 90.8,
-   "mediana_dia": 51886,
-   "n_es": 3,
-   "n_en": 5,
+   "demanda_es": 43.8,
+   "demanda_en": 86.1,
+   "mediana_dia": 55792,
+   "n_es": 4,
+   "n_en": 10,
    "confianza": "baja",
    "pct_ia": 0,
    "ejemplos": [
@@ -1886,12 +1886,34 @@
      "destaca": true
     },
     {
+     "id": "qnt7No3U5OI",
+     "titulo": "Strongest Strike Force vs a Steel Safe: Only One Crushes It #ankylosaurus #punchforce #animalfacts",
+     "canal": "Crush Tower Lab",
+     "visitas": 4605303,
+     "subs": 9190,
+     "dias": 35,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "7PSgvq6jrc0",
      "titulo": "Never Underestimate This Turtle! 🐢🏆",
      "canal": "Nextbee BD",
      "visitas": 3531331,
      "subs": 480000,
-     "dias": 27,
+     "dias": 28,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "H-cN8S60BVw",
+     "titulo": "How Does an Elephant Drink Water Through Its Trunk? 🐘🎥video credit : @zackdfilms",
+     "canal": "বিনোদন টিভি 25",
+     "visitas": 1981689,
+     "subs": 437000,
+     "dias": 23,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -1904,28 +1926,6 @@
      "subs": 172000,
      "dias": 8,
      "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "SJJkkctX6Ek",
-     "titulo": "What Kind of Creature Is This?! 😱 #shorts",
-     "canal": "indraytb",
-     "visitas": 727691,
-     "subs": 29000,
-     "dias": 31,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "tQqWmJ-i_6k",
-     "titulo": "🤯 ¡Los Wombats Podrían Construir Otra Gran Pirámide! #AprendeAlgoNuevo #Viral",
-     "canal": "Mega Mind",
-     "visitas": 622881,
-     "subs": 42300,
-     "dias": 36,
-     "idioma": "es",
      "ia": false,
      "destaca": true
     }
@@ -1942,23 +1942,45 @@
     "es": "misterios del oceano profundo",
     "en": "deep sea mysteries"
    },
-   "total": 63,
+   "total": 64,
    "notas": {
-    "demanda": 58.2,
-    "oportunidad": 57.9,
-    "hueco": 53.5,
+    "demanda": 57.5,
+    "oportunidad": 63.0,
+    "hueco": 53.1,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 57.5,
-   "demanda_en": 59.4,
-   "mediana_dia": 1404,
-   "n_es": 10,
-   "n_en": 9,
+   "demanda_es": 56.8,
+   "demanda_en": 58.4,
+   "mediana_dia": 1331,
+   "n_es": 11,
+   "n_en": 16,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "AA1Ux5orndM",
+     "titulo": "SEA SLUGS | The Secret Lives of the Ocean's Smallest Wonders | FULL DOCUMENTARY",
+     "canal": "The Unseen Earth",
+     "visitas": 92666,
+     "subs": 9760,
+     "dias": 23,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "S_9kCrEdMN0",
+     "titulo": "TINY WORLDS DOCUMENTARY | The Ocean's Greatest Stories Told by Its Smallest Creatures | FULL EPISODE",
+     "canal": "The Unseen Earth",
+     "visitas": 97063,
+     "subs": 9760,
+     "dias": 25,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "-HZS1LebCh4",
      "titulo": "The Deep Ocean: Where Monsters, Giants, and Mysteries Still Remain",
@@ -1982,17 +2004,6 @@
      "destaca": true
     },
     {
-     "id": "SiMkV8yD2eQ",
-     "titulo": "Las Criaturas Que Habitan el Abismo de las Marianas",
-     "canal": "Bitácora del Mar",
-     "visitas": 2162,
-     "subs": 6,
-     "dias": 1,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
      "id": "96QQNZs7Clk",
      "titulo": "Where alien legends meet the abyss | Deep Sea Aliens",
      "canal": "V Strange World",
@@ -2004,23 +2015,12 @@
      "destaca": true
     },
     {
-     "id": "WWr07zXUd2Y",
-     "titulo": "Ocean Twilight Zone: The Mysterious Life Hidden in the Deep Sea",
-     "canal": "Wildlife Wonders 4K",
-     "visitas": 35030,
-     "subs": 8370,
-     "dias": 22,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "bQH0cZrYy8s",
-     "titulo": "OCÉANO PROFUNDO | ¿QUÉ SUCEDE CON LA VIDA A 11.000 METROS BAJO EL MAR? | DOCUMENTAL 4K",
-     "canal": "Misterios del Océano 4K",
-     "visitas": 27159,
-     "subs": 4000,
-     "dias": 19,
+     "id": "SiMkV8yD2eQ",
+     "titulo": "Las Criaturas Que Habitan el Abismo de las Marianas",
+     "canal": "Bitácora del Mar",
+     "visitas": 2162,
+     "subs": 6,
+     "dias": 1,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -2038,23 +2038,78 @@
     "es": "misterios del oceano profundo",
     "en": "deep sea mysteries"
    },
-   "total": 53,
+   "total": 62,
    "notas": {
-    "demanda": 27.3,
-    "oportunidad": null,
+    "demanda": 31.4,
+    "oportunidad": 80.0,
     "hueco": null,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 75
    },
-   "demanda_es": 27.3,
+   "demanda_es": 31.4,
    "demanda_en": null,
-   "mediana_dia": 372,
-   "n_es": 3,
-   "n_en": 0,
+   "mediana_dia": 667,
+   "n_es": 8,
+   "n_en": 1,
    "confianza": "baja",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "T15_iEPQBNk",
+     "titulo": "Underwater Moments Ranked: Which One Scares You Most? #underwater #ocean #seacreatures #shorts",
+     "canal": "Gigglestein",
+     "visitas": 54382,
+     "subs": 2070,
+     "dias": 13,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "6WzYcj0T3Cg",
+     "titulo": "Ranking Weirdest Sea Creature Moments 🌊",
+     "canal": "Fang Ranked ",
+     "visitas": 74533,
+     "subs": 230,
+     "dias": 33,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "q9nhu2PGXLc",
+     "titulo": "Estas 3 Criaturas Marinas Pueden Matarte! 😱#viral #shorts",
+     "canal": "Mundo Raro",
+     "visitas": 28159,
+     "subs": 5740,
+     "dias": 32,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "W2su3SmRbPo",
+     "titulo": "¡El tiburón con la mandíbula más EXTRAÑA del océano! 😱 #Shorts #TiburonDuende #MisteriosDelOceano",
+     "canal": "@viral USA 👑",
+     "visitas": 5600,
+     "subs": 42,
+     "dias": 8,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "csmjIA4RG2U",
+     "titulo": "Ranking BEST Sea Creatures Glow up",
+     "canal": "Spoodranks",
+     "visitas": 17379,
+     "subs": 901,
+     "dias": 42,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "CKnP3SiVEb4",
      "titulo": "Never touch the second Mickey mark 😳",
@@ -2065,28 +2120,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "tbcml_NRdts",
-     "titulo": "Si se te acelera el corazón con esto, el océano no es para ti 🐙 #shorts",
-     "canal": "Axo Rankea",
-     "visitas": 5400,
-     "subs": 178,
-     "dias": 27,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "CDf0f_jFaC0",
-     "titulo": "¡Esta Mujer Afirma Ser una Sirena de Verdad! 🧜‍♀️",
-     "canal": "established2026",
-     "visitas": 22201,
-     "subs": 363000,
-     "dias": 8,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -2101,23 +2134,34 @@
     "es": "psicologia datos curiosos",
     "en": "psychology facts"
    },
-   "total": 64,
+   "total": 63,
    "notas": {
-    "demanda": 54.4,
-    "oportunidad": 68.4,
-    "hueco": 36.1,
+    "demanda": 49.8,
+    "oportunidad": 66.7,
+    "hueco": 37.9,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 75
    },
-   "demanda_es": 60.6,
-   "demanda_en": 45.1,
-   "mediana_dia": 1349,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 53.5,
+   "demanda_en": 44.3,
+   "mediana_dia": 558,
+   "n_es": 14,
+   "n_en": 17,
    "confianza": "alta",
-   "pct_ia": 5,
+   "pct_ia": 3,
    "ejemplos": [
+    {
+     "id": "wmboyeKqL2A",
+     "titulo": "Psychology of Well-Being: 5 Habits That Make You Happier Than a Dream Vacation",
+     "canal": "Psycho Forge",
+     "visitas": 31611,
+     "subs": 3760,
+     "dias": 1,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "CyG9Mn0CEI0",
      "titulo": "LA PSICOLOGÍA DE LAS PERSONAS (Audiolibro Completo En Español)",
@@ -2172,17 +2216,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "gTxcQcGBArE",
-     "titulo": "Si Quieres Saber Cómo Es Realmente una Persona, Observa Esto",
-     "canal": "MenteX ",
-     "visitas": 12680,
-     "subs": 233,
-     "dias": 7,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
     }
    ]
   },
@@ -2199,19 +2232,19 @@
    },
    "total": 67,
    "notas": {
-    "demanda": 62.7,
-    "oportunidad": 83.3,
-    "hueco": 17.6,
+    "demanda": 61.2,
+    "oportunidad": 90.9,
+    "hueco": 12.8,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 75
    },
-   "demanda_es": 63.3,
-   "demanda_en": 61.7,
-   "mediana_dia": 10207,
-   "n_es": 7,
-   "n_en": 6,
-   "confianza": "media",
+   "demanda_es": 59.4,
+   "demanda_en": 63.8,
+   "mediana_dia": 10219,
+   "n_es": 10,
+   "n_en": 12,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
     {
@@ -2237,6 +2270,17 @@
      "destaca": true
     },
     {
+     "id": "KEwpUUBGfPs",
+     "titulo": "4 Things That Expose Someone’s Real Personality | Human Psychology Secrets 🔥",
+     "canal": "Jot Tv Live",
+     "visitas": 345855,
+     "subs": 18500,
+     "dias": 19,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "DoZvnDgXC_k",
      "titulo": "¿Por Qué Esperar Para Comprar Puede Destruir La Economía? 😳💸#shorts",
      "canal": "Historia Recargada",
@@ -2248,6 +2292,17 @@
      "destaca": true
     },
     {
+     "id": "iQETli7X81I",
+     "titulo": "Psychology#behavioralpsychology#psychopharmacology#genralpharmacology#motivationalquotes#shorts",
+     "canal": "Psychologyfact500",
+     "visitas": 190645,
+     "subs": 182000,
+     "dias": 12,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "XDeP52VksQA",
      "titulo": "¡Una Simple Razón Puede Convencer al 93% de las Personas!",
      "canal": "Sakura princess ",
@@ -2255,28 +2310,6 @@
      "subs": 30600,
      "dias": 4,
      "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "ud1t9OEr08E",
-     "titulo": "¿Por qué nuestro cerebro solo recuerda cosas negativas 🧠💔",
-     "canal": "Rinconcito Animado",
-     "visitas": 181200,
-     "subs": 110000,
-     "dias": 15,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "I0jsPcHQopY",
-     "titulo": "Why Can Moms Find Everything So Easily? 😂🎥video credit : @zackdfilms",
-     "canal": "বিনোদন টিভি 25",
-     "visitas": 173627,
-     "subs": 25,
-     "dias": 16,
-     "idioma": "en",
      "ia": false,
      "destaca": true
     }
@@ -2295,18 +2328,18 @@
    },
    "total": 56,
    "notas": {
-    "demanda": 84.4,
-    "oportunidad": 90.9,
-    "hueco": 9.0,
+    "demanda": 85.4,
+    "oportunidad": 82.4,
+    "hueco": 17.9,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 25
    },
-   "demanda_es": 80.3,
-   "demanda_en": 90.5,
-   "mediana_dia": 14646,
-   "n_es": 10,
-   "n_en": 10,
+   "demanda_es": 78.7,
+   "demanda_en": 95.5,
+   "mediana_dia": 15208,
+   "n_es": 16,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
@@ -2317,6 +2350,17 @@
      "visitas": 1007191,
      "subs": 136000,
      "dias": 12,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "QDSqcnwm0-E",
+     "titulo": "A Betrayal So Disturbing You Won’t Believe It’s Real… The Murder of Laureline Garcia-Bertaux",
+     "canal": "Cold Trace - True Crime Stories",
+     "visitas": 613472,
+     "subs": 210000,
+     "dias": 18,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -2364,17 +2408,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "ZgdPyQrI5ak",
-     "titulo": "Lo que NO te han contado del PADRE de RUTH EMPODERADA",
-     "canal": "Asi Matan",
-     "visitas": 183017,
-     "subs": 86500,
-     "dias": 12,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
     }
    ]
   },
@@ -2389,30 +2422,52 @@
     "es": "crimen real caso documental",
     "en": "true crime documentary"
    },
-   "total": 40,
+   "total": 49,
    "notas": {
-    "demanda": 53.8,
-    "oportunidad": null,
-    "hueco": 29.3,
+    "demanda": 51.9,
+    "oportunidad": 80.0,
+    "hueco": 36.3,
     "tendencia": null,
     "facilidad": 50,
     "ingresos": 25
    },
-   "demanda_es": 50.6,
-   "demanda_en": 58.6,
-   "mediana_dia": 3716,
-   "n_es": 4,
-   "n_en": 6,
-   "confianza": "baja",
+   "demanda_es": 44.1,
+   "demanda_en": 63.6,
+   "mediana_dia": 2642,
+   "n_es": 7,
+   "n_en": 9,
+   "confianza": "media",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "juLEUTTzGcc",
+     "titulo": "La cabeza del asesino conservada desde 1841 😳",
+     "canal": "El Risa",
+     "visitas": 29974,
+     "subs": 7910,
+     "dias": 16,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "xzPkAbI_q1E",
      "titulo": "El Estudiante Que Escondía Un Secreto Aterrador 😱",
      "canal": "factor mantox",
      "visitas": 30002,
      "subs": 11100,
-     "dias": 26,
+     "dias": 27,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "fFXq2ualClM",
+     "titulo": "Se robaron la Mona Lisa y nadie se dio cuenta 😮",
+     "canal": "The What If Channel 3D Español",
+     "visitas": 6211,
+     "subs": 38,
+     "dias": 9,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -2429,6 +2484,17 @@
      "destaca": false
     },
     {
+     "id": "Co8W-2JdzsM",
+     "titulo": "Was passiert wenn du etwas auf die Polizei wirfst! (instant Karma)",
+     "canal": "Bodycam & Blaulicht",
+     "visitas": 90117,
+     "subs": 1210000,
+     "dias": 3,
+     "idioma": "en",
+     "ia": false,
+     "destaca": false
+    },
+    {
      "id": "9scLireB8xo",
      "titulo": "A Shark Spat Out a HUMAN ARM… Then Police Found a Murder Clue! 😳",
      "canal": "30secondswhy",
@@ -2436,39 +2502,6 @@
      "subs": 207000,
      "dias": 6,
      "idioma": "en",
-     "ia": false,
-     "destaca": false
-    },
-    {
-     "id": "gKOL2ogxWDk",
-     "titulo": "Do stoppt die Polizei deine Flucht mit den Motorrad! Richtig so?",
-     "canal": "Bodycam & Blaulicht",
-     "visitas": 400061,
-     "subs": 1210000,
-     "dias": 38,
-     "idioma": "en",
-     "ia": false,
-     "destaca": false
-    },
-    {
-     "id": "L_umT1yXcVQ",
-     "titulo": "A Shark Spit Out a Human Arm… And Revealed a Murder Mystery 🦈",
-     "canal": "fvcTUNE",
-     "visitas": 48495,
-     "subs": 909000,
-     "dias": 7,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
-    },
-    {
-     "id": "CUAk9JkO4JM",
-     "titulo": "She Hired a Hitman to Kill Her Husband, but Failed",
-     "canal": "HawtZon",
-     "visitas": 46259,
-     "subs": 557000,
-     "dias": 10,
-     "idioma": "es",
      "ia": false,
      "destaca": false
     }
@@ -2485,23 +2518,67 @@
     "es": "desapariciones misteriosas",
     "en": "mysterious disappearances"
    },
-   "total": 58,
+   "total": 57,
    "notas": {
-    "demanda": 61.8,
-    "oportunidad": 81.2,
-    "hueco": 52.4,
+    "demanda": 63.2,
+    "oportunidad": 76.9,
+    "hueco": 49.0,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 25
    },
-   "demanda_es": 59.3,
-   "demanda_en": 65.5,
-   "mediana_dia": 2204,
-   "n_es": 10,
-   "n_en": 9,
+   "demanda_es": 60.7,
+   "demanda_en": 66.9,
+   "mediana_dia": 2460,
+   "n_es": 15,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "RBF75BktkJw",
+     "titulo": "The Missing Fiancée | Full Episode",
+     "canal": "48 Hours",
+     "visitas": 3459332,
+     "subs": 2620000,
+     "dias": 14,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "lGvE61foAwM",
+     "titulo": "5 Mysterious Disappearances in the Alaskan Woods That Cannot Be Explained",
+     "canal": "X Zone Missing",
+     "visitas": 33774,
+     "subs": 523,
+     "dias": 3,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "YEF9E54lmlY",
+     "titulo": "The Devil's Nest: Missing 411 and the Mystery of National Park Disappearances | David Paulides",
+     "canal": "COAST TO COAST AM OFFICIAL",
+     "visitas": 189066,
+     "subs": 701,
+     "dias": 27,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "lpHTzB0ZaWY",
+     "titulo": "Campers Who Mysteriously Disappeared During a Blizzard",
+     "canal": "Disappearance Zone13",
+     "visitas": 32807,
+     "subs": 3810,
+     "dias": 8,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "2i1hI2cqps8",
      "titulo": "5 People Who Walked Out of a Camera's View and Were Never Found",
@@ -2514,57 +2591,13 @@
      "destaca": true
     },
     {
-     "id": "9peHQ9vl1O0",
-     "titulo": "6 Mysterious Disappearances in the United States Mountains (Hikers Who Never Returned)",
-     "canal": "Disappearance Zone13",
-     "visitas": 42788,
-     "subs": 3800,
-     "dias": 16,
+     "id": "OMSlVhhDMEA",
+     "titulo": "The Dark Story Behind So Many Disappearances in the Appalachian Mountains",
+     "canal": "Blue Ridge Whispers",
+     "visitas": 92620,
+     "subs": 30500,
+     "dias": 31,
      "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "Uhn0_cI_iQc",
-     "titulo": "Unsolved Mystery Caught on Camera | The Terrifying Missing 411 Case",
-     "canal": "Ballen Of File",
-     "visitas": 74721,
-     "subs": 8250,
-     "dias": 30,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "8Rbw-4i3cQs",
-     "titulo": "Campistas que Desaparecieron Misteriosamente Durante una ventisca",
-     "canal": "Zona de Desaparición 13",
-     "visitas": 20270,
-     "subs": 3550,
-     "dias": 8,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "M70FrQNVB-I",
-     "titulo": "5 MYSTERIOUS Disappearances of Tourists in United States Forests That Defy Explanation",
-     "canal": "X Zone Missing",
-     "visitas": 15648,
-     "subs": 517,
-     "dias": 7,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "s2k177bkM3w",
-     "titulo": "3 Extrañas Desapariciones en los Lagos que aún no se han Explicado",
-     "canal": "Zona X",
-     "visitas": 31260,
-     "subs": 25200,
-     "dias": 17,
-     "idioma": "es",
      "ia": false,
      "destaca": true
     }
@@ -2581,23 +2614,45 @@
     "es": "desapariciones misteriosas",
     "en": "mysterious disappearances"
    },
-   "total": 44,
+   "total": 42,
    "notas": {
-    "demanda": 26.2,
-    "oportunidad": 75.0,
-    "hueco": 35.5,
+    "demanda": 17.5,
+    "oportunidad": 76.5,
+    "hueco": 34.9,
     "tendencia": null,
     "facilidad": 75,
     "ingresos": 25
    },
-   "demanda_es": 20.0,
-   "demanda_en": 35.5,
-   "mediana_dia": 587,
-   "n_es": 3,
-   "n_en": 5,
-   "confianza": "baja",
+   "demanda_es": 5.9,
+   "demanda_en": 34.9,
+   "mediana_dia": 438,
+   "n_es": 7,
+   "n_en": 10,
+   "confianza": "media",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "Lbv7OSNmql4",
+     "titulo": "🔔 A Clown Loses Her Way on the Vegas Strip",
+     "canal": "William Finch",
+     "visitas": 37328,
+     "subs": 713,
+     "dias": 4,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "kKEUvIibQMA",
+     "titulo": "Creepy thing on the internet. #unsolvedamerica #unsolvedcases #booktubetbr #missingperson",
+     "canal": "Pepper Stevens Music",
+     "visitas": 34039,
+     "subs": 27000,
+     "dias": 25,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "g9dJNu470UQ",
      "titulo": "6 Months After He Vanished, Old Footage Exposed a Secret 🎥😨 #UnsolvedMystery #Shocking",
@@ -2605,6 +2660,17 @@
      "visitas": 11112,
      "subs": 257,
      "dias": 14,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "WoWDoHmo6hw",
+     "titulo": "(TRUE STORY) 😨 Vanished of Mary Stewart Cerruti Discovered Trapped Inside Her Own Wall #TrueCrime",
+     "canal": "Media Meteor",
+     "visitas": 11906,
+     "subs": 11000,
+     "dias": 24,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -2630,39 +2696,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "HWX_N_fh_FY",
-     "titulo": "She Vanished Without a Trace 😢",
-     "canal": "Theory Minded Shorts",
-     "visitas": 4554,
-     "subs": 3380,
-     "dias": 30,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "cAMAzoEBmQw",
-     "titulo": "El Enigmático Caso de la Familia Tromp en 2016",
-     "canal": "Apocalipsico",
-     "visitas": 1045,
-     "subs": 117,
-     "dias": 27,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "NMvrsvC2wZs",
-     "titulo": "She Missed One Turn… and Found Her Missing Brother 😭",
-     "canal": "DraftMotivation",
-     "visitas": 26723,
-     "subs": 85900,
-     "dias": 15,
-     "idioma": "en",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -2677,20 +2710,20 @@
     "es": "leyendas de terror",
     "en": "scary folklore stories"
    },
-   "total": 66,
+   "total": 65,
    "notas": {
-    "demanda": 83.1,
-    "oportunidad": 90.0,
-    "hueco": 37.8,
+    "demanda": 79.8,
+    "oportunidad": 89.5,
+    "hueco": 35.0,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 25
    },
-   "demanda_es": 81.9,
-   "demanda_en": 85.0,
-   "mediana_dia": 13082,
-   "n_es": 9,
-   "n_en": 9,
+   "demanda_es": 76.3,
+   "demanda_en": 84.9,
+   "mediana_dia": 10642,
+   "n_es": 17,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
@@ -2701,6 +2734,17 @@
      "visitas": 104976,
      "subs": 1020,
      "dias": 2,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "14rzh1FYeBE",
+     "titulo": "What If You Lived With Every Japanese Urban Legend?",
+     "canal": "A.X. Horror",
+     "visitas": 94674,
+     "subs": 537,
+     "dias": 4,
      "idioma": "en",
      "ia": false,
      "destaca": true
@@ -2728,34 +2772,23 @@
      "destaca": true
     },
     {
-     "id": "nQ79KfmbNTk",
-     "titulo": "11 LEYENDAS DE TERROR que NO debes oír de noche 💀🌍",
-     "canal": "Terror sin Fronteras",
-     "visitas": 28201,
-     "subs": 321,
-     "dias": 5,
+     "id": "wLnYcUNob9M",
+     "titulo": "Las leyendas urbanas más aterradoras de Argentina, explicadas en 13 minutos",
+     "canal": "El del Gorro Azul",
+     "visitas": 295178,
+     "subs": 5890,
+     "dias": 26,
      "idioma": "es",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "dSoik_3xu04",
-     "titulo": "Creepiest Filipino Urban Legends Explained",
-     "canal": "Whisper",
-     "visitas": 149218,
-     "subs": 2700,
-     "dias": 31,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "L0NByqyOnrs",
-     "titulo": "LEYENDAS MEXICANAS DE ABUELOS (RELATOS DE TERROR REALES EN CAMPO)  vol.4",
-     "canal": "El Rincón de las Ánimas",
-     "visitas": 9822,
-     "subs": 2800,
-     "dias": 2,
+     "id": "w8TWuuajZHg",
+     "titulo": "Leyendas urbanas aterradoras de Japón en Colombia: una noche",
+     "canal": "EL DE LA CAPUCHA MOSTAZA",
+     "visitas": 11551,
+     "subs": 143,
+     "dias": 1,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -2773,22 +2806,22 @@
     "es": "leyendas de terror",
     "en": "scary folklore stories"
    },
-   "total": 48,
+   "total": 47,
    "notas": {
-    "demanda": 27.2,
-    "oportunidad": 71.4,
+    "demanda": 17.9,
+    "oportunidad": 78.6,
     "hueco": null,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 25
    },
-   "demanda_es": 27.2,
+   "demanda_es": 17.9,
    "demanda_en": null,
-   "mediana_dia": 369,
-   "n_es": 5,
-   "n_en": 0,
+   "mediana_dia": 145,
+   "n_es": 11,
+   "n_en": 1,
    "confianza": "baja",
-   "pct_ia": 20,
+   "pct_ia": 8,
    "ejemplos": [
     {
      "id": "TBiPuzBZUkw",
@@ -2797,6 +2830,17 @@
      "visitas": 64949,
      "subs": 8630,
      "dias": 44,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "mj75CCSXu2A",
+     "titulo": "¿Te atreverías a descubrir la historia de EL SILBÓN?😨  #terrorymisterio",
+     "canal": "Cuentos del Brasero",
+     "visitas": 35696,
+     "subs": 392,
+     "dias": 25,
      "idioma": "es",
      "ia": false,
      "destaca": true
@@ -2813,6 +2857,17 @@
      "destaca": true
     },
     {
+     "id": "VwRbznNtrWM",
+     "titulo": "5 reglas que NUNCA debes romper si escuchas al Pombero 😨 #pombero#historias#paraguay#horrorstories",
+     "canal": "PUNTO.0",
+     "visitas": 15374,
+     "subs": 141,
+     "dias": 35,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
      "id": "Pp4fqOOsO74",
      "titulo": "Caso #14: Caminaba Solo por el Río a la 1:12 AM… y Escuchó “¡Ay, Mis Hijos!” #Shorts",
      "canal": "Casos Nocturnos",
@@ -2824,26 +2879,15 @@
      "destaca": true
     },
     {
-     "id": "KCauhuUuofE",
-     "titulo": "3 reglas si ves a La Siguanaba",
+     "id": "-hKyE_YmcAs",
+     "titulo": "3 señales de que tu mamá es La Tunda",
      "canal": "LeyendasXterror",
-     "visitas": 1702,
-     "subs": 582,
-     "dias": 13,
+     "visitas": 1113,
+     "subs": 588,
+     "dias": 7,
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "E3laijejj20",
-     "titulo": "3 reglas si te quedas sola en el último metro 🚇 NO voltees #shorts #terror #metro",
-     "canal": "¿Y Tú Qué Harías?",
-     "visitas": 1341,
-     "subs": 2310,
-     "dias": 16,
-     "idioma": "es",
-     "ia": false,
-     "destaca": false
     }
    ]
   },
@@ -2858,23 +2902,34 @@
     "es": "misterios sin resolver",
     "en": "unsolved mysteries"
    },
-   "total": 63,
+   "total": 60,
    "notas": {
-    "demanda": 67.9,
-    "oportunidad": 75.0,
-    "hueco": 29.1,
+    "demanda": 65.7,
+    "oportunidad": 66.7,
+    "hueco": 28.2,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 50
    },
    "demanda_es": 69.5,
-   "demanda_en": 65.5,
-   "mediana_dia": 3320,
-   "n_es": 9,
-   "n_en": 9,
+   "demanda_en": 60.0,
+   "mediana_dia": 2897,
+   "n_es": 17,
+   "n_en": 17,
    "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
+    {
+     "id": "OKgqXYwevAw",
+     "titulo": "30 MINUTOS de MISTERIOS que NO Tenian EXPLICACION en los SIMPSONS",
+     "canal": "Simpsonología",
+     "visitas": 251969,
+     "subs": 15100,
+     "dias": 5,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
     {
      "id": "Vnd3B31jb14",
      "titulo": "Hallaron un BARRIL en el Bosque en 1985… 34 Años Después, una BIBLIOTECARIA Descubrió Quiénes Eran",
@@ -2929,17 +2984,6 @@
      "idioma": "es",
      "ia": false,
      "destaca": true
-    },
-    {
-     "id": "dkRvnf5jRUU",
-     "titulo": "4 MISTERIOS SIN RESOLVER PARA DORMIR | ¿Dónde están?",
-     "canal": "Historia Bajo Llave",
-     "visitas": 49436,
-     "subs": 949,
-     "dias": 21,
-     "idioma": "es",
-     "ia": false,
-     "destaca": true
     }
    ]
   },
@@ -2954,21 +2998,21 @@
     "es": "misterios sin resolver",
     "en": "unsolved mysteries"
    },
-   "total": 56,
+   "total": 52,
    "notas": {
-    "demanda": 41.8,
+    "demanda": 34.3,
     "oportunidad": 66.7,
-    "hueco": 43.6,
+    "hueco": 33.6,
     "tendencia": null,
     "facilidad": 100,
     "ingresos": 50
    },
-   "demanda_es": 33.3,
-   "demanda_en": 54.5,
-   "mediana_dia": 1471,
-   "n_es": 5,
-   "n_en": 4,
-   "confianza": "baja",
+   "demanda_es": 29.1,
+   "demanda_en": 42.0,
+   "mediana_dia": 1233,
+   "n_es": 10,
+   "n_en": 8,
+   "confianza": "alta",
    "pct_ia": 0,
    "ejemplos": [
     {
@@ -2994,92 +3038,602 @@
      "destaca": true
     },
     {
-     "id": "rBFRhWQzfHA",
-     "titulo": "The nin with unexplained pregnancy #shorts",
-     "canal": "Era files",
-     "visitas": 13880,
-     "subs": 11500,
-     "dias": 9,
-     "idioma": "en",
-     "ia": false,
-     "destaca": true
-    },
-    {
-     "id": "sEoUYJW1QPQ",
-     "titulo": "👻😱 ¡MISTERIOSA SOMBRA CAPTADA EN VIDEO!",
-     "canal": "Paranormal 3:33",
-     "visitas": 12402,
-     "subs": 1920,
+     "id": "FQoxr70BG84",
+     "titulo": "QUÉ VISTE AQUÍ? 👁️ | Una grabación inquietante #shorts",
+     "canal": "GORILLA SESSIONS ",
+     "visitas": 50282,
+     "subs": 268,
      "dias": 24,
      "idioma": "es",
      "ia": false,
      "destaca": true
     },
     {
-     "id": "VFX3zjIve4M",
-     "titulo": "The Mysterious Disappearance of Asha Degree 😨",
-     "canal": "Frames Per 2nd",
-     "visitas": 124553,
-     "subs": 390000,
+     "id": "rBFRhWQzfHA",
+     "titulo": "The nin with unexplained pregnancy #shorts",
+     "canal": "Era files",
+     "visitas": 13880,
+     "subs": 11500,
+     "dias": 10,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "n1yCy9lHsC0",
+     "titulo": "When a Man FAKED Giant Penguin Footprints on a Florida Beach for 10 YEARS! 🐧👣😳",
+     "canal": "VandulMog",
+     "visitas": 33175,
+     "subs": 7070,
      "dias": 23,
      "idioma": "en",
      "ia": false,
-     "destaca": false
+     "destaca": true
     },
     {
-     "id": "t9UwBOgbQQs",
-     "titulo": "A Shark Vomited a Human Arm in Front of a Crowd    And the Tattoo Exposed a Murder 🦈",
-     "canal": "Frames Per 2nd",
-     "visitas": 35892,
-     "subs": 390000,
-     "dias": 7,
+     "id": "12WvME3gwQM",
+     "titulo": "Ranking Things we just can't explain  🤷",
+     "canal": "Lohmiu Ranks",
+     "visitas": 31666,
+     "subs": 1390,
+     "dias": 24,
      "idioma": "en",
+     "ia": false,
+     "destaca": true
+    }
+   ]
+  },
+  {
+   "id": "exp-inventos-olvidados",
+   "nombre": "Inventos olvidados",
+   "tema": "Exploración",
+   "formato": "largo",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "es": "inventos olvidados"
+   },
+   "total": 57,
+   "notas": {
+    "demanda": 52.1,
+    "oportunidad": 75.0,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": 52.1,
+   "demanda_en": null,
+   "mediana_dia": 843,
+   "n_es": 6,
+   "n_en": 0,
+   "confianza": "media",
+   "pct_ia": 0,
+   "ejemplos": [
+    {
+     "id": "sA7HBiLvzGY",
+     "titulo": "Los JUBILADOS Compran en Secreto Estos 10 Coches OLVIDADOS: Más CÓMODOS que Uno Nuevo y BARATOS",
+     "canal": "Turbo Noticias",
+     "visitas": 19130,
+     "subs": 8140,
+     "dias": 2,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "8-dnXwo3tgc",
+     "titulo": "2 Horas de Historias para Dormir | Inventos Creados por Error que Cambiaron el Mundo",
+     "canal": "Plato Explica",
+     "visitas": 51441,
+     "subs": 768,
+     "dias": 8,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "M3Jkj_iVhzA",
+     "titulo": "¿Por qué alguien creó esto? 10 inventos absurdos de la historia",
+     "canal": "El Archivo del Absurdo",
+     "visitas": 41281,
+     "subs": 99,
+     "dias": 26,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "4TFk3YpIhnA",
+     "titulo": "15 inventos de nuestros abuelos para sobrevivir SIN ELECTRICIDAD",
+     "canal": "Sketches Del Día Del Juicio",
+     "visitas": 2520,
+     "subs": 98,
+     "dias": 21,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "mAnJtPUxmR8",
+     "titulo": "1920 vs. Realidad: Los inventos que prometieron revolucionar el mundo",
+     "canal": "NEXUM",
+     "visitas": 1570,
+     "subs": 2,
+     "dias": 28,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "cwgE5q4YxDU",
+     "titulo": "1900 El Robot Gigante Olvidado que Desafio a la Historia DE TARTARIA",
+     "canal": "mente abierta",
+     "visitas": 683,
+     "subs": 97000,
+     "dias": 23,
+     "idioma": "es",
      "ia": false,
      "destaca": false
     }
    ]
+  },
+  {
+   "id": "exp-inventos-olvidados",
+   "nombre": "Inventos olvidados",
+   "tema": "Exploración",
+   "formato": "short",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "es": "inventos olvidados"
+   },
+   "total": null,
+   "notas": {
+    "demanda": null,
+    "oportunidad": null,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": null,
+   "mediana_dia": null,
+   "n_es": 0,
+   "n_en": 0,
+   "confianza": "baja",
+   "pct_ia": null,
+   "ejemplos": []
+  },
+  {
+   "id": "exp-mitologia-griega-historia",
+   "nombre": "Mitologia griega historia",
+   "tema": "Exploración",
+   "formato": "largo",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "es": "mitologia griega historia"
+   },
+   "total": 53,
+   "notas": {
+    "demanda": 55.1,
+    "oportunidad": 53.8,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": 55.1,
+   "demanda_en": null,
+   "mediana_dia": 1095,
+   "n_es": 16,
+   "n_en": 0,
+   "confianza": "alta",
+   "pct_ia": 0,
+   "ejemplos": [
+    {
+     "id": "EbwEmCbjpSo",
+     "titulo": "Así Murieron los VILLANOS de la Mitología Griega",
+     "canal": "Mentes de la Historia",
+     "visitas": 223545,
+     "subs": 1280,
+     "dias": 25,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "cK-DgVHp_oY",
+     "titulo": "Sacrificadas: los Rituales Más Perturbadores de los Mitos Griegos",
+     "canal": "Olimpo Cruel",
+     "visitas": 4063,
+     "subs": 33,
+     "dias": 1,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "QQ4RA7J9k5U",
+     "titulo": "MITOLOGÍA GRIEGA en 20 minutos: todos los dioses del Olimpo explicados 🏛️",
+     "canal": "Mente curiosa",
+     "visitas": 30095,
+     "subs": 742,
+     "dias": 11,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "xdRegmj944Q",
+     "titulo": "Las Maldiciones Más Crueles De La Mitología Griega",
+     "canal": "Noctu",
+     "visitas": 23725,
+     "subs": 1220,
+     "dias": 9,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "Z9bTFVEqtqs",
+     "titulo": "Cómo murió cada mujer de la mitología griega (ninguna tuvo un final feliz)",
+     "canal": "Su Último Día",
+     "visitas": 16829,
+     "subs": 512,
+     "dias": 17,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "dBZS5Ce7BbY",
+     "titulo": "Mitología Griega COMPLETA para Dormir | Dioses, Héroes y Constelaciones (+2 horas y media)",
+     "canal": "Bajo las estrellas de Atenea",
+     "visitas": 6229,
+     "subs": 80,
+     "dias": 21,
+     "idioma": "es",
+     "ia": false,
+     "destaca": true
+    }
+   ]
+  },
+  {
+   "id": "exp-mitologia-griega-historia",
+   "nombre": "Mitologia griega historia",
+   "tema": "Exploración",
+   "formato": "short",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "es": "mitologia griega historia"
+   },
+   "total": null,
+   "notas": {
+    "demanda": null,
+    "oportunidad": null,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": null,
+   "mediana_dia": null,
+   "n_es": 0,
+   "n_en": 0,
+   "confianza": "baja",
+   "pct_ia": null,
+   "ejemplos": []
+  },
+  {
+   "id": "exp-megaprojects-engineering",
+   "nombre": "Megaprojects engineering",
+   "tema": "Exploración",
+   "formato": "largo",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "en": "megaprojects engineering"
+   },
+   "total": 55,
+   "notas": {
+    "demanda": 51.1,
+    "oportunidad": 66.7,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": 51.1,
+   "mediana_dia": 778,
+   "n_es": 0,
+   "n_en": 16,
+   "confianza": "alta",
+   "pct_ia": 0,
+   "ejemplos": [
+    {
+     "id": "QLBZpIVnZog",
+     "titulo": "IMPOSSIBLE ENGINEERING | How China's Giant Starfish Airport Actually Works",
+     "canal": "The Extraordinary Explained",
+     "visitas": 68209,
+     "subs": 1260,
+     "dias": 15,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "QCGMF0_dY84",
+     "titulo": "IMPOSSIBLE MEGAPROJECTS: The Hidden Side of Modern Engineering | 4K Travel Documentary",
+     "canal": "Earth Beyond Limits",
+     "visitas": 47829,
+     "subs": 1640,
+     "dias": 30,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "NAI8_1hJGsg",
+     "titulo": "IMPOSSIBLE DESERT MEGAPROJECTS | Engineering Beyond Imagination | 4K Documentary",
+     "canal": "Earth Beyond Limits",
+     "visitas": 31671,
+     "subs": 1640,
+     "dias": 28,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "hNdDzBYLAJs",
+     "titulo": "Europe's MOST Hated Tunnel Is Finally Getting What It Deserves",
+     "canal": "CoreBuilds",
+     "visitas": 27205,
+     "subs": 122,
+     "dias": 25,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "gALe1VyCPiI",
+     "titulo": "How Norway Built So Much in 2026 It Felt Illegal to Europe",
+     "canal": "Maren Norway",
+     "visitas": 3682,
+     "subs": 350,
+     "dias": 6,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "jzGzBaOvOEg",
+     "titulo": "China Is Building a Dam 3x Bigger Than Three Gorges..",
+     "canal": "Monumental Megaprojects",
+     "visitas": 5177,
+     "subs": 810,
+     "dias": 12,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    }
+   ]
+  },
+  {
+   "id": "exp-megaprojects-engineering",
+   "nombre": "Megaprojects engineering",
+   "tema": "Exploración",
+   "formato": "short",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "en": "megaprojects engineering"
+   },
+   "total": null,
+   "notas": {
+    "demanda": null,
+    "oportunidad": null,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": null,
+   "mediana_dia": null,
+   "n_es": 0,
+   "n_en": 0,
+   "confianza": "baja",
+   "pct_ia": null,
+   "ejemplos": []
+  },
+  {
+   "id": "exp-how-ancient-people-lived",
+   "nombre": "How ancient people lived",
+   "tema": "Exploración",
+   "formato": "largo",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "en": "how ancient people lived"
+   },
+   "total": 57,
+   "notas": {
+    "demanda": 56.5,
+    "oportunidad": 70.0,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": 56.5,
+   "mediana_dia": 1225,
+   "n_es": 0,
+   "n_en": 9,
+   "confianza": "alta",
+   "pct_ia": 0,
+   "ejemplos": [
+    {
+     "id": "09aUhS56Dhk",
+     "titulo": "Ancient Humans Had Worms Living Inside Them (here's what they did)",
+     "canal": "Life Before Lights",
+     "visitas": 151718,
+     "subs": 250,
+     "dias": 2,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "ycRnWtBWdao",
+     "titulo": "What Did Ancient Humans Really Do When Night Fell?",
+     "canal": "PastPulse",
+     "visitas": 22560,
+     "subs": 351,
+     "dias": 3,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "3qoOV-LmjZs",
+     "titulo": "Ancient Humans Had No Doors or Locks. So How Did They Get Privacy?",
+     "canal": "PastPulse",
+     "visitas": 18711,
+     "subs": 351,
+     "dias": 12,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "tErPkiXAL9A",
+     "titulo": "How did Ancient Humans Maintain Privacy Without Bedroom?",
+     "canal": "Primitive Actually",
+     "visitas": 6353,
+     "subs": 14,
+     "dias": 5,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "aQcbHzJl8EE",
+     "titulo": "The Shocking Things Ancient Humans Did For Pleasure",
+     "canal": "Rio Explains",
+     "visitas": 31112,
+     "subs": 57,
+     "dias": 31,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    },
+    {
+     "id": "d0nlM6-3Yhs",
+     "titulo": "How Did Ancient Humans Get Any Privacy? ",
+     "canal": "Lost Eras",
+     "visitas": 1082,
+     "subs": 22,
+     "dias": 23,
+     "idioma": "en",
+     "ia": false,
+     "destaca": true
+    }
+   ]
+  },
+  {
+   "id": "exp-how-ancient-people-lived",
+   "nombre": "How ancient people lived",
+   "tema": "Exploración",
+   "formato": "short",
+   "exploracion": true,
+   "aviso": null,
+   "busquedas": {
+    "en": "how ancient people lived"
+   },
+   "total": null,
+   "notas": {
+    "demanda": null,
+    "oportunidad": null,
+    "hueco": null,
+    "tendencia": null,
+    "facilidad": 50,
+    "ingresos": 50
+   },
+   "demanda_es": null,
+   "demanda_en": null,
+   "mediana_dia": null,
+   "n_es": 0,
+   "n_en": 0,
+   "confianza": "baja",
+   "pct_ia": null,
+   "ejemplos": []
   }
  ],
  "exploracion": {
-  "entran": [],
-  "salen": []
+  "entran": [
+   "ancient humans",
+   "deep sea",
+   "comportamiento humano",
+   "antigua roma"
+  ],
+  "salen": [
+   "mitologia griega historia",
+   "megaprojects engineering",
+   "how ancient people lived",
+   "inventos olvidados"
+  ]
  },
  "evolucion": [
   {
    "fecha": "2026-12-29",
    "total": {
     "imperio-romano/largo": 64,
-    "imperio-romano/short": 59,
-    "antiguo-egipto/largo": 59,
-    "antiguo-egipto/short": 61,
-    "civilizaciones-perdidas/largo": 60,
-    "civilizaciones-perdidas/short": 50,
-    "edad-media/largo": 66,
-    "edad-media/short": 63,
-    "segunda-guerra-mundial/largo": 61,
-    "segunda-guerra-mundial/short": 55,
-    "biografias/largo": 67,
-    "biografias/short": 60,
-    "espacio/largo": 67,
-    "espacio/short": 76,
-    "que-pasaria-si/largo": 70,
-    "que-pasaria-si/short": 70,
+    "imperio-romano/short": 61,
+    "antiguo-egipto/largo": 63,
+    "antiguo-egipto/short": 62,
+    "civilizaciones-perdidas/largo": 61,
+    "civilizaciones-perdidas/short": 55,
+    "edad-media/largo": 64,
+    "edad-media/short": 65,
+    "segunda-guerra-mundial/largo": 62,
+    "segunda-guerra-mundial/short": 57,
+    "biografias/largo": 64,
+    "biografias/short": 59,
+    "espacio/largo": 72,
+    "espacio/short": 75,
+    "que-pasaria-si/largo": 73,
+    "que-pasaria-si/short": 75,
     "cuerpo-humano/largo": 66,
-    "cuerpo-humano/short": 55,
-    "animales/largo": 43,
-    "animales/short": 50,
-    "oceano-profundo/largo": 63,
-    "oceano-profundo/short": 53,
-    "psicologia/largo": 64,
+    "cuerpo-humano/short": 58,
+    "animales/largo": 50,
+    "animales/short": 53,
+    "oceano-profundo/largo": 64,
+    "oceano-profundo/short": 62,
+    "psicologia/largo": 63,
     "psicologia/short": 67,
     "true-crime/largo": 56,
-    "true-crime/short": 40,
-    "desapariciones/largo": 58,
-    "desapariciones/short": 44,
-    "leyendas-terror/largo": 66,
-    "leyendas-terror/short": 48,
-    "misterios-sin-resolver/largo": 63,
-    "misterios-sin-resolver/short": 56
+    "true-crime/short": 49,
+    "desapariciones/largo": 57,
+    "desapariciones/short": 42,
+    "leyendas-terror/largo": 65,
+    "leyendas-terror/short": 47,
+    "misterios-sin-resolver/largo": 60,
+    "misterios-sin-resolver/short": 52,
+    "exp-inventos-olvidados/largo": 57,
+    "exp-inventos-olvidados/short": null,
+    "exp-mitologia-griega-historia/largo": 53,
+    "exp-mitologia-griega-historia/short": null,
+    "exp-megaprojects-engineering/largo": 55,
+    "exp-megaprojects-engineering/short": null,
+    "exp-how-ancient-people-lived/largo": 57,
+    "exp-how-ancient-people-lived/short": null
    }
   }
  ]
