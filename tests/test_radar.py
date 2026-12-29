@@ -59,6 +59,15 @@ class Pruebas(unittest.TestCase):
         self.assertEqual([x["formato"] for x in v], ["largo", "short"])
         self.assertEqual(d["otro idioma"], 1)
 
+    def test_portugues_no_cuenta_como_espanol(self):
+        for t in ("Veja o Quanto o Universo É Imenso (Dimensões Aterrorizantes)", "IMPÉRIO ROMANO — A História Completa",
+                  "O que você não sabe sobre Roma"):
+            self.assertTrue(p.idioma_distinto(t, "es"), t)
+        for t in ("La Historia Completa del Imperio Romano", "Imperio bizantino: la última Roma que sobrevivió mil años",
+                  "Lo más frío del universo no está en el espacio", "Julio César rodeó una ciudad", "Los dos Césares",
+                  "Barça: historia de los colores", "¿Quién rompió las murallas de Constantinopla?"):
+            self.assertFalse(p.idioma_distinto(t, "es"), t)
+
     def test_pistas_de_ia(self):
         si = ["Roma creada con inteligencia artificial", "Rome #aivideo", "made with AI"]
         no = ["La historia de Maia", "Said the emperor"]

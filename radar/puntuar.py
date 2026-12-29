@@ -24,6 +24,10 @@ fyp parati youtube youtubeshorts shortsvideo trending documental documentary com
 datos curiosidades new nuevo ever never most top parte part episodio episode ai ia shortsfeed ytshorts reels tiktok""".split())
 MARCAS_ES = set("el la los las de del que en por para con una un se su como mas es y lo al fue".split())
 MARCAS_EN = set("the of and to in is that for with how what why this you your are was were it from on".split())
+# Palabras con grafía portuguesa: ninguna existe en español.
+SENAL_PT = re.compile(r"[ãõçêôà]|\b(é|uma|umas|história|histórias|império|impérios|muito|foi|isso|seu|sua|pela|pelo|"
+                      r"mistérios|ciência|terríveis|incríveis|quem|veja)\b")
+MARCAS_SOLO_ES = {"el", "los", "las", "la", "del", "y", "en", "una"}
 PISTAS_IA = re.compile(
     r"\b(ai[ -]?(generated|video|animation|film|art|history|story|movie|documentary)|made with ai|generated (by|with) ai|"
     r"(hecho|creado|generado|generada|creada|animado|recreado)s? (con|por) (la )?(ia|inteligencia artificial)|"
@@ -41,6 +45,8 @@ def fecha_de(texto):
 
 def idioma_distinto(titulo, esperado):
     palabras = re.findall(r"[a-z]+", simplificar(titulo))
+    if esperado == "es" and SENAL_PT.search(titulo.lower()) and not MARCAS_SOLO_ES & set(palabras):
+        return True
     es, en = (sum(p in m for p in palabras) for m in (MARCAS_ES, MARCAS_EN))
     return en >= es + 2 if esperado == "es" else es >= en + 2
 
