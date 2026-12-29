@@ -24,6 +24,26 @@ def nota(bruto, historico=()):
 
 
 class Pruebas(unittest.TestCase):
+    def test_recategorizar(self):
+        base = {"titulo": "La vida en Roma", "idioma": "es", "nicho": "roma"}
+        v = [dict(base, id=i) for i in "abcde"] + [dict(base, id="a", idioma="en")]
+        r, c = p.recategorizar(v, {"a": "roma", "b": "espacio", "c": "fuera", "d": "dudoso"})
+        self.assertEqual({x["id"]: x["nicho"] for x in r}, {"a": "roma", "b": "espacio"})
+        self.assertEqual(len(r), 2)
+        self.assertEqual(c, {"confirmados": 1, "movidos": 1, "fuera": 1, "dudoso": 1, "sin clasificar": 1})
+
+    def test_suscriptores_cortados(self):
+        self.assertIsNone(p.subs_fiables({"numberOfSubscribers": 456, "viewCount": 775000}))
+        self.assertEqual(p.subs_fiables({"numberOfSubscribers": 157, "viewCount": 157000, "firmas": 1}), 157)
+        self.assertEqual(p.subs_fiables({"numberOfSubscribers": 5000, "viewCount": 9000}), 5000)
+        d = {"id": "x", "creators": ["A", "B"], "channel_follower_count": 456}
+        self.assertIsNone(r.ficha(d, "b")["numberOfSubscribers"])
+
+    def test_idioma_real(self):
+        self.assertEqual(p.idioma_real({"titulo": "How the war was lost", "idioma": "es"}), "en")
+        self.assertEqual(p.idioma_real({"titulo": "Roma", "idioma": "es"}), "es")
+        self.assertEqual(p.idioma_real({"titulo": "La guerra", "idioma": "es", "audio": "en-US"}), "en")
+
     def test_un_viral_no_dispara_la_nota(self):
         normal = [video(i, l) for l in ("es", "en") for i in range(9)]
         viral = copy.deepcopy(normal)

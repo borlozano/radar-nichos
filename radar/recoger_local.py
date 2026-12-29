@@ -16,7 +16,7 @@ import urllib.parse
 from radar.comun import guardar, leer, lista_nichos, ruta
 
 YTDLP = os.path.expanduser("~/.local/share/radar-ytdlp/ytdlp.sh")
-PAUSA = (8, 13)          # segundos entre peticiones: por debajo de ~300 vídeos por hora
+PAUSA = (5, 9)           # segundos entre peticiones: unos 300 vídeos por hora, el límite orientativo
 SENAL_BLOQUEO = re.compile(r"not a bot|HTTP Error 429|Too Many Requests|rate.?limit", re.I)
 
 
@@ -66,15 +66,33 @@ def turnos(listas, cuantos):
                 yield (ids[ronda],) + clave
 
 
+def tira(d):
+    """Fotogramas repartidos por todo el vídeo (láminas de 5x5): dirección, cuántas láminas y segundos entre fotogramas."""
+    for f in d.get("formats") or []:
+        if f.get("format_id") == "sb1" and f.get("fragments") and f.get("fps"):
+            url = f["fragments"][0].get("url") or ""
+            if url.startswith("https://i.ytimg.com/sb/"):
+                return {"url": url, "laminas": len(f["fragments"]), "paso": round(1 / f["fps"], 2)}
+    return None
+
+
 def ficha(d, busqueda):
     ts = d.get("timestamp")
     fecha = dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat() if ts else None
     vivo = d.get("live_status") in ("is_live", "is_upcoming", "was_live", "post_live")
-    return {"id": d.get("id"), "title": d.get("title"), "viewCount": d.get("view_count"), "date": fecha,
+    # Con dos o más canales firmando, yt-dlp corta la cifra de suscriptores (4,56 M se queda en 456): no se usa.
+    firmas = max(1, len(d.get("creators") or []))
+    return {"firmas": firmas, "id": d.get("id"), "title": d.get("title"), "viewCount": d.get("view_count"), "date": fecha,
             "type": "stream" if vivo else "shorts" if d.get("media_type") == "short" else "video",
-            "input": busqueda, "numberOfSubscribers": d.get("channel_follower_count"),
+            "input": busqueda, "numberOfSubscribers": d.get("channel_follower_count") if firmas == 1 else None,
             "channelName": d.get("channel"), "duration": d.get("duration"), "text": (d.get("description") or "")[:1500],
-            "hashtags": (d.get("tags") or [])[:40]}
+            "hashtags": (d.get("tags") or [])[:40],
+            # Pistas para clasificar: llegan en la misma respuesta, sin pedir nada más.
+            "categoria_yt": (d.get("categories") or [None])[0], "idioma_audio": d.get("language"),
+            "capitulos": [str(c.get("title"))[:60] for c in (d.get("chapters") or [])[:8]],
+            "me_gusta": d.get("like_count"), "comentarios": d.get("comment_count"), "tira": tira(d),
+            # Gráfico público de "lo más repetido": 100 valores de 0 a 1. Solo lo tienen los vídeos con bastantes visitas.
+            "repetido": [round(h.get("value") or 0, 2) for h in d.get("heatmap") or []]}
 
 
 def main():
@@ -84,6 +102,7 @@ def main():
     a.add_argument("--shorts", type=int, default=4)
     a.add_argument("--continuar", action="store_true", help="suma a los datos de ayer si se pasa de medianoche")
     a.add_argument("--exploracion", action="store_true", help="incluye los temas de exploración (vídeo largo)")
+    a.add_argument("--otro-angulo", action="store_true", help="hace la segunda búsqueda de cada nicho y empieza por ella")
     a = a.parse_args()
     config = leer(ruta("config", "nichos.json"))
     hoy = dt.date.today().isoformat()
@@ -116,6 +135,17 @@ def main():
                     cola["ampliadas"].append(clave)
                     guardar(p_cola, cola)
                     print("ampliada %s: %d" % (clave, len(lista)), flush=True)
+        # Búsqueda desde otro ángulo: sus resultados pasan delante de los ya conocidos.
+        for n in config["nichos"] if a.otro_angulo else []:
+            for idioma in ("es", "en"):
+                clave = "|".join((n["id"], idioma, "largo"))
+                if n.get("otra_" + idioma) and clave not in cola.setdefault("angulos", []):
+                    lista = cola["listas"][clave]
+                    nuevos_ids = [v for v in buscar(n, idioma, "largo", config["visitas_minimas"], True) if v not in lista]
+                    cola["listas"][clave] = nuevos_ids + lista
+                    cola["angulos"].append(clave)
+                    guardar(p_cola, cola)
+                    print("otro ángulo %s: %d nuevos" % (clave, len(nuevos_ids)), flush=True)
         nichos = {n["id"]: n for n in todos}
         listas = {tuple(k.split("|")): v for k, v in cola["listas"].items() if k.split("|")[0] in nichos}
         for vid, nid, idioma, formato in turnos(listas, {"largo": a.largos, "short": a.shorts}):

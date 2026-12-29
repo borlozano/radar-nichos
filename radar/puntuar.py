@@ -2,10 +2,12 @@
 import datetime as dt
 import math
 import re
+import sys
 from collections import defaultdict
 from statistics import median
 
 from radar.comun import exploracion_activa, guardar, leer, lista_nichos, ruta, simplificar, slug
+from radar.estilos import resumen as resumen_estilos
 
 FORMATOS = ("largo", "short")
 # Visitas/día que equivalen a 0 y a 100 puntos de demanda (escala logarítmica).
@@ -38,6 +40,21 @@ PISTAS_IA = re.compile(
     r"(hecho|creado|generado|generada|creada|animado|recreado)s? (con|por) (la )?(ia|inteligencia artificial)|"
     r"(video|imagenes|animacion|arte) (con|de|por) ia|midjourney|kling ai|runwayml|sora ai|veo ?3|heygen|"
     r"aivideo|aigenerated|aiart|inteligenciaartificial|videoia|iavideo)\b")
+
+
+def subs_fiables(v):
+    """Suscriptores, o None si la cifra puede estar cortada (vídeos firmados por varios canales, recogidos sin ese dato)."""
+    subs = v.get("numberOfSubscribers")
+    if not isinstance(subs, (int, float)) or subs <= 0:
+        return None
+    if not v.get("firmas") and subs < 1000 and (v.get("viewCount") or 0) > subs:
+        return None
+    return int(subs)
+
+
+def completar(bruto, detalles):
+    """Sustituye las fichas repetidas por su versión más completa, sin perder la búsqueda de origen."""
+    return [dict(detalles[v["id"]], input=v.get("input")) if v.get("id") in detalles else v for v in bruto]
 
 
 def fecha_de(texto):
@@ -98,7 +115,7 @@ def limpiar(bruto, nichos, ahora, dias_maximos, minimas=0):
             continue
         titulo = str(v.get("title") or "")[:200]
         etiquetas = [str(h) for h in (v.get("hashtags") or [])]
-        subs = v.get("numberOfSubscribers")
+        subs = subs_fiables(v)
         texto = simplificar(" ".join([titulo, str(v.get("text") or ""), " ".join(etiquetas).replace("#", " ")]))
         for nicho, idioma in sitios:
             if (vid, nicho, idioma) in vistos:
@@ -114,9 +131,36 @@ def limpiar(bruto, nichos, ahora, dias_maximos, minimas=0):
                 "formato": "short" if v["type"] == "shorts" else "largo",
                 "canal": str(v.get("channelName") or "")[:100],
                 "visitas": int(visitas), "por_dia": visitas / max(dias, 1), "dias": round(max(dias, 0)),
-                "subs": int(subs) if isinstance(subs, (int, float)) and subs > 0 else None,
-                "ia": bool(PISTAS_IA.search(texto)), "etiquetas": etiquetas})
+                "subs": subs,
+                "ia": bool(PISTAS_IA.search(texto)), "etiquetas": etiquetas,
+                "audio": v.get("idioma_audio"), "duracion": v.get("duration")})
     return salida, dict(descartes)
+
+
+def idioma_real(v):
+    """Idioma del audio si se conoce; si no, el que delata el título."""
+    audio = str(v.get("audio") or "")[:2]
+    if audio in ("es", "en"):
+        return audio
+    palabras = re.findall(r"[a-z]+", simplificar(v["titulo"]))
+    es, en = (sum(p in m for p in palabras) for m in (MARCAS_ES, MARCAS_EN))
+    return "es" if es > en else "en" if en > es else v["idioma"]
+
+
+def recategorizar(videos, categorias):
+    """El tema lo decide el contenido, no la búsqueda. Cada vídeo cuenta una sola vez.
+
+    Devuelve los vídeos que puntúan y cuántos se quedan fuera por cada motivo.
+    """
+    salida, cuenta = {}, defaultdict(set)
+    for v in videos:
+        nicho = categorias.get(v["id"])
+        if nicho in (None, "fuera", "dudoso"):
+            cuenta[nicho or "sin clasificar"].add(v["id"])
+            continue
+        cuenta["movidos" if nicho != v["nicho"] else "confirmados"].add(v["id"])
+        salida.setdefault(v["id"], dict(v, nicho=nicho, idioma=idioma_real(v)))
+    return list(salida.values()), {k: len(x) for k, x in cuenta.items()}
 
 
 def destaca(v):
@@ -162,9 +206,39 @@ def confianza(n_es, n_en, exploracion):
 
 
 def ejemplo(v):
-    campos = ("id", "titulo", "canal", "visitas", "subs", "dias", "idioma", "ia")
-    return dict({k: v[k] for k in campos}, destaca=destaca(v))
+    campos = ("id", "titulo", "canal", "visitas", "subs", "dias", "idioma", "nicho")
+    return dict({k: v.get(k) for k in campos}, destaca=destaca(v), minutos=round(v["duracion"] / 60) if v.get("duracion") else None)
 
+
+def primeros(videos, clave, cuantos=3):
+    """Los mejores según la clave, uno por canal."""
+    vistos, salida = set(), []
+    for v in sorted(videos, key=clave, reverse=True):
+        if v["canal"] not in vistos:
+            vistos.add(v["canal"])
+            salida.append(ejemplo(v))
+    return salida[:cuantos]
+
+
+def tops(videos):
+    """Los más vistos y los de canales pequeños que más superan su tamaño."""
+    salida = {}
+    for f in FORMATOS:
+        vs = [v for v in videos if v["formato"] == f]
+        peq = [v for v in vs if v["subs"] and 100 <= v["subs"] <= 100000 and v["visitas"] >= 20000]
+        salida[f] = {"vistos": primeros(vs, lambda v: v["visitas"]),
+                     "sorpresas": primeros(peq, lambda v: v["visitas"] / v["subs"])}
+    return salida
+
+
+def duraciones(videos):
+    """Éxito de los canales pequeños según la duración, solo vídeo largo."""
+    salida = []
+    for nombre, a, b in (("Menos de 8 min", 0, 480), ("8 a 20 min", 480, 1200), ("20 a 60 min", 1200, 3600), ("Más de 1 hora", 3600, 1e9)):
+        vs = [v for v in videos if v["formato"] == "largo" and v.get("duracion") and a <= v["duracion"] < b
+              and v["subs"] and v["subs"] <= 100000]
+        salida.append({"nombre": nombre, "n": len(vs), "exitos": sum(map(destaca, vs))})
+    return salida
 
 def puntuar(videos, nichos, pesos, historico):
     grupos = defaultdict(list)
@@ -204,6 +278,7 @@ def puntuar(videos, nichos, pesos, historico):
                 "n_es": len(es), "n_en": len(en),
                 "confianza": confianza(len(es), len(en), n.get("exploracion")),
                 "pct_ia": round(100 * sum(v["ia"] for v in todos) / len(todos)) if todos else None,
+                "vistos": primeros(todos, lambda v: v["visitas"]),
                 "ejemplos": [ejemplo(v) for v in unicos]})
     return resultado
 
@@ -252,16 +327,33 @@ def rotar(activos, resultado, nuevos, probados, semana):
             "salen": [a["termino"] for a in salen], "probados": {**probados, **{i: semana for i in fuera}}}
 
 
+def estilos_por_nicho(videos, estilos):
+    cuenta = defaultdict(lambda: defaultdict(int))
+    for v in videos:
+        if v["formato"] == "largo" and v["id"] in estilos:
+            cuenta[v["nicho"]][estilos[v["id"]]] += 1
+    return cuenta
+
+
 def main():
     ahora = dt.datetime.now(dt.timezone.utc)
     config = leer(ruta("config", "nichos.json"))
     estado = leer(ruta("datos", "exploracion.json"), {})
     historico = leer(ruta("datos", "historico.json"), [])
     hoy = ahora.date().isoformat()
+    # Si hoy ya se rotó la exploración, se repite desde el estado anterior: si no, sus temas desaparecerían.
+    if estado.get("fecha") and (ahora.date() - dt.date.fromisoformat(estado["fecha"])).days < 5:
+        estado = estado.get("previo") or {}
     nichos = lista_nichos(config, estado)
-    bruto = leer(ruta("datos", "bruto.json"), [])
+    bruto = leer(sys.argv[1] if len(sys.argv) > 1 else ruta("datos", "bruto.json"), [])
+    bruto = completar(bruto, leer(ruta("datos", "bruto_detalles.json"), {}))
     videos, descartes = limpiar(bruto, nichos, ahora, config["dias_maximos_video"], config["visitas_minimas"])
     print("Vídeos útiles: %d de %d · Descartes: %s" % (len(videos), len(bruto), descartes))
+
+    videos, clasificacion = recategorizar(videos, leer(ruta("datos", "categorias.json"), {}))
+    print("Clasificación:", clasificacion)
+    if clasificacion.get("sin clasificar", 0) > 0.05 * (len(videos) + 1):
+        raise SystemExit("Faltan vídeos por clasificar: usa python3 -m radar.clasificar pendientes")
 
     # Un tema de exploración que no se ha escaneado no aparece ni se da por malo.
     con_datos = {v["nicho"] for v in videos}
@@ -281,20 +373,24 @@ def main():
                       "total": {"%s/%s" % (r["id"], r["formato"]): r["total"] for r in resultado}})
     historico = historico[-104:]
 
-    repetida = estado.get("fecha") and (ahora.date() - dt.date.fromisoformat(estado["fecha"])).days < 5
     explorado = any(n.get("exploracion") for n in nichos)
     nuevo = estado
-    if explorado and not repetida:
+    if explorado:
         semana = estado.get("semana", 0) + 1
         probados = estado.get("probados", {})
         nuevo = rotar(exploracion_activa(config, estado), resultado,
                       candidatos(videos, nichos, probados, semana), probados, semana)
         nuevo["fecha"] = hoy
+        nuevo["previo"] = {k: x for k, x in estado.items() if k != "previo"}
         guardar(ruta("datos", "exploracion.json"), nuevo)
     guardar(ruta("datos", "historico.json"), historico)
+    estilos = leer(ruta("datos", "estilos.json"), {})
     guardar(ruta("datos", "informe.json"), {
+        "estilos": resumen_estilos(videos, estilos), "tops": tops(videos), "duraciones": duraciones(videos),
+        "canales": len({v["canal"] for v in videos}),
+        "estilos_nicho": estilos_por_nicho(videos, estilos),
         "fecha": hoy, "semanas": len(historico), "videos": len({v["id"] for v in videos}),
-        "pesos": config["pesos"], "nichos": resultado,
+        "pesos": config["pesos"], "nichos": resultado, "clasificacion": clasificacion,
         "exploracion": {"entran": nuevo.get("entran", []), "salen": nuevo.get("salen", [])},
         "evolucion": [{"fecha": s["fecha"], "total": s["total"]} for s in historico[-12:]]})
     print("Informe guardado: %d nichos con nota" % len(con_nota))
