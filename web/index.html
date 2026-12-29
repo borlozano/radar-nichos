@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radar de nichos para vídeo con IA</title>
+<style>
+:root{--plano:#f9f9f9;--sup:#fff;--tinta:#191919;--tinta2:#666;--linea:#e7e7e7;--barra:#257de0;--pista:#e7e7e7;--sube:#006c10;--aviso:#fbb315}
+@media (prefers-color-scheme:dark){:root{--plano:#0b0b0b;--sup:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--linea:#303030;--barra:#338ced;--pista:#303030;--sube:#53c556}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plano);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+p{margin:0 0 12px}.sub{color:var(--tinta2)}a{color:inherit}
+.nota{border-left:3px solid var(--aviso);padding:4px 12px;margin:16px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
+.filtros label{display:grid;gap:2px;font-size:.8125rem;color:var(--tinta2);flex:1 1 150px}
+select{font:inherit;color:var(--tinta);background:var(--sup);border:1px solid var(--linea);border-radius:6px;padding:8px;width:100%;min-height:44px}
+:focus-visible{outline:2px solid var(--barra);outline-offset:2px}
+#lista{background:var(--sup);border:1px solid var(--linea);border-radius:8px}
+details.n+details.n{border-top:1px solid var(--linea)}
+summary{cursor:pointer}
+.n>summary{display:grid;grid-template-columns:minmax(0,1fr) 34% 3ch;gap:4px 16px;align-items:center;padding:14px 16px;list-style:none}
+.n>summary::-webkit-details-marker{display:none}
+.n>summary:hover{background:var(--plano)}
+.nom{font-weight:600}.meta{display:block;font-weight:400;font-size:.8125rem;color:var(--tinta2)}
+.pista{height:8px;background:var(--pista);border-radius:4px;overflow:hidden}
+.pista i{display:block;height:100%;background:var(--barra);border-radius:0 4px 4px 0}
+.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cuerpo{padding:4px 16px 24px}
+h3{font-size:1rem;margin:20px 0 8px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 30% 8ch;gap:6px 16px;align-items:center;font-size:.9375rem}
+.crit span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}li:first-child{border:0}
+.ayuda{margin-top:32px}.ayuda summary{font-weight:600;padding:8px 0}
+@media(max-width:560px){.n>summary{grid-template-columns:minmax(0,1fr) 3ch}.n>summary .pista{grid-row:2;grid-column:1/-1}.crit{grid-template-columns:minmax(0,1fr) 22% 7ch;gap:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Radar de nichos para vídeo con IA</h1>
+<p class="sub" id="fecha"></p>
+<div id="avisos"></div>
+<div id="todo" hidden>
+<div class="filtros">
+<label>Formato<select id="formato"><option value="largo">Vídeo largo</option><option value="short">Shorts</option></select></label>
+<label>Tema<select id="tema"><option value="">Todos</option></select></label>
+<label>Idioma de los datos<select id="idioma"><option value="">Español e inglés</option><option value="es">Español</option><option value="en">Inglés</option></select></label>
+<label>Ordenar por<select id="orden"><option value="total">Nota total</option><option value="demanda">Demanda</option><option value="oportunidad">Canales pequeños</option><option value="hueco">Hueco en español</option><option value="tendencia">Tendencia</option></select></label>
+</div>
+<div id="lista"></div>
+<p class="sub" id="explora" style="margin-top:16px"></p>
+<details class="ayuda"><summary>Cómo leer las notas</summary>
+<p><b>Demanda:</b> visitas por día del vídeo típico, no del más viral. El español pesa un 60 % y el inglés un 40 %.</p>
+<p><b>Canales pequeños:</b> con qué frecuencia un canal de hasta 100.000 suscriptores consigue más visitas que suscriptores tiene.</p>
+<p><b>Hueco en español:</b> alto si el tema funciona en inglés y en español hay pocos vídeos fuertes.</p>
+<p><b>Tendencia:</b> compara la demanda con las semanas anteriores; 50 es estable. Necesita 4 semanas de datos.</p>
+<p><b>Facilidad con IA:</b> valoración editorial fija, no una medición.</p>
+<p><b>Indicios de IA:</b> estimación según título, descripción y etiquetas. Muchos vídeos con IA no lo dicen, así que la cifra real puede ser mayor.</p>
+<p>Los criterios sin datos no puntúan y su peso se reparte entre los demás. Es una muestra de resultados de búsqueda, no todo YouTube.</p>
+</details>
+</div>
+<p class="sub" style="margin-top:32px">Las notas son cálculos propios a partir de datos públicos de YouTube. Este sitio no está afiliado a YouTube.</p>
+</main>
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+const {informe,ideas}=JSON.parse(document.getElementById('datos').textContent);
+const $=id=>document.getElementById(id);
+const h=(t,p={},...hijos)=>{const e=document.createElement(t);for(const k in p)k==='style'?e.style.cssText=p[k]:k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...hijos.filter(x=>x!=null&&x!==false));return e};
+const num=n=>new Intl.NumberFormat('es',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n);
+const barra=v=>h('span',{className:'pista'},h('i',{style:`width:${v??0}%`}));
+const CRIT=[['demanda','Demanda'],['oportunidad','Canales pequeños'],['hueco','Hueco en español'],['tendencia','Tendencia'],['facilidad','Facilidad con IA']];
+const aviso=t=>$('avisos').append(h('p',{className:'nota'},t));
+
+function cambio(n){
+  const ev=informe.evolucion;if(ev.length<2)return null;
+  const a=ev[ev.length-2].total[n.id+'/'+n.formato];if(a==null||n.total==null)return null;
+  const d=n.total-a;return d===0?'igual que en el escaneo anterior':`${d>0?'sube':'baja'} ${Math.abs(d)} desde el escaneo anterior`;
+}
+function porque(n){
+  const f=CRIT.filter(([k])=>n.notas[k]!=null).map(([k,t])=>[n.notas[k],t[0].toLowerCase()+t.slice(1)]).sort((a,b)=>b[0]-a[0]);
+  if(n.total==null)return'No hay vídeos suficientes para puntuar este nicho en este formato.';
+  return`Lo mejor: ${f[0][1]} (${Math.round(f[0][0])}). Lo más flojo: ${f[f.length-1][1]} (${Math.round(f[f.length-1][0])}).`;
+}
+function ficha(n,idioma){
+  const ej=n.ejemplos.filter(e=>!idioma||e.idioma===idioma),id=(ideas[n.id]||{})[n.formato]||[];
+  const crit=h('div',{className:'crit'});
+  for(const[k,t]of CRIT){const v=n.notas[k];crit.append(h('span',{},t),barra(v),h('span',{},v==null?(k==='tendencia'?'sin hist.':'sin datos'):String(Math.round(v))))}
+  return h('details',{className:'n'},
+    h('summary',{},h('span',{className:'nom'},n.nombre,h('span',{className:'meta'},[n.tema,'confianza '+n.confianza,n.exploracion&&'nota provisional: un solo idioma',cambio(n)].filter(Boolean).join(' · '))),barra(n.total),h('span',{className:'num'},n.total==null?'–':String(n.total))),
+    h('div',{className:'cuerpo'},
+      n.aviso&&h('p',{className:'nota'},n.aviso),
+      h('p',{},porque(n)),crit,
+      h('p',{className:'sub',style:'margin-top:12px'},[`${n.n_es} vídeos en español y ${n.n_en} en inglés`,n.mediana_dia!=null&&`vídeo típico: ${num(n.mediana_dia)} visitas al día`,n.pct_ia!=null&&`${n.pct_ia} % con indicios de IA`].filter(Boolean).join(' · ')),
+      id.length>0&&h('h3',{},'Ideas de vídeo'),id.length>0&&h('ul',{},...id.map(t=>h('li',{},t))),
+      h('h3',{},'Vídeos que mejor funcionan'),
+      ej.length?h('ul',{},...ej.map(e=>h('li',{},h('a',{href:'https://www.youtube.com/watch?v='+encodeURIComponent(e.id),target:'_blank',rel:'noopener'},e.titulo),h('span',{className:'meta'},[e.canal,num(e.visitas)+' visitas',e.subs!=null?num(e.subs)+' suscriptores':'suscriptores sin dato',`hace ${e.dias} días`,e.idioma==='es'?'español':'inglés',e.ia&&'indicios de IA',e.destaca&&'supera a su canal'].filter(Boolean).join(' · '))))):h('p',{className:'sub'},'No hay ejemplos con este filtro.')));
+}
+function pintar(){
+  const f=$('formato').value,t=$('tema').value,i=$('idioma').value,o=$('orden').value;
+  const val=n=>o==='total'?n.total:o==='demanda'&&i?n['demanda_'+i]:n.notas[o];
+  const l=informe.nichos.filter(n=>n.formato===f&&(!t||n.tema===t)&&(!i||n['n_'+i]>0)).sort((a,b)=>(val(b)??-1)-(val(a)??-1)||(b.total??-1)-(a.total??-1));
+  $('lista').replaceChildren(...(l.length?l.map(n=>ficha(n,i)):[h('p',{className:'sub',style:'padding:16px;margin:0'},'Ningún nicho cumple estos filtros.')]));
+}
+if(!informe){aviso('Todavía no hay ningún escaneo completo. El informe aparecerá aquí después del primero.')}
+else{
+  const d=new Date(informe.fecha+'T12:00:00');
+  $('fecha').textContent=`Actualizado el ${d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})} · ${num(informe.videos)} vídeos analizados`;
+  if(informe.demo)aviso('Datos inventados para probar la página. No sirven para decidir.');
+  if((Date.now()-d)/864e5>10)aviso('Este informe tiene más de 10 días: el último escaneo automático no ha terminado bien.');
+  if(informe.semanas<4)aviso(`Escaneo ${informe.semanas} de 4: aún no hay histórico suficiente para medir tendencias.`);
+  for(const t of new Set(informe.nichos.map(n=>n.tema)))$('tema').append(h('option',{value:t},t));
+  const x=informe.exploracion;
+  $('explora').textContent=x.entran.length?`Temas nuevos que se probarán en el próximo escaneo: ${x.entran.join(', ')}. Salen: ${x.salen.join(', ')}.`:'';
+  for(const id of['formato','tema','idioma','orden'])$(id).addEventListener('change',pintar);
+  $('todo').hidden=false;pintar();
+}
+</script>
+</body>
+</html>

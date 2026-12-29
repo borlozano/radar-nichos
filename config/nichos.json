@@ -1,0 +1,33 @@
+{
+  "_ayuda": "facilidad_ia: 1 = muy dificil de producir con IA, 5 = muy facil. Los pesos deben sumar 100.",
+  "pesos": {"demanda": 30, "oportunidad": 25, "hueco": 20, "tendencia": 15, "facilidad": 10},
+  "videos_largos_por_busqueda": 15,
+  "shorts_por_busqueda": 10,
+  "tope_gasto_usd": 3.5,
+  "dias_maximos_video": 45,
+  "nichos_prueba": ["imperio-romano", "espacio"],
+  "nichos": [
+    {"id": "imperio-romano", "nombre": "Imperio romano", "tema": "Historia", "es": "historia del imperio romano", "en": "roman empire history", "facilidad_ia": 4},
+    {"id": "antiguo-egipto", "nombre": "Antiguo Egipto", "tema": "Historia", "es": "antiguo egipto documental", "en": "ancient egypt documentary", "facilidad_ia": 4},
+    {"id": "civilizaciones-perdidas", "nombre": "Civilizaciones perdidas", "tema": "Historia", "es": "civilizaciones perdidas", "en": "lost civilizations", "facilidad_ia": 5},
+    {"id": "edad-media", "nombre": "Vida en la Edad Media", "tema": "Historia", "es": "vida en la edad media", "en": "life in medieval times", "facilidad_ia": 4},
+    {"id": "segunda-guerra-mundial", "nombre": "Segunda Guerra Mundial", "tema": "Historia", "es": "segunda guerra mundial documental", "en": "world war 2 documentary", "facilidad_ia": 3, "aviso": "Tema sensible: cuida el rigor y evita imágenes que parezcan archivo real."},
+    {"id": "biografias", "nombre": "Biografías históricas", "tema": "Historia", "es": "biografia personaje historico", "en": "historical figure biography", "facilidad_ia": 3, "aviso": "Recrear a personas reales con IA puede exigir etiquetarlo como contenido alterado."},
+    {"id": "espacio", "nombre": "Espacio y universo", "tema": "Curiosidades y ciencia", "es": "universo documental espacio", "en": "space universe documentary", "facilidad_ia": 5},
+    {"id": "que-pasaria-si", "nombre": "Qué pasaría si...", "tema": "Curiosidades y ciencia", "es": "que pasaria si", "en": "what would happen if", "facilidad_ia": 5},
+    {"id": "cuerpo-humano", "nombre": "Cuerpo humano", "tema": "Curiosidades y ciencia", "es": "curiosidades del cuerpo humano", "en": "human body facts", "facilidad_ia": 4, "aviso": "Contenido de salud: contrasta los datos y no des consejos médicos."},
+    {"id": "animales", "nombre": "Animales sorprendentes", "tema": "Curiosidades y ciencia", "es": "animales curiosidades", "en": "amazing animal facts", "facilidad_ia": 3},
+    {"id": "oceano-profundo", "nombre": "Océano profundo", "tema": "Curiosidades y ciencia", "es": "misterios del oceano profundo", "en": "deep sea mysteries", "facilidad_ia": 4},
+    {"id": "psicologia", "nombre": "Psicología y mente", "tema": "Curiosidades y ciencia", "es": "psicologia datos curiosos", "en": "psychology facts", "facilidad_ia": 5},
+    {"id": "true-crime", "nombre": "True crime", "tema": "Misterio y true crime", "es": "crimen real caso documental", "en": "true crime documentary", "facilidad_ia": 3, "aviso": "Víctimas reales: riesgo de restricciones de edad o anuncios. No recrees sus caras con IA."},
+    {"id": "desapariciones", "nombre": "Desapariciones", "tema": "Misterio y true crime", "es": "desapariciones misteriosas", "en": "mysterious disappearances", "facilidad_ia": 4, "aviso": "Casos reales: respeta a las familias y no presentes teorías como hechos."},
+    {"id": "leyendas-terror", "nombre": "Leyendas y terror", "tema": "Misterio y true crime", "es": "leyendas de terror", "en": "scary folklore stories", "facilidad_ia": 5},
+    {"id": "misterios-sin-resolver", "nombre": "Misterios sin resolver", "tema": "Misterio y true crime", "es": "misterios sin resolver", "en": "unsolved mysteries", "facilidad_ia": 5}
+  ],
+  "exploracion_inicial": [
+    {"termino": "inventos olvidados", "idioma": "es"},
+    {"termino": "mitologia griega historia", "idioma": "es"},
+    {"termino": "megaprojects engineering", "idioma": "en"},
+    {"termino": "how ancient people lived", "idioma": "en"}
+  ]
+}

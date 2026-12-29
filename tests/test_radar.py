@@ -1,0 +1,95 @@
+import copy
+import datetime as dt
+import unittest
+
+from radar import puntuar as p
+from radar.comun import leer, lista_nichos, ruta
+from radar.generar_web import generar
+
+AHORA = dt.datetime(2027, 1, 4, tzinfo=dt.timezone.utc)
+PESOS = {"demanda": 30, "oportunidad": 25, "hueco": 20, "tendencia": 15, "facilidad": 10}
+NICHO = {"id": "roma", "nombre": "Roma", "tema": "Historia", "es": "imperio romano", "en": "roman empire", "facilidad_ia": 3}
+
+
+def video(i, idioma="es", visitas=5000, subs=1000, tipo="video", dias=10, **extra):
+    base = {"id": "%s%09d" % (idioma, i), "title": "Roma %d" % i, "viewCount": visitas, "type": tipo,
+            "date": (AHORA - dt.timedelta(days=dias)).isoformat(), "input": NICHO[idioma],
+            "numberOfSubscribers": subs, "channelName": "Canal %d" % i, "hashtags": []}
+    return dict(base, **extra)
+
+
+def nota(bruto, historico=()):
+    v, _ = p.limpiar(bruto, [NICHO], AHORA, 45)
+    return p.puntuar(v, [NICHO], PESOS, list(historico))[0]
+
+
+class Pruebas(unittest.TestCase):
+    def test_un_viral_no_dispara_la_nota(self):
+        normal = [video(i, l) for l in ("es", "en") for i in range(9)]
+        viral = copy.deepcopy(normal)
+        viral[0]["viewCount"] = 90000000
+        self.assertLess(abs(nota(viral)["total"] - nota(normal)["total"]), 5)
+
+    def test_sin_suscriptores(self):
+        r = nota([video(i, l, subs=None) for l in ("es", "en") for i in range(9)])
+        self.assertIsNone(r["notas"]["oportunidad"])
+        self.assertIsNotNone(r["total"])
+
+    def test_pocos_videos_no_puntua(self):
+        r = nota([video(1), video(2)])
+        self.assertIsNone(r["total"])
+        self.assertEqual(r["confianza"], "baja")
+
+    def test_tendencia_necesita_cuatro_semanas(self):
+        bruto = [video(i, l) for l in ("es", "en") for i in range(9)]
+        semana = {"demanda": {"roma": {"largo": 10}}}
+        self.assertIsNone(nota(bruto, [semana] * 2)["notas"]["tendencia"])
+        self.assertGreater(nota(bruto, [semana] * 3)["notas"]["tendencia"], 50)
+
+    def test_hueco_baja_si_hay_oferta_fuerte_en_espanol(self):
+        en = [video(i, "en", 100000) for i in range(9)]
+        libre = nota(en + [video(i, "es", 2000) for i in range(9)])
+        lleno = nota(en + [video(i, "es", 900000) for i in range(9)])
+        self.assertGreater(libre["notas"]["hueco"], lleno["notas"]["hueco"])
+
+    def test_limpieza(self):
+        bruto = [video(1), video(1), video(2, dias=200), video(3, date=None), video(4, tipo="stream"),
+                 video(5, title="How the empire was lost and what is left of it"), video(6, tipo="shorts")]
+        v, d = p.limpiar(bruto, [NICHO], AHORA, 45)
+        self.assertEqual([x["formato"] for x in v], ["largo", "short"])
+        self.assertEqual(d["otro idioma"], 1)
+
+    def test_pistas_de_ia(self):
+        si = ["Roma creada con inteligencia artificial", "Rome #aivideo", "made with AI"]
+        no = ["La historia de Maia", "Said the emperor"]
+        for texto in si + no:
+            v, _ = p.limpiar([video(1, text=texto)], [NICHO], AHORA, 45)
+            self.assertEqual(v[0]["ia"], texto in si, texto)
+
+    def test_descubre_y_rota(self):
+        bruto = [video(i, title="Vikingos feroces %d" % i) for i in range(4)]
+        v, _ = p.limpiar(bruto, [NICHO], AHORA, 45)
+        c = p.candidatos(v, [NICHO], {}, 1)
+        self.assertEqual(c[0]["termino"], "vikingos feroces")
+        self.assertEqual(p.candidatos(v, [NICHO], {"exp-vikingos-feroces": 0}, 1), [])
+        activos = [{"id": "exp-x", "termino": "x", "idioma": "es", "semanas": 0}]
+        res = [{"id": "roma", "total": 60, "exploracion": False}, {"id": "exp-x", "total": 10, "exploracion": True}]
+        self.assertEqual(p.rotar(activos, res, c, {}, 1)["salen"], ["x"])
+        self.assertEqual(p.rotar(activos, res, [], {}, 1)["salen"], [])
+
+    def test_titulos_ajenos_no_cuelan_codigo(self):
+        self.assertNotIn("</script>", generar({"t": "</script><b>"}, {}, "__DATOS__"))
+
+    def test_configuracion(self):
+        c = leer(ruta("config", "nichos.json"))
+        self.assertEqual(sum(c["pesos"].values()), 100)
+        self.assertEqual(len(c["nichos"]), len({n["id"] for n in c["nichos"]}))
+        n = lista_nichos(c, {})
+        busquedas = sum(bool(x.get(i)) for x in n for i in ("es", "en"))
+        coste = busquedas * (c["videos_largos_por_busqueda"] + c["shorts_por_busqueda"]) * 0.003
+        self.assertLessEqual(coste, c["tope_gasto_usd"])
+        self.assertEqual(len(lista_nichos(c, {}, True)), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

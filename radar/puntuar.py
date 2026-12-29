@@ -1,0 +1,284 @@
+"""Limpia los vídeos, puntúa los nichos y elige temas nuevos que explorar."""
+import datetime as dt
+import math
+import re
+import sys
+from collections import defaultdict
+from statistics import median
+
+from radar.comun import exploracion_activa, guardar, leer, lista_nichos, ruta, simplificar, slug
+
+FORMATOS = ("largo", "short")
+# Visitas/día que equivalen a 0 y a 100 puntos de demanda (escala logarítmica).
+ESCALA = {"largo": (10, 50000), "short": (30, 300000)}
+MINIMO = 3               # con menos vídeos no se puntúa
+SEMANAS_TENDENCIA = 4    # histórico necesario para hablar de tendencia
+ENFRIAMIENTO = 8         # semanas sin repetir un tema descartado
+
+VACIAS = set("""a al algo ante asi aun como con cual cuando de del desde donde dos el ella ellos en era es esa ese
+esta este esto estos fue ha han hasta hay la las le lo los mas me mi muy nadie no nos o para pero por porque que quien
+se ser si sin sobre son su sus te tu tus un una uno y ya the a an and are as at be but by can did do does for from had
+has have he her his how i if in into is it its just my no not of on one or our out over she so than that their them
+they this to too up us was we were what when where which who why will with you your video videos shorts short viral
+fyp parati youtube youtubeshorts shortsvideo trending documental documentary completo full historia history story facts
+datos curiosidades new nuevo ever never most top parte part episodio episode ai ia shortsfeed ytshorts reels tiktok""".split())
+MARCAS_ES = set("el la los las de del que en por para con una un se su como mas es y lo al fue".split())
+MARCAS_EN = set("the of and to in is that for with how what why this you your are was were it from on".split())
+PISTAS_IA = re.compile(
+    r"\b(ai[ -]?(generated|video|animation|film|art|history|story|movie|documentary)|made with ai|generated (by|with) ai|"
+    r"(hecho|creado|generado|generada|creada|animado|recreado)s? (con|por) (la )?(ia|inteligencia artificial)|"
+    r"(video|imagenes|animacion|arte) (con|de|por) ia|midjourney|kling ai|runwayml|sora ai|veo ?3|heygen|"
+    r"aivideo|aigenerated|aiart|inteligenciaartificial|videoia|iavideo)\b")
+
+
+def fecha_de(texto):
+    try:
+        d = dt.datetime.fromisoformat(str(texto).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def idioma_distinto(titulo, esperado):
+    palabras = re.findall(r"[a-z]+", simplificar(titulo))
+    es, en = (sum(p in m for p in palabras) for m in (MARCAS_ES, MARCAS_EN))
+    return en >= es + 2 if esperado == "es" else es >= en + 2
+
+
+def limpiar(bruto, nichos, ahora, dias_maximos):
+    """Convierte la respuesta de Apify en fichas por nicho e idioma."""
+    destino = defaultdict(list)
+    for n in nichos:
+        for idioma in ("es", "en"):
+            if n.get(idioma):
+                destino[simplificar(n[idioma]).strip()].append((n["id"], idioma))
+    salida, vistos, descartes = [], set(), defaultdict(int)
+    for v in bruto:
+        vid, visitas, fecha = str(v.get("id") or ""), v.get("viewCount"), fecha_de(v.get("date"))
+        if not re.fullmatch(r"[\w-]{11}", vid) or not isinstance(visitas, (int, float)) or not fecha:
+            descartes["faltan datos"] += 1
+            continue
+        if v.get("type") not in ("video", "shorts"):
+            descartes["no es vídeo"] += 1
+            continue
+        dias = (ahora - fecha).total_seconds() / 86400
+        if dias > dias_maximos or dias < -1:
+            descartes["demasiado antiguo"] += 1
+            continue
+        sitios = destino.get(simplificar(v.get("input")).strip())
+        if not sitios:
+            descartes["búsqueda desconocida"] += 1
+            continue
+        titulo = str(v.get("title") or "")[:200]
+        etiquetas = [str(h) for h in (v.get("hashtags") or [])]
+        subs = v.get("numberOfSubscribers")
+        texto = simplificar(" ".join([titulo, str(v.get("text") or ""), " ".join(etiquetas).replace("#", " ")]))
+        for nicho, idioma in sitios:
+            if (vid, nicho, idioma) in vistos:
+                continue
+            vistos.add((vid, nicho, idioma))
+            if idioma_distinto(titulo, idioma):
+                descartes["otro idioma"] += 1
+                continue
+            salida.append({
+                "id": vid, "nicho": nicho, "idioma": idioma, "titulo": titulo,
+                "formato": "short" if v["type"] == "shorts" else "largo",
+                "canal": str(v.get("channelName") or "")[:100],
+                "visitas": int(visitas), "por_dia": visitas / max(dias, 1), "dias": round(max(dias, 0)),
+                "subs": int(subs) if isinstance(subs, (int, float)) and subs > 0 else None,
+                "ia": bool(PISTAS_IA.search(texto)), "etiquetas": etiquetas})
+    return salida, dict(descartes)
+
+
+def destaca(v):
+    return bool(v["subs"] and v["visitas"] >= 1000 and v["visitas"] > v["subs"])
+
+
+def nota_demanda(videos, formato):
+    if len(videos) < MINIMO:
+        return None
+    bajo, alto = ESCALA[formato]
+    m = max(median(v["por_dia"] for v in videos), 1)
+    return max(0, min(100, 100 * math.log(m / bajo) / math.log(alto / bajo)))
+
+
+def nota_oportunidad(videos):
+    pequenos = [v for v in videos if v["subs"] and v["subs"] <= 100000]
+    if len(pequenos) < MINIMO:
+        return None
+    # Suavizado: con pocos vídeos la nota se acerca al centro. Un 50 % de éxitos ya es un 100.
+    proporcion = (sum(map(destaca, pequenos)) + 1) / (len(pequenos) + 4)
+    return min(100, proporcion * 200)
+
+
+def nota_hueco(es, en, formato):
+    demanda_en = nota_demanda(en, formato)
+    if demanda_en is None or len(es) < MINIMO:
+        return None
+    fuertes = sum(1 for v in es if v["visitas"] >= 50000 or (v["subs"] or 0) >= 500000)
+    return demanda_en * (1 - fuertes / len(es))
+
+
+def nota_tendencia(demanda, anteriores):
+    if demanda is None or len(anteriores) < SEMANAS_TENDENCIA - 1:
+        return None
+    ultimas = anteriores[-(SEMANAS_TENDENCIA - 1):]
+    return max(0, min(100, 50 + 2.5 * (demanda - sum(ultimas) / len(ultimas))))
+
+
+def confianza(n_es, n_en, exploracion):
+    n = max(n_es, n_en) if exploracion else min(n_es, n_en)
+    return "alta" if n >= 8 else "media" if n >= 5 else "baja"
+
+
+def ejemplo(v):
+    campos = ("id", "titulo", "canal", "visitas", "subs", "dias", "idioma", "ia")
+    return dict({k: v[k] for k in campos}, destaca=destaca(v))
+
+
+def puntuar(videos, nichos, pesos, historico):
+    grupos = defaultdict(list)
+    for v in videos:
+        grupos[v["nicho"], v["formato"], v["idioma"]].append(v)
+    resultado = []
+    for n in nichos:
+        for formato in FORMATOS:
+            es, en = grupos[n["id"], formato, "es"], grupos[n["id"], formato, "en"]
+            todos = es + en
+            d_es, d_en = nota_demanda(es, formato), nota_demanda(en, formato)
+            # Publicas en español: pesa más, pero el inglés avisa de lo que viene.
+            if d_es is not None and d_en is not None:
+                demanda = 0.6 * d_es + 0.4 * d_en
+            else:
+                demanda = d_es if d_es is not None else d_en
+            previas = [s["demanda"][n["id"]][formato] for s in historico
+                       if s["demanda"].get(n["id"], {}).get(formato) is not None]
+            notas = {"demanda": demanda, "oportunidad": nota_oportunidad(todos),
+                     "hueco": nota_hueco(es, en, formato), "tendencia": nota_tendencia(demanda, previas),
+                     "facilidad": (n["facilidad_ia"] - 1) * 25}
+            total = None
+            if demanda is not None:
+                validas = {k: x for k, x in notas.items() if x is not None}
+                total = sum(x * pesos[k] for k, x in validas.items()) / sum(pesos[k] for k in validas)
+            mejores = sorted(todos, key=lambda v: (destaca(v), v["por_dia"]), reverse=True)
+            unicos = list({v["id"]: v for v in mejores}.values())[:6]
+            resultado.append({
+                "id": n["id"], "nombre": n["nombre"], "tema": n["tema"], "formato": formato,
+                "exploracion": bool(n.get("exploracion")), "aviso": n.get("aviso"),
+                "busquedas": {i: n[i] for i in ("es", "en") if n.get(i)},
+                "total": None if total is None else round(total),
+                "notas": {k: None if x is None else round(x, 1) for k, x in notas.items()},
+                "demanda_es": None if d_es is None else round(d_es, 1),
+                "demanda_en": None if d_en is None else round(d_en, 1),
+                "mediana_dia": round(median(v["por_dia"] for v in todos)) if todos else None,
+                "n_es": len(es), "n_en": len(en),
+                "confianza": confianza(len(es), len(en), n.get("exploracion")),
+                "pct_ia": round(100 * sum(v["ia"] for v in todos) / len(todos)) if todos else None,
+                "ejemplos": [ejemplo(v) for v in unicos]})
+    return resultado
+
+
+def candidatos(videos, nichos, probados, semana):
+    """Expresiones que se repiten en los vídeos que destacan, en al menos 3 canales distintos."""
+    usados = " | ".join(simplificar(n[i]) for n in nichos for i in ("es", "en") if n.get(i))
+    raices_usadas = set(re.findall(r"[a-z0-9]{4,}", usados))
+    canales, fuerza = defaultdict(set), defaultdict(float)
+    for v in {v["id"]: v for v in videos if destaca(v)}.values():
+        palabras = re.findall(r"[a-z0-9ñ]+", simplificar(v["titulo"]))
+        frases = {" ".join(p) for p in zip(palabras, palabras[1:])
+                  if not any(x in VACIAS or len(x) < 3 or x.isdigit() for x in p)}
+        for f in frases:
+            canales[f, v["idioma"]].add(v["canal"])
+            fuerza[f, v["idioma"]] += math.log10(v["por_dia"] + 1)
+    salida = []
+    for (frase, idioma), c in canales.items():
+        if len(c) < 3 or set(frase.split()) <= raices_usadas:
+            continue
+        if semana - probados.get("exp-" + slug(frase), -999) < ENFRIAMIENTO:
+            continue
+        salida.append((len(c), fuerza[frase, idioma], frase, idioma))
+    return [{"termino": f, "idioma": i, "canales": c} for c, _, f, i in sorted(salida, reverse=True)]
+
+
+def rotar(activos, resultado, nuevos, probados, semana):
+    """Los temas flojos salen, los buenos se quedan y los huecos se rellenan."""
+    mejor = {}
+    for r in resultado:
+        if r["total"] is not None:
+            mejor[r["id"]] = max(mejor.get(r["id"], 0), r["total"])
+    fijos = [mejor[r["id"]] for r in resultado if not r["exploracion"] and r["id"] in mejor]
+    corte = median(fijos) if fijos else 0
+    activos = [dict(a, semanas=a["semanas"] + 1) for a in activos]
+    activos.sort(key=lambda a: mejor.get(a["id"], -1), reverse=True)
+    salen = [a for a in activos if mejor.get(a["id"], -1) < corte]
+    if not salen and activos and activos[-1]["semanas"] >= 4:
+        salen = [activos[-1]]
+    salen = salen[::-1][:len(nuevos)]       # nadie sale si no hay quien entre
+    fuera = {a["id"] for a in salen}
+    quedan = [a for a in activos if a["id"] not in fuera]
+    entran = [{"id": "exp-" + slug(c["termino"]), "termino": c["termino"], "idioma": c["idioma"], "semanas": 0}
+              for c in nuevos[:len(salen)]]
+    return {"semana": semana, "activos": quedan + entran, "entran": [e["termino"] for e in entran],
+            "salen": [a["termino"] for a in salen], "probados": {**probados, **{i: semana for i in fuera}}}
+
+
+def main():
+    prueba = "--prueba" in sys.argv
+    ahora = dt.datetime.now(dt.timezone.utc)
+    config = leer(ruta("config", "nichos.json"))
+    estado = leer(ruta("datos", "exploracion.json"), {})
+    historico = leer(ruta("datos", "historico.json"), [])
+    hoy = ahora.date().isoformat()
+    nichos = lista_nichos(config, estado, prueba)
+    bruto = leer(ruta("datos", "bruto.json"), [])
+    videos, descartes = limpiar(bruto, nichos, ahora, config["dias_maximos_video"])
+    print("Vídeos útiles: %d de %d · Descartes: %s" % (len(videos), len(bruto), descartes))
+
+    # Repetir el escaneo en la misma semana sustituye al anterior: no cuenta como otra semana.
+    historico = [s for s in historico if (ahora.date() - dt.date.fromisoformat(s["fecha"])).days >= 5]
+    resultado = puntuar(videos, nichos, config["pesos"], historico)
+
+    if prueba:
+        for r in resultado:
+            print("\n%s · %s · nota %s · es %d / en %d" % (r["nombre"], r["formato"], r["total"], r["n_es"], r["n_en"]))
+            for e in r["ejemplos"]:
+                print("  %s visitas · %s subs · %s días · youtu.be/%s · %s"
+                      % (e["visitas"], e["subs"], e["dias"], e["id"], e["titulo"]))
+        sin_subs = sum(v["subs"] is None for v in videos)
+        print("\nSin dato de suscriptores: %d" % sin_subs)
+        if not videos:
+            raise SystemExit("La prueba no ha devuelto vídeos útiles.")
+        return
+
+    con_nota = {r["id"] for r in resultado if r["total"] is not None and not r["exploracion"]}
+    if len(con_nota) < len(config["nichos"]) / 2:
+        raise SystemExit("Muy pocos datos: solo %d nichos con nota. Se conserva el último informe." % len(con_nota))
+
+    demanda = defaultdict(dict)
+    for r in resultado:
+        demanda[r["id"]][r["formato"]] = r["notas"]["demanda"]
+    historico.append({"fecha": hoy, "demanda": demanda,
+                      "total": {"%s/%s" % (r["id"], r["formato"]): r["total"] for r in resultado}})
+    historico = historico[-104:]
+
+    repetida = estado.get("fecha") and (ahora.date() - dt.date.fromisoformat(estado["fecha"])).days < 5
+    if repetida:
+        nuevo = estado
+    else:
+        semana = estado.get("semana", 0) + 1
+        probados = estado.get("probados", {})
+        activos = exploracion_activa(config, estado)
+        nuevo = rotar(activos, resultado, candidatos(videos, nichos, probados, semana), probados, semana)
+        nuevo["fecha"] = hoy
+    guardar(ruta("datos", "historico.json"), historico)
+    guardar(ruta("datos", "exploracion.json"), nuevo)
+    guardar(ruta("datos", "informe.json"), {
+        "fecha": hoy, "semanas": len(historico), "videos": len({v["id"] for v in videos}),
+        "pesos": config["pesos"], "nichos": resultado,
+        "exploracion": {"entran": nuevo.get("entran", []), "salen": nuevo.get("salen", [])},
+        "evolucion": [{"fecha": s["fecha"], "total": s["total"]} for s in historico[-12:]]})
+    print("Informe guardado: %d nichos con nota" % len(con_nota))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,77 @@
+name: Radar de nichos
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"   # lunes, 06:23 UTC
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = 2 nichos (máx. 0,50 $) · completo = todos (máx. 3,50 $) · solo-web = sin gasto"
+        type: choice
+        options: [prueba, completo, solo-web]
+        default: prueba
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    env:
+      MODO: ${{ github.event_name == 'schedule' && 'completo' || inputs.modo }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Comprobaciones
+        run: python -m unittest discover -s tests
+
+      - name: Prueba pequeña
+        if: env.MODO == 'prueba'
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python -m radar.recoger --prueba
+          python -m radar.puntuar --prueba
+
+      - name: Escaneo completo
+        if: env.MODO == 'completo'
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python -m radar.recoger
+          python -m radar.puntuar
+
+      - name: Guardar histórico
+        if: env.MODO == 'completo'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/informe.json datos/historico.json datos/exploracion.json
+          git diff --cached --quiet || git commit -m "Informe semanal"
+          git pull --rebase
+          git push
+
+      - name: Generar web
+        if: env.MODO != 'prueba'
+        run: python -m radar.generar_web
+      - if: env.MODO != 'prueba'
+        uses: actions/configure-pages@v6
+      - if: env.MODO != 'prueba'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: publicar
+        if: env.MODO != 'prueba'
+        uses: actions/deploy-pages@v5
