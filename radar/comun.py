@@ -44,9 +44,7 @@ def exploracion_activa(config, estado):
              "idioma": e["idioma"], "semanas": 0} for e in config["exploracion_inicial"]]
 
 
-def lista_nichos(config, estado, prueba=False):
-    if prueba:
-        return [n for n in config["nichos"] if n["id"] in config["nichos_prueba"]]
+def lista_nichos(config, estado):
     nichos = list(config["nichos"])
     for e in exploracion_activa(config, estado):
         nichos.append({"id": e["id"], "nombre": e["termino"].capitalize(), "tema": "Exploración",

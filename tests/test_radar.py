@@ -2,7 +2,7 @@ import copy
 import datetime as dt
 import unittest
 
-from radar import puntuar as p
+from radar import puntuar as p, recoger_local as r
 from radar.comun import leer, lista_nichos, ruta
 from radar.generar_web import generar
 
@@ -94,10 +94,32 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(sum(c["pesos"].values()), 100)
         self.assertEqual(len(c["nichos"]), len({n["id"] for n in c["nichos"]}))
         n = lista_nichos(c, {})
-        busquedas = sum(bool(x.get(i)) for x in n for i in ("es", "en"))
-        coste = busquedas * (c["videos_largos_por_busqueda"] + c["shorts_por_busqueda"]) * 0.003
-        self.assertLessEqual(coste, c["tope_gasto_usd"])
-        self.assertEqual(len(lista_nichos(c, {}, True)), 2)
+        self.assertEqual(len(n), 20)
+        self.assertTrue(all(x["etiqueta_es"] and x["etiqueta_en"] for x in c["nichos"]))
+
+    def test_portugues_con_titulo_traducido(self):
+        v, d = p.limpiar([video(1, title="Historia completa de Roma", hashtags=["história", "império romano"])], [NICHO], AHORA, 45)
+        self.assertEqual((v, d), ([], {"otro idioma": 1}))
+
+    def test_otros_idiomas(self):
+        for t in ("لا تلمس علامة ميكي ماوس", "Tại Sao Bạn Không Thể Tự Cù", "Sie wollte wegrennen, aber die Polizei war schneller!",
+                  "Sirf Ek Bahana Aur 93% Log Ho Gaye Taiyar"):
+            self.assertTrue(p.otro_idioma(t), t)
+        for t in ("They Entered a Forbidden Zone in The Amazon", "How to Die in Rome", "Las estrellas más peligrosas del Universo",
+                  "¿Qué pasaría si tuvieras los ojos en las rodillas? 👀🦵", "He Was a War Hero", "En Roma las mujeres ya usaban sujetador",
+                  "The Die Is Cast: War in Rome", "La mujer que desapareció sin dejar rastro 😱"):
+            self.assertFalse(p.otro_idioma(t), t)
+
+    def test_visitas_minimas(self):
+        v, d = p.limpiar([video(1, visitas=20), video(2, visitas=900)], [NICHO], AHORA, 45, 500)
+        self.assertEqual(len(v), 1)
+
+    def test_reparto_equilibrado_y_parada(self):
+        listas = {("a", "largo"): ["1", "2"], ("b", "largo"): ["3"], ("a", "short"): ["4"]}
+        self.assertEqual([x[0] for x in r.turnos(listas, {"largo": 2, "short": 1})], ["1", "3", "4", "2"])
+        self.assertTrue(r.bloqueado("ERROR: Sign in to confirm you’re not a bot"))
+        self.assertTrue(r.bloqueado("HTTP Error 429: Too Many Requests"))
+        self.assertFalse(r.bloqueado("ERROR: Private video"))
 
 
 if __name__ == "__main__":

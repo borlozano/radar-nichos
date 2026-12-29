@@ -2,7 +2,6 @@
 import datetime as dt
 import math
 import re
-import sys
 from collections import defaultdict
 from statistics import median
 
@@ -28,6 +27,12 @@ MARCAS_EN = set("the of and to in is that for with how what why this you your ar
 SENAL_PT = re.compile(r"[ãõçêôà]|\b(é|uma|umas|história|histórias|império|impérios|muito|foi|isso|seu|sua|pela|pelo|"
                       r"mistérios|ciência|terríveis|incríveis|quem|veja)\b")
 MARCAS_SOLO_ES = {"el", "los", "las", "la", "del", "y", "en", "una"}
+MARCAS_OTROS = [set(x.split()) for x in (
+    "der das und ist nicht ein eine wollte aber mit für sie ich wie warum",
+    "les des est une dans pourquoi avec sur vous qui pas cette",
+    "hai ka ke ki ho gaye aur kya nahi mein yeh kyun aapka",
+    "yang dan di ini itu dengan untuk tidak adalah kenapa",
+    "il di che non della sono perché gli nel questo")]
 PISTAS_IA = re.compile(
     r"\b(ai[ -]?(generated|video|animation|film|art|history|story|movie|documentary)|made with ai|generated (by|with) ai|"
     r"(hecho|creado|generado|generada|creada|animado|recreado)s? (con|por) (la )?(ia|inteligencia artificial)|"
@@ -43,7 +48,20 @@ def fecha_de(texto):
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def otro_idioma(titulo):
+    """Ni español ni inglés: otro alfabeto, vietnamita, alemán, francés, hindi en letras latinas..."""
+    letras = [c for c in titulo if c.isalpha()]
+    if sum(ord(c) > 0x24F and not 0x1E00 <= ord(c) <= 0x1EFF for c in letras) * 4 > len(letras):
+        return True
+    if re.search(r"[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđơưßşğı]", titulo.lower()):
+        return True
+    palabras = re.findall(r"[^\W\d_]+", titulo.lower())
+    return any(sum(p in m for p in palabras) >= 2 for m in MARCAS_OTROS)
+
+
 def idioma_distinto(titulo, esperado):
+    if otro_idioma(titulo):
+        return True
     palabras = re.findall(r"[a-z]+", simplificar(titulo))
     if esperado == "es" and SENAL_PT.search(titulo.lower()) and not MARCAS_SOLO_ES & set(palabras):
         return True
@@ -51,8 +69,8 @@ def idioma_distinto(titulo, esperado):
     return en >= es + 2 if esperado == "es" else es >= en + 2
 
 
-def limpiar(bruto, nichos, ahora, dias_maximos):
-    """Convierte la respuesta de Apify en fichas por nicho e idioma."""
+def limpiar(bruto, nichos, ahora, dias_maximos, minimas=0):
+    """Convierte los datos en bruto en fichas por nicho e idioma."""
     destino = defaultdict(list)
     for n in nichos:
         for idioma in ("es", "en"):
@@ -71,6 +89,9 @@ def limpiar(bruto, nichos, ahora, dias_maximos):
         if dias > dias_maximos or dias < -1:
             descartes["demasiado antiguo"] += 1
             continue
+        if visitas < minimas:
+            descartes["casi sin visitas"] += 1
+            continue
         sitios = destino.get(simplificar(v.get("input")).strip())
         if not sitios:
             descartes["búsqueda desconocida"] += 1
@@ -83,7 +104,9 @@ def limpiar(bruto, nichos, ahora, dias_maximos):
             if (vid, nicho, idioma) in vistos:
                 continue
             vistos.add((vid, nicho, idioma))
-            if idioma_distinto(titulo, idioma):
+            # El título puede llegar traducido; las etiquetas del vídeo, no.
+            portugues = idioma == "es" and sum(bool(SENAL_PT.search(e.lower())) for e in etiquetas) >= 2
+            if portugues or idioma_distinto(titulo, idioma):
                 descartes["otro idioma"] += 1
                 continue
             salida.append({
@@ -229,32 +252,22 @@ def rotar(activos, resultado, nuevos, probados, semana):
 
 
 def main():
-    prueba = "--prueba" in sys.argv
     ahora = dt.datetime.now(dt.timezone.utc)
     config = leer(ruta("config", "nichos.json"))
     estado = leer(ruta("datos", "exploracion.json"), {})
     historico = leer(ruta("datos", "historico.json"), [])
     hoy = ahora.date().isoformat()
-    nichos = lista_nichos(config, estado, prueba)
+    nichos = lista_nichos(config, estado)
     bruto = leer(ruta("datos", "bruto.json"), [])
-    videos, descartes = limpiar(bruto, nichos, ahora, config["dias_maximos_video"])
+    videos, descartes = limpiar(bruto, nichos, ahora, config["dias_maximos_video"], config["visitas_minimas"])
     print("Vídeos útiles: %d de %d · Descartes: %s" % (len(videos), len(bruto), descartes))
 
+    # Un tema de exploración que no se ha escaneado no aparece ni se da por malo.
+    con_datos = {v["nicho"] for v in videos}
+    nichos = [n for n in nichos if not n.get("exploracion") or n["id"] in con_datos]
     # Repetir el escaneo en la misma semana sustituye al anterior: no cuenta como otra semana.
     historico = [s for s in historico if (ahora.date() - dt.date.fromisoformat(s["fecha"])).days >= 5]
     resultado = puntuar(videos, nichos, config["pesos"], historico)
-
-    if prueba:
-        for r in resultado:
-            print("\n%s · %s · nota %s · es %d / en %d" % (r["nombre"], r["formato"], r["total"], r["n_es"], r["n_en"]))
-            for e in r["ejemplos"]:
-                print("  %s visitas · %s subs · %s días · youtu.be/%s · %s"
-                      % (e["visitas"], e["subs"], e["dias"], e["id"], e["titulo"]))
-        sin_subs = sum(v["subs"] is None for v in videos)
-        print("\nSin dato de suscriptores: %d" % sin_subs)
-        if not videos:
-            raise SystemExit("La prueba no ha devuelto vídeos útiles.")
-        return
 
     con_nota = {r["id"] for r in resultado if r["total"] is not None and not r["exploracion"]}
     if len(con_nota) < len(config["nichos"]) / 2:
@@ -268,16 +281,16 @@ def main():
     historico = historico[-104:]
 
     repetida = estado.get("fecha") and (ahora.date() - dt.date.fromisoformat(estado["fecha"])).days < 5
-    if repetida:
-        nuevo = estado
-    else:
+    explorado = any(n.get("exploracion") for n in nichos)
+    nuevo = estado
+    if explorado and not repetida:
         semana = estado.get("semana", 0) + 1
         probados = estado.get("probados", {})
-        activos = exploracion_activa(config, estado)
-        nuevo = rotar(activos, resultado, candidatos(videos, nichos, probados, semana), probados, semana)
+        nuevo = rotar(exploracion_activa(config, estado), resultado,
+                      candidatos(videos, nichos, probados, semana), probados, semana)
         nuevo["fecha"] = hoy
+        guardar(ruta("datos", "exploracion.json"), nuevo)
     guardar(ruta("datos", "historico.json"), historico)
-    guardar(ruta("datos", "exploracion.json"), nuevo)
     guardar(ruta("datos", "informe.json"), {
         "fecha": hoy, "semanas": len(historico), "videos": len({v["id"] for v in videos}),
         "pesos": config["pesos"], "nichos": resultado,
