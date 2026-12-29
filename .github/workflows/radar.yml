@@ -40,7 +40,7 @@ jobs:
       - name: Prueba pequeña
         if: env.MODO == 'prueba'
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN_RADAR }}
         run: |
           python -m radar.recoger --prueba
           python -m radar.puntuar --prueba
@@ -48,7 +48,7 @@ jobs:
       - name: Escaneo completo
         if: env.MODO == 'completo'
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN_RADAR }}
         run: |
           python -m radar.recoger
           python -m radar.puntuar

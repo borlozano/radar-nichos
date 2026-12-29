@@ -73,7 +73,7 @@ def main():
     prueba = "--prueba" in sys.argv
     token = os.environ.get("APIFY_TOKEN", "").strip()
     if not token:
-        raise SystemExit("Falta la clave APIFY_TOKEN en los Secrets de GitHub.")
+        raise SystemExit("Falta la clave APIFY_TOKEN_RADAR en los Secrets de GitHub.")
     config = leer(ruta("config", "nichos.json"))
     nichos = lista_nichos(config, leer(ruta("datos", "exploracion.json")), prueba)
     busquedas = sorted({n[i] for n in nichos for i in ("es", "en") if n.get(i)})

@@ -13,7 +13,7 @@ Edita `config/nichos.json`. Los pesos deben sumar 100. Más nichos o más vídeo
 
 ## Si algo falla
 La web conserva el último informe y avisa si tiene más de 10 días. Abre la ejecución en rojo en **Actions**:
-- *Falta la clave* o *código 401*: revisa el secreto `APIFY_TOKEN` (Settings → Secrets and variables → Actions).
+- *Falta la clave* o *código 401*: revisa el secreto `APIFY_TOKEN_RADAR` (Settings → Secrets and variables → Actions).
 - *código 402 o 403*: revisa el crédito y los permisos en Apify.
 - *Muy pocos datos*: Apify ha devuelto poco. Prueba al día siguiente.
 
