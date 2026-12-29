@@ -34,6 +34,7 @@ section{margin-top:44px}p{margin:0 0 12px}.sub{color:var(--tinta2);font-size:.93
 .mini span{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-size:.75rem;padding:1px 6px;border-radius:4px}
 .video b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;overflow-wrap:anywhere}
 .video .cifra{font-weight:600}.meta{display:block;font-size:.8125rem;color:var(--tinta2);font-weight:400}
+.sello{display:inline-block;justify-self:start;font-size:.75rem;border:1px solid var(--linea);border-radius:4px;padding:1px 6px;margin-top:4px;color:var(--tinta2)}
 .filtros{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 .filtros label{display:grid;gap:2px;font-size:.8125rem;color:var(--tinta2);flex:0 1 210px}
 select{font:inherit;color:var(--tinta);background:var(--sup);border:1px solid var(--linea);border-radius:6px;padding:8px;width:100%;min-height:44px}
@@ -71,11 +72,11 @@ ul{margin:0;padding-left:18px}li{padding:4px 0}
 <!-- Quitar cuando terminen el escaneo y la revisión de suscriptores -->
 <p class="nota">Versión provisional: hay más vídeos en camino y se están revisando las cifras de suscriptores dudosas. Las notas pueden cambiar.</p>
 <div id="todo" hidden>
-<p class="nota" id="notaShorts" hidden>Desde el 1 de febrero de 2027, los Shorts solo reparten ingresos por anuncios a canales con 10 millones de visitas válidas en 90 días. Úsalos para darte a conocer.</p>
+<p class="nota" id="notaShorts" hidden>Desde el 1 de febrero de 2027, los Shorts solo reparten ingresos por anuncios a canales con 10 millones de visitas válidas en 90 días. Úsalos para darte a conocer. Todavía no hemos revisado qué Shorts parecen hechos con IA, así que no se muestran ejemplos.</p>
 
-<section style="margin-top:28px"><h2>Los 3 mejores nichos</h2><p class="sub">Nota de 0 a 100. Pulsa uno para ver el detalle.</p><div class="tres podios" id="podio"></div></section>
+<section style="margin-top:28px"><h2>Los 3 mejores nichos</h2><p class="sub">Nota de 0 a 100, solo nichos con al menos 5 vídeos que se podrían hacer con IA. Pulsa uno para ver el detalle.</p><div class="tres podios" id="podio"></div></section>
 
-<section><div class="cab"><div><h2>Top 3 vídeos escaneados</h2><p class="sub" id="topSub" style="margin:0"></p></div>
+<section id="secTops"><div class="cab"><div><h2>Top 3 vídeos con aspecto de IA</h2><p class="sub" id="topSub" style="margin:0"></p></div>
 <div class="conmuta" role="group" aria-label="Tipo de top" id="tipo"><button data-t="sorpresas" aria-pressed="true">Canal pequeño, gran éxito</button><button data-t="vistos" aria-pressed="false">Más vistos</button></div></div>
 <div class="tres videos" id="tops"></div></section>
 
@@ -85,18 +86,19 @@ ul{margin:0;padding-left:18px}li{padding:4px 0}
 <div class="tabla"><table><thead><tr id="cabecera"></tr></thead><tbody id="filas"></tbody></table></div>
 <div class="leyenda">0 <i style="background:color-mix(in srgb,var(--barra) 4%,var(--sup))"></i><i style="background:color-mix(in srgb,var(--barra) 30%,var(--sup))"></i><i style="background:color-mix(in srgb,var(--barra) 56%,var(--sup))"></i> 100 · «–» significa sin datos suficientes</div></section>
 
-<section id="secLargo"><h2>¿Cómo hacer los vídeos?</h2><p class="sub">Porcentaje de vídeos de canales pequeños que superan las visitas esperables por su tamaño.</p>
+<section id="secLargo"><h2>¿Cómo hacer los vídeos?</h2><p class="sub">Porcentaje de vídeos de canales pequeños que consiguen más visitas que suscriptores tienen.</p>
 <div class="dos"><div class="caja"><h3 style="margin-top:0">Estilo visual</h3><div class="barras" id="estilos"></div><p class="nota" style="margin-bottom:0">Pista, no conclusión: cada estilo abunda en temas distintos. Hay una prueba más justa en marcha.</p></div>
 <div class="caja"><h3 style="margin-top:0">Duración</h3><div class="barras" id="duraciones"></div><p class="sub" style="margin:12px 0 0">Desde 8 minutos se pueden poner anuncios a mitad del vídeo.</p></div></div></section>
 
 <section class="ayuda"><details><summary>Cómo leer las notas</summary>
 <p><b>Demanda:</b> visitas por día del vídeo típico, no del más viral. El español pesa un 60 % y el inglés un 40 %.</p>
-<p><b>Canales pequeños:</b> con qué frecuencia un canal de hasta 100.000 suscriptores consigue más visitas que suscriptores tiene.</p>
+<p><b>Canales pequeños:</b> con qué frecuencia un canal de hasta 100.000 suscriptores consigue más visitas que suscriptores tiene. En vídeo largo cuenta solo los vídeos con aspecto de IA o de animación.</p>
 <p><b>Ingresos:</b> estimación editorial según lo que suelen pagar los anuncios en cada tema y el riesgo de que YouTube los limite. No es una previsión de lo que ganarás.</p>
 <p><b>Hueco en español:</b> alto si el tema funciona en inglés y en español hay pocos vídeos fuertes.</p>
 <p><b>Tendencia:</b> compara la demanda con las semanas anteriores; 50 es estable. Necesita 4 semanas de datos.</p>
 <p><b>Facilidad con IA:</b> valoración editorial fija, no una medición.</p>
-<p><b>Tema y estilo de cada vídeo:</b> los decide Claude mirando textos y fotogramas, no la búsqueda que lo encontró. Los vídeos de otros temas no puntúan. Por la imagen no se puede saber si un vídeo está hecho al 100 % con IA.</p>
+<p><b>Tema y estilo de cada vídeo:</b> los decide Claude mirando textos y fotogramas, no la búsqueda que lo encontró. Los vídeos de otros temas no puntúan. </p>
+<p><b>Aspecto de IA:</b> Claude mira tres fotogramas de cada vídeo largo. «Aspecto de IA» significa que las imágenes parecen generadas; no prueba que la voz, el guion o el vídeo entero lo sean. «IA sin confirmar» es animación, texto o gráficos que también se pueden hacer a mano. Los vídeos grabados, de archivo o con una persona a cámara cuentan para la demanda del tema, pero no salen como ejemplo.</p>
 <p>Los criterios sin datos no puntúan y su peso se reparte entre los demás. Es una muestra de resultados de búsqueda, no todo YouTube: el buscador enseña sobre todo vídeos que ya funcionan, así que las notas sirven para comparar nichos, no para calcular tus probabilidades de éxito.</p>
 </details></section></div>
 <p class="sub" style="margin-top:32px">Las notas son cálculos propios a partir de datos públicos de YouTube. Este sitio no está afiliado a YouTube.</p>
@@ -127,10 +129,10 @@ function tarjeta(v,conNicho=true){
     h('b',{},v.titulo),h('span',{className:'cifra'},de(v.visitas)+' visitas'),
     h('span',{className:'meta'},v.canal+(v.subs?` · ${de(v.subs)} suscriptores`:'')),
     h('span',{className:'meta'},[veces>=2&&`${num(Math.round(veces))} veces su tamaño`,`hace ${v.dias} día${v.dias===1?'':'s'}`,v.idioma==='es'?'español':'inglés'].filter(Boolean).join(' · ')),
-    conNicho?h('span',{className:'meta'},nombres[v.nicho]||''):null);
+    h('span',{className:'sello'},v.aspecto_ia==='si'?'Aspecto de IA':'IA sin confirmar'),conNicho?h('span',{className:'meta'},nombres[v.nicho]||''):null);
 }
 function podio(){
-  $('podio').replaceChildren(...lista().filter(n=>!n.exploracion).sort((a,b)=>b.total-a.total).slice(0,3).map(n=>{
+  $('podio').replaceChildren(...lista().filter(n=>!n.exploracion&&(formato!=='largo'||n.n_ia+n.n_posible>=5)).sort((a,b)=>b.total-a.total).slice(0,3).map(n=>{
     const f=criterios().filter(([k])=>n.notas[k]!=null).sort((a,b)=>n.notas[b[0]]-n.notas[a[0]]);
     return h('button',{className:'podio',type:'button',onclick:()=>{$('tema').value='';abierto=n.id;pintarTabla();$('f-'+n.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},
       h('b',{},n.nombre),h('span',{className:'gran'},String(n.total),h('small',{},' /100')),barra(n.total),
@@ -144,12 +146,13 @@ function pintarTops(){
 }
 function ficha(n){
   const id=(ideas[n.id]||{})[formato]||[],es=Object.entries(informe.estilos_nicho[n.id]||{}).sort((a,b)=>b[1]-a[1]),tot=es.reduce((s,e)=>s+e[1],0);
-  const peq=n.ejemplos.filter(e=>e.destaca&&e.subs<=100000).slice(0,3);
+  const L=formato==='largo';
   return h('div',{className:'ficha'},
     n.aviso&&h('p',{className:'nota',style:'margin-top:0'},n.aviso),
     h('p',{className:'sub'},[`${n.n_es} vídeos en español y ${n.n_en} en inglés`,`confianza ${n.confianza}`,n.mediana_dia!=null&&`vídeo típico: ${num(n.mediana_dia)} visitas al día`].filter(Boolean).join(' · ')),
-    h('h3',{},'Top 3 más vistos'),h('div',{className:'tres videos'},...n.vistos.map(v=>tarjeta(v,false))),
-    peq.length>0&&h('h3',{},'Canales pequeños que lo han logrado'),peq.length>0&&h('div',{className:'tres videos'},...peq.map(v=>tarjeta(v,false))),
+    L&&h('p',{},h('b',{},`${n.n_ia} con aspecto de IA y ${n.n_posible} de animación sin confirmar`),n.mediana_ia!=null?`. El típico de ellos consigue ${num(n.mediana_ia)} visitas al día.`:'. Muy pocos para saber qué tal funcionan.'),
+    L&&n.vistos.length>0&&h('h3',{},'Más vistos con aspecto de IA'),L&&n.vistos.length>0&&h('div',{className:'tres videos'},...n.vistos.map(v=>tarjeta(v,false))),
+    L&&n.ejemplos.length>0&&h('h3',{},'Animación: puede ser IA o hecha a mano'),L&&n.ejemplos.length>0&&h('div',{className:'tres videos'},...n.ejemplos.map(v=>tarjeta(v,false))),
     h('div',{className:'dos'},
       formato==='largo'&&tot>0&&h('div',{},h('h3',{},'Estilos que se usan'),h('div',{className:'barras'},...es.slice(0,5).flatMap(([k,c])=>[h('span',{},estilo[k]||k),barra(100*c/tot),h('span',{},Math.round(100*c/tot)+' %')]))),
       id.length>0&&h('div',{},h('h3',{},'Ideas de vídeo'),h('ul',{},...id.map(t=>h('li',{},t))))));
@@ -169,20 +172,20 @@ function pct(id,filas){
   $(id).replaceChildren(...filas.filter(f=>f.n>=5).map(f=>({...f,p:Math.round(100*f.exitos/f.n)})).sort((a,b)=>id==='estilos'?b.p-a.p:0).flatMap(f=>
     [h('span',{},f.nombre,h('span',{className:'meta'},`${f.exitos} de ${f.n} vídeos${f.n<15?' · pocos datos':''}`)),barra(f.p),h('span',{},f.p+' %')]));
 }
-function todo(){podio();pintarTops();pintarTabla();$('notaShorts').hidden=formato!=='short';$('secLargo').hidden=formato!=='largo'}
+function todo(){podio();pintarTops();pintarTabla();$('notaShorts').hidden=formato!=='short';$('secLargo').hidden=$('secTops').hidden=formato!=='largo'}
 function conmuta(id,attr,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',String(x===b));fn(b.dataset[attr])})}
 
 if(!informe){aviso('Todavía no hay ningún escaneo completo. El informe aparecerá aquí después del primero.')}
 else{
   const d=new Date(informe.fecha+'T12:00:00');
-  $('fecha').textContent=`Actualizado el ${d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})} · ${num(informe.videos)} vídeos de ${num(informe.canales)} canales`;
+  $('fecha').textContent=`Actualizado el ${d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})} · ${num(informe.videos)} vídeos analizados · ${informe.ia?`${informe.ia.si} largos con aspecto de IA y ${informe.ia.posible} de animación sin confirmar`:''}`;
   if(informe.demo)aviso('Datos inventados para probar la página. No sirven para decidir.');
   if((Date.now()-d)/864e5>10)aviso('Este informe tiene más de 10 días: puede estar desfasado.');
   for(const n of informe.nichos)nombres[n.id]=n.nombre=NOMBRES[n.id]||n.nombre;
   for(const e of informe.estilos)estilo[e.id]=e.nombre;
   for(const t of new Set(informe.nichos.map(n=>n.tema)))$('tema').append(h('option',{value:t},t));
   for(const [k,t] of [['total','Nota total'],...criterios()])$('orden').append(h('option',{value:k},t));
-  pct('estilos',informe.estilos.map(e=>({nombre:e.nombre,n:e.peq,exitos:e.exitos})));pct('duraciones',informe.duraciones);
+  pct('estilos',informe.estilos.filter(e=>e.sin_grabar).map(e=>({nombre:e.nombre,n:e.peq,exitos:e.exitos})));pct('duraciones',informe.duraciones);
   conmuta('formato','f',f=>{formato=f;abierto=null;todo()});conmuta('tipo','t',t=>{tipo=t;pintarTops()});
   for(const id of['tema','orden'])$(id).addEventListener('change',pintarTabla);
   $('todo').hidden=$('formato').hidden=false;todo();

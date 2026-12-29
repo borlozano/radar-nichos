@@ -17,6 +17,7 @@ Cada fila: qué falló, qué se hace ahora y qué lo vigila.
 | Al exigir 500 visitas solo se veían supervivientes | Para comparar estilos, muestra al azar que incluye fracasos (`radar/muestra_estilos.py`) | La muestra no usa las visitas para elegir |
 | "0 % con indicios de IA" se leía como "no hay IA": solo 1 de 53 vídeos claramente realistas con IA lo dice en su texto | El estilo por fotogramas manda; el texto es solo un indicio | Nunca filtrar por la etiqueta IA |
 | En vídeos firmados por varios canales, la herramienta corta los suscriptores (4,56 M → 456) y parecían éxitos de canales diminutos | Esa cifra no se usa; las dudosas ya guardadas se vuelven a pedir | Prueba `test_suscriptores_cortados`. Mirar siempre el top de "sorpresas": un canal famoso ahí delata un error |
+| El panel enseñaba como ejemplo vídeos de la NASA y de personas a cámara (40 de 60 «más vistos») aunque ya estaban clasificados como grabados | Cada largo se revisa con fotogramas (`radar.laminas ia` → `datos/ia.json`: si / posible / no). Ejemplos y «Canales pequeños» solo usan si y posible | `puntuar` se para si faltan más del 5 % por revisar; prueba `test_solo_ia_en_los_ejemplos`; quien escribe «NOT AI» o «SIN IA» queda fuera |
 
 ## Trucos que ahorran tiempo o tokens
 - Una búsqueda "plana" devuelve 100 vídeos con visitas en una sola petición. Los detalles, solo de los que interesen.

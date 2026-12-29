@@ -132,7 +132,7 @@ def limpiar(bruto, nichos, ahora, dias_maximos, minimas=0):
                 "canal": str(v.get("channelName") or "")[:100],
                 "visitas": int(visitas), "por_dia": visitas / max(dias, 1), "dias": round(max(dias, 0)),
                 "subs": subs,
-                "ia": bool(PISTAS_IA.search(texto)), "etiquetas": etiquetas,
+                "ia": bool(PISTAS_IA.search(texto)), "sin_ia": bool(DICE_SIN_IA.search(texto)), "etiquetas": etiquetas,
                 "audio": v.get("idioma_audio"), "duracion": v.get("duration")})
     return salida, dict(descartes)
 
@@ -163,6 +163,20 @@ def recategorizar(videos, categorias):
     return list(salida.values()), {k: len(x) for k, x in cuenta.items()}
 
 
+DICE_SIN_IA = re.compile(r"\b(?:no|not|sin|without)\s+(?:made (?:by|with) )?(?:ai|ia)\b", re.I)
+
+
+def marcar_ia(videos, revisados, estilos):
+    """aspecto_ia: si / posible / no, y None si nadie lo ha mirado. Solo los dos primeros sirven de ejemplo o suman en Canales pequeños."""
+    for v in videos:
+        v["aspecto_ia"] = "no" if v.get("sin_ia") else revisados.get(v["id"], "no" if estilos.get(v["id"]) in ("presentador", "imagen-real") else None)
+    return videos
+
+
+def reproducible(v):
+    return v.get("aspecto_ia") in ("si", "posible")
+
+
 def destaca(v):
     return bool(v["subs"] and v["visitas"] >= 1000 and v["visitas"] > v["subs"])
 
@@ -175,9 +189,9 @@ def nota_demanda(videos, formato):
     return max(0, min(100, 100 * math.log(m / bajo) / math.log(alto / bajo)))
 
 
-def nota_oportunidad(videos):
+def nota_oportunidad(videos, minimo=MINIMO):
     pequenos = [v for v in videos if v["subs"] and v["subs"] <= 100000]
-    if len(pequenos) < MINIMO:
+    if len(pequenos) < minimo:
         return None
     # Suavizado: con pocos vídeos la nota se acerca al centro. Sin tope intermedio, para
     # que se distingan los nichos: el buscador ya enseña sobre todo vídeos que han funcionado.
@@ -206,7 +220,7 @@ def confianza(n_es, n_en, exploracion):
 
 
 def ejemplo(v):
-    campos = ("id", "titulo", "canal", "visitas", "subs", "dias", "idioma", "nicho")
+    campos = ("id", "titulo", "canal", "visitas", "subs", "dias", "idioma", "nicho", "aspecto_ia")
     return dict({k: v.get(k) for k in campos}, destaca=destaca(v), minutos=round(v["duracion"] / 60) if v.get("duracion") else None)
 
 
@@ -224,7 +238,7 @@ def tops(videos):
     """Los más vistos y los de canales pequeños que más superan su tamaño."""
     salida = {}
     for f in FORMATOS:
-        vs = [v for v in videos if v["formato"] == f]
+        vs = [v for v in videos if v["formato"] == f and v.get("aspecto_ia") == "si"]
         peq = [v for v in vs if v["subs"] and 100 <= v["subs"] <= 100000 and v["visitas"] >= 20000]
         salida[f] = {"vistos": primeros(vs, lambda v: v["visitas"]),
                      "sorpresas": primeros(peq, lambda v: v["visitas"] / v["subs"])}
@@ -235,7 +249,7 @@ def duraciones(videos):
     """Éxito de los canales pequeños según la duración, solo vídeo largo."""
     salida = []
     for nombre, a, b in (("Menos de 8 min", 0, 480), ("8 a 20 min", 480, 1200), ("20 a 60 min", 1200, 3600), ("Más de 1 hora", 3600, 1e9)):
-        vs = [v for v in videos if v["formato"] == "largo" and v.get("duracion") and a <= v["duracion"] < b
+        vs = [v for v in videos if v["formato"] == "largo" and reproducible(v) and v.get("duracion") and a <= v["duracion"] < b
               and v["subs"] and v["subs"] <= 100000]
         salida.append({"nombre": nombre, "n": len(vs), "exitos": sum(map(destaca, vs))})
     return salida
@@ -257,15 +271,14 @@ def puntuar(videos, nichos, pesos, historico):
                 demanda = d_es if d_es is not None else d_en
             previas = [s["demanda"][n["id"]][formato] for s in historico
                        if s["demanda"].get(n["id"], {}).get(formato) is not None]
-            notas = {"demanda": demanda, "oportunidad": nota_oportunidad(todos),
+            con_ia = [v for v in todos if reproducible(v)]
+            notas = {"demanda": demanda, "oportunidad": nota_oportunidad(con_ia, 1) if formato == "largo" else nota_oportunidad(todos),
                      "hueco": nota_hueco(es, en, formato), "tendencia": nota_tendencia(demanda, previas),
                      "facilidad": (n["facilidad_ia"] - 1) * 25, "ingresos": (n["ingresos"] - 1) * 25}
             total = None
             if demanda is not None:
                 validas = {k: x for k, x in notas.items() if x is not None}
                 total = sum(x * pesos[k] for k, x in validas.items()) / sum(pesos[k] for k in validas)
-            mejores = sorted(todos, key=lambda v: (destaca(v), v["por_dia"]), reverse=True)
-            unicos = list({v["id"]: v for v in mejores}.values())[:6]
             resultado.append({
                 "id": n["id"], "nombre": n["nombre"], "tema": n["tema"], "formato": formato,
                 "exploracion": bool(n.get("exploracion")), "aviso": n.get("aviso"),
@@ -278,8 +291,10 @@ def puntuar(videos, nichos, pesos, historico):
                 "n_es": len(es), "n_en": len(en),
                 "confianza": confianza(len(es), len(en), n.get("exploracion")),
                 "pct_ia": round(100 * sum(v["ia"] for v in todos) / len(todos)) if todos else None,
-                "vistos": primeros(todos, lambda v: v["visitas"]),
-                "ejemplos": [ejemplo(v) for v in unicos]})
+                "n_ia": sum(v.get("aspecto_ia") == "si" for v in todos), "n_posible": sum(v.get("aspecto_ia") == "posible" for v in todos),
+                "mediana_ia": round(median(v["por_dia"] for v in con_ia)) if len(con_ia) >= 3 else None,
+                "vistos": primeros([v for v in con_ia if v["aspecto_ia"] == "si"], lambda v: v["visitas"]),
+                "ejemplos": primeros([v for v in con_ia if v["aspecto_ia"] == "posible"], lambda v: v["visitas"])})
     return resultado
 
 
@@ -355,6 +370,12 @@ def main():
     if clasificacion.get("sin clasificar", 0) > 0.05 * (len(videos) + 1):
         raise SystemExit("Faltan vídeos por clasificar: usa python3 -m radar.clasificar pendientes")
 
+    estilos = leer(ruta("datos", "estilos.json"), {})
+    marcar_ia(videos, leer(ruta("datos", "ia.json"), {}), estilos)
+    sin_mirar = sum(v["formato"] == "largo" and v["aspecto_ia"] is None for v in videos)
+    if sin_mirar > 0.05 * len(videos):
+        raise SystemExit("Hay %d vídeos largos sin revisar si parecen hechos con IA: usa python3 -m radar.laminas ia" % sin_mirar)
+
     # Un tema de exploración que no se ha escaneado no aparece ni se da por malo.
     con_datos = {v["nicho"] for v in videos}
     nichos = [n for n in nichos if not n.get("exploracion") or n["id"] in con_datos]
@@ -387,7 +408,7 @@ def main():
     estilos = leer(ruta("datos", "estilos.json"), {})
     guardar(ruta("datos", "informe.json"), {
         "estilos": resumen_estilos(videos, estilos), "tops": tops(videos), "duraciones": duraciones(videos),
-        "canales": len({v["canal"] for v in videos}),
+        "canales": len({v["canal"] for v in videos}), "ia": {k: sum(v["formato"] == "largo" and v["aspecto_ia"] == k for v in videos) for k in ("si", "posible", "no")},
         "estilos_nicho": estilos_por_nicho(videos, estilos),
         "fecha": hoy, "semanas": len(historico), "videos": len({v["id"] for v in videos}),
         "pesos": config["pesos"], "nichos": resultado, "clasificacion": clasificacion,

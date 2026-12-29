@@ -3,68 +3,68 @@
   "fecha": "2026-12-29",
   "demanda": {
    "imperio-romano": {
-    "largo": 69.9,
-    "short": 28.9
+    "largo": 53.6,
+    "short": 26.9
    },
    "antiguo-egipto": {
-    "largo": 66.6,
-    "short": 31.7
+    "largo": 63.2,
+    "short": 31.2
    },
    "civilizaciones-perdidas": {
-    "largo": 78.2,
-    "short": 28.1
+    "largo": 78.3,
+    "short": 27.6
    },
    "edad-media": {
-    "largo": 53.9,
-    "short": 38.4
+    "largo": 53.0,
+    "short": 38.3
    },
    "segunda-guerra-mundial": {
-    "largo": 78.5,
-    "short": 50.8
+    "largo": 75.9,
+    "short": 44.2
    },
    "biografias": {
-    "largo": 61.8,
-    "short": 42.1
+    "largo": 83.8,
+    "short": 23.2
    },
    "espacio": {
-    "largo": 68.5,
-    "short": 66.1
+    "largo": 63.9,
+    "short": 72.9
    },
    "que-pasaria-si": {
-    "largo": 74.8,
-    "short": 55.9
+    "largo": 72.2,
+    "short": 56.9
    },
    "cuerpo-humano": {
-    "largo": 76.4,
-    "short": 60.6
+    "largo": 77.4,
+    "short": 60.4
    },
    "animales": {
-    "largo": 79.8,
+    "largo": 79.4,
     "short": 57.8
    },
    "oceano-profundo": {
     "largo": 57.8,
-    "short": 33.6
+    "short": 41.5
    },
    "psicologia": {
-    "largo": 47.3,
-    "short": 64.1
+    "largo": 46.8,
+    "short": 60.7
    },
    "true-crime": {
-    "largo": 85.3,
-    "short": 48.2
+    "largo": 80.2,
+    "short": 47.7
    },
    "desapariciones": {
-    "largo": 62.9,
-    "short": 19.7
+    "largo": 63.9,
+    "short": 19.4
    },
    "leyendas-terror": {
-    "largo": 80.5,
-    "short": 20.2
+    "largo": 79.6,
+    "short": 16.3
    },
    "misterios-sin-resolver": {
-    "largo": 63.3,
-    "short": 33.6
+    "largo": 64.7,
+    "short": 31.7
    },
    "exp-inventos-olvidados": {
     "largo": 52.0,
@@ -84,45 +84,45 @@
    }
   },
   "total": {
-   "imperio-romano/largo": 57,
-   "imperio-romano/short": 59,
-   "antiguo-egipto/largo": 63,
+   "imperio-romano/largo": 56,
+   "imperio-romano/short": 58,
+   "antiguo-egipto/largo": 64,
    "antiguo-egipto/short": 59,
-   "civilizaciones-perdidas/largo": 60,
-   "civilizaciones-perdidas/short": 41,
+   "civilizaciones-perdidas/largo": 65,
+   "civilizaciones-perdidas/short": 40,
    "edad-media/largo": 60,
    "edad-media/short": 55,
-   "segunda-guerra-mundial/largo": 61,
-   "segunda-guerra-mundial/short": 56,
-   "biografias/largo": 65,
-   "biografias/short": 62,
-   "espacio/largo": 69,
-   "espacio/short": 78,
-   "que-pasaria-si/largo": 66,
+   "segunda-guerra-mundial/largo": 55,
+   "segunda-guerra-mundial/short": 54,
+   "biografias/largo": 66,
+   "biografias/short": 52,
+   "espacio/largo": 74,
+   "espacio/short": 71,
+   "que-pasaria-si/largo": 68,
    "que-pasaria-si/short": 71,
-   "cuerpo-humano/largo": 68,
+   "cuerpo-humano/largo": 67,
    "cuerpo-humano/short": 58,
-   "animales/largo": 49,
-   "animales/short": 53,
-   "oceano-profundo/largo": 62,
-   "oceano-profundo/short": 57,
-   "psicologia/largo": 61,
+   "animales/largo": 42,
+   "animales/short": 54,
+   "oceano-profundo/largo": 63,
+   "oceano-profundo/short": 60,
+   "psicologia/largo": 62,
    "psicologia/short": 67,
-   "true-crime/largo": 57,
-   "true-crime/short": 43,
-   "desapariciones/largo": 57,
+   "true-crime/largo": 54,
+   "true-crime/short": 51,
+   "desapariciones/largo": 51,
    "desapariciones/short": 37,
-   "leyendas-terror/largo": 64,
-   "leyendas-terror/short": 36,
-   "misterios-sin-resolver/largo": 54,
+   "leyendas-terror/largo": 63,
+   "leyendas-terror/short": 34,
+   "misterios-sin-resolver/largo": 61,
    "misterios-sin-resolver/short": 55,
    "exp-inventos-olvidados/largo": 51,
    "exp-inventos-olvidados/short": null,
    "exp-mitologia-griega-historia/largo": 54,
    "exp-mitologia-griega-historia/short": null,
-   "exp-megaprojects-engineering/largo": 53,
+   "exp-megaprojects-engineering/largo": 52,
    "exp-megaprojects-engineering/short": null,
-   "exp-how-ancient-people-lived/largo": 52,
+   "exp-how-ancient-people-lived/largo": 45,
    "exp-how-ancient-people-lived/short": null
   }
  }

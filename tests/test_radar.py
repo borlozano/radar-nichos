@@ -32,6 +32,14 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(len(r), 2)
         self.assertEqual(c, {"confirmados": 1, "movidos": 1, "fuera": 1, "dudoso": 1, "sin clasificar": 1})
 
+    def test_solo_ia_en_los_ejemplos(self):
+        base = {"formato": "largo", "visitas": 90000, "subs": 900, "dias": 3, "idioma": "es", "titulo": "t", "nicho": "x"}
+        vs = [dict(base, id=i, canal=i) for i in ("nasa", "ia", "dibujo", "sinmirar")] + [dict(base, id="dice", canal="dice", sin_ia=True)]
+        p.marcar_ia(vs, {"ia": "si", "dice": "si", "dibujo": "posible"}, {"nasa": "imagen-real"})
+        self.assertEqual([v["aspecto_ia"] for v in vs], ["no", "si", "posible", None, "no"])
+        self.assertEqual({v["id"] for l in p.tops(vs)["largo"].values() for v in l}, {"ia"})
+        self.assertTrue(p.DICE_SIN_IA.search("EVERY BATTLE | NOT AI") and p.DICE_SIN_IA.search("[SIN IA] 5 casos"))
+
     def test_suscriptores_cortados(self):
         self.assertIsNone(p.subs_fiables({"numberOfSubscribers": 456, "viewCount": 775000}))
         self.assertEqual(p.subs_fiables({"numberOfSubscribers": 157, "viewCount": 157000, "firmas": 1}), 157)
