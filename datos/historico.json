@@ -1,128 +1,152 @@
 [
  {
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "demanda": {
    "imperio-romano": {
-    "largo": 53.6,
-    "short": 26.9
+    "largo": 63.2,
+    "short": 26.6
    },
    "antiguo-egipto": {
-    "largo": 63.2,
-    "short": 31.2
+    "largo": 58.3,
+    "short": 31.1
    },
    "civilizaciones-perdidas": {
-    "largo": 78.3,
-    "short": 27.6
+    "largo": 75.6,
+    "short": 27.5
    },
    "edad-media": {
-    "largo": 53.0,
+    "largo": 61.2,
     "short": 38.3
    },
    "segunda-guerra-mundial": {
-    "largo": 75.9,
-    "short": 44.2
+    "largo": 73.2,
+    "short": 44.1
    },
    "biografias": {
-    "largo": 83.8,
-    "short": 23.2
+    "largo": 77.4,
+    "short": 23.1
    },
    "espacio": {
-    "largo": 63.9,
-    "short": 72.9
+    "largo": 63.0,
+    "short": 72.8
    },
    "que-pasaria-si": {
-    "largo": 72.2,
-    "short": 56.9
+    "largo": 73.2,
+    "short": 56.7
    },
    "cuerpo-humano": {
-    "largo": 77.4,
+    "largo": 77.8,
     "short": 60.4
    },
    "animales": {
-    "largo": 79.4,
-    "short": 57.8
+    "largo": 79.7,
+    "short": 57.7
    },
    "oceano-profundo": {
-    "largo": 57.8,
-    "short": 41.5
+    "largo": 58.1,
+    "short": 41.4
    },
    "psicologia": {
-    "largo": 46.8,
-    "short": 60.7
+    "largo": 48.9,
+    "short": 60.6
    },
    "true-crime": {
     "largo": 80.2,
-    "short": 47.7
+    "short": 47.5
    },
    "desapariciones": {
-    "largo": 63.9,
-    "short": 19.4
+    "largo": 63.2,
+    "short": 19.3
    },
    "leyendas-terror": {
-    "largo": 79.6,
-    "short": 16.3
+    "largo": 80.3,
+    "short": 16.2
    },
    "misterios-sin-resolver": {
-    "largo": 64.7,
-    "short": 31.7
+    "largo": 63.1,
+    "short": 31.6
+   },
+   "historias-biblicas": {
+    "largo": 71.5,
+    "short": null
+   },
+   "prehistoria": {
+    "largo": 52.8,
+    "short": null
+   },
+   "estoicismo": {
+    "largo": 49.5,
+    "short": null
+   },
+   "historias-y-si": {
+    "largo": 91.6,
+    "short": null
    },
    "exp-inventos-olvidados": {
     "largo": 52.0,
     "short": null
    },
    "exp-mitologia-griega-historia": {
-    "largo": 55.1,
+    "largo": 56.3,
     "short": null
    },
    "exp-megaprojects-engineering": {
-    "largo": 51.0,
+    "largo": 56.2,
     "short": null
    },
    "exp-how-ancient-people-lived": {
-    "largo": 55.3,
+    "largo": 55.1,
     "short": null
    }
   },
   "total": {
-   "imperio-romano/largo": 56,
+   "imperio-romano/largo": 65,
    "imperio-romano/short": 58,
-   "antiguo-egipto/largo": 64,
+   "antiguo-egipto/largo": 61,
    "antiguo-egipto/short": 59,
-   "civilizaciones-perdidas/largo": 65,
+   "civilizaciones-perdidas/largo": 62,
    "civilizaciones-perdidas/short": 40,
-   "edad-media/largo": 60,
+   "edad-media/largo": 64,
    "edad-media/short": 55,
-   "segunda-guerra-mundial/largo": 55,
+   "segunda-guerra-mundial/largo": 52,
    "segunda-guerra-mundial/short": 54,
-   "biografias/largo": 66,
+   "biografias/largo": 61,
    "biografias/short": 52,
-   "espacio/largo": 74,
+   "espacio/largo": 72,
    "espacio/short": 71,
-   "que-pasaria-si/largo": 68,
+   "que-pasaria-si/largo": 70,
    "que-pasaria-si/short": 71,
-   "cuerpo-humano/largo": 67,
+   "cuerpo-humano/largo": 68,
    "cuerpo-humano/short": 58,
-   "animales/largo": 42,
+   "animales/largo": 45,
    "animales/short": 54,
-   "oceano-profundo/largo": 63,
+   "oceano-profundo/largo": 58,
    "oceano-profundo/short": 60,
-   "psicologia/largo": 62,
+   "psicologia/largo": 65,
    "psicologia/short": 67,
-   "true-crime/largo": 54,
+   "true-crime/largo": 53,
    "true-crime/short": 51,
-   "desapariciones/largo": 51,
+   "desapariciones/largo": 53,
    "desapariciones/short": 37,
-   "leyendas-terror/largo": 63,
+   "leyendas-terror/largo": 65,
    "leyendas-terror/short": 34,
-   "misterios-sin-resolver/largo": 61,
+   "misterios-sin-resolver/largo": 60,
    "misterios-sin-resolver/short": 55,
-   "exp-inventos-olvidados/largo": 51,
+   "historias-biblicas/largo": 68,
+   "historias-biblicas/short": null,
+   "prehistoria/largo": 61,
+   "prehistoria/short": null,
+   "estoicismo/largo": 53,
+   "estoicismo/short": null,
+   "historias-y-si/largo": 62,
+   "historias-y-si/short": null,
+   "exp-inventos-olvidados/largo": 60,
    "exp-inventos-olvidados/short": null,
    "exp-mitologia-griega-historia/largo": 54,
    "exp-mitologia-griega-historia/short": null,
-   "exp-megaprojects-engineering/largo": 52,
+   "exp-megaprojects-engineering/largo": 54,
    "exp-megaprojects-engineering/short": null,
-   "exp-how-ancient-people-lived/largo": 45,
+   "exp-how-ancient-people-lived/largo": 57,
    "exp-how-ancient-people-lived/short": null
   }
  }

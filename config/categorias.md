@@ -12,10 +12,14 @@ etiquetas, capítulos y categoría de YouTube, y da un veredicto por vídeo: un 
 - **segunda-guerra-mundial**: 1939-1945 y sus consecuencias directas.
 - **biografias**: vida de una persona histórica o ya fallecida. Famosos actuales, youtubers y "evolución" de fotos: fuera.
 - **espacio**: astronomía y exploración espacial.
-- **que-pasaria-si**: hipótesis de ciencia, historia o sociedad. Romances, anime, humor y noticias políticas: fuera.
+- **que-pasaria-si**: hipótesis de ciencia, historia o sociedad. Las historias de ficción van a historias-y-si; anime y noticias políticas: fuera.
+- **historias-y-si**: ficción animada con un personaje en una situación imposible («¿y si volvieras a la primaria con la mente de…?»). Juegos, anime ajeno y vídeos con actores: fuera. Si el centro es una leyenda, va a leyendas-terror.
 - **cuerpo-humano**: funcionamiento y curiosidades del cuerpo.
 - **animales**: fauna. El mar profundo y la vida marina en general van a oceano-profundo.
 - **oceano-profundo**: mar, criaturas marinas y profundidades.
+- **historias-biblicas**: relatos, personajes y pasajes de la Biblia. Las películas hechas con IA entran; sermones, debates y cine rodado: fuera.
+- **prehistoria**: humanos prehistóricos, dinosaurios y fauna extinta. Juegos y vídeos infantiles: fuera.
+- **estoicismo**: filosofía estoica y hábitos o lecciones de vida narrados. Médicos y entrenadores a cámara: fuera.
 - **psicologia**: conducta, mente y relaciones explicadas.
 - **true-crime**: crimen real con caso identificado. Vídeos de cámaras policiales: fuera.
 - **desapariciones**: el centro es alguien que desapareció, sin crimen resuelto.

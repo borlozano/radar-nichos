@@ -117,12 +117,33 @@ class Pruebas(unittest.TestCase):
     def test_titulos_ajenos_no_cuelan_codigo(self):
         self.assertNotIn("</script>", generar({"t": "</script><b>"}, {}, "__DATOS__"))
 
+    def test_demanda_separa_tema_y_ia(self):
+        ia = [{"por_dia": 100}] * 5
+        mezcla, propia = p.mezclar_demanda(90, ia, "largo")
+        self.assertLess(propia, 50)
+        self.assertAlmostEqual(mezcla, 0.35 * 90 + 0.65 * propia)
+        self.assertEqual(p.mezclar_demanda(90, ia[:4], "largo"), (90, None))
+        self.assertEqual(p.mezclar_demanda(90, ia, "short"), (90, None))
+
+    def test_busqueda_retirada_no_se_tira(self):
+        v = [dict(video(1), input="urban legends", idioma_audio="en-US")]
+        extra = p.busquedas_retiradas(v, [NICHO])
+        self.assertEqual(extra, [{"id": "retirada", "en": "urban legends"}])
+        self.assertEqual(p.busquedas_retiradas([video(1)], [NICHO]), [])
+
+    def test_hora_limite(self):
+        import datetime as dt
+        from radar.recoger_local import pasada_la_hora
+        self.assertFalse(pasada_la_hora(None))
+        self.assertFalse(pasada_la_hora("2026-12-30T05:28", dt.datetime(2026, 12, 30, 5, 27)))
+        self.assertTrue(pasada_la_hora("2026-12-30T05:28", dt.datetime(2026, 12, 30, 5, 28)))
+
     def test_configuracion(self):
         c = leer(ruta("config", "nichos.json"))
         self.assertEqual(sum(c["pesos"].values()), 100)
         self.assertEqual(len(c["nichos"]), len({n["id"] for n in c["nichos"]}))
         n = lista_nichos(c, {})
-        self.assertEqual(len(n), 20)
+        self.assertEqual(len(n), len(c["nichos"]) + 4)
         self.assertTrue(all(x["etiqueta_es"] and x["etiqueta_en"] and 1 <= x["ingresos"] <= 5 for x in c["nichos"]))
 
     def test_portugues_con_titulo_traducido(self):

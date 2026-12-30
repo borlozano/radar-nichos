@@ -28,7 +28,15 @@ def bloqueado(texto):
     return bool(SENAL_BLOQUEO.search(texto))
 
 
+def pasada_la_hora(limite, ahora=None):
+    """RADAR_HASTA="2026-12-30T05:28": a partir de ahí no sale ninguna petición más."""
+    return bool(limite) and (ahora or dt.datetime.now()) >= dt.datetime.fromisoformat(limite)
+
+
 def pedir(idioma, *argumentos):
+    if pasada_la_hora(os.environ.get("RADAR_HASTA")):
+        print("HORA LÍMITE: no se piden más datos. Lo recibido está guardado.", flush=True)
+        raise SystemExit(4)
     r = subprocess.run([YTDLP, "--extractor-args", "youtube:lang=" + idioma, *argumentos],
                        capture_output=True, text=True, timeout=120)
     time.sleep(random.uniform(*PAUSA))
@@ -103,8 +111,14 @@ def main():
     a.add_argument("--continuar", action="store_true", help="suma a los datos de ayer si se pasa de medianoche")
     a.add_argument("--exploracion", action="store_true", help="incluye los temas de exploración (vídeo largo)")
     a.add_argument("--otro-angulo", action="store_true", help="hace la segunda búsqueda de cada nicho y empieza por ella")
+    a.add_argument("--solo", help="ids de nicho separados por comas: escanea solo esos y conserva lo demás")
     a = a.parse_args()
     config = leer(ruta("config", "nichos.json"))
+    if a.solo:
+        pedidos = set(a.solo.split(","))
+        config["nichos"] = [n for n in config["nichos"] if n["id"] in pedidos]
+        if len(config["nichos"]) != len(pedidos) or not a.continuar:
+            raise SystemExit("--solo necesita ids que existan y --continuar, para no borrar lo ya recogido")
     hoy = dt.date.today().isoformat()
     p_cola, p_bruto = ruta("datos", "bruto_cola.json"), ruta("datos", "bruto.json")
     cola = leer(p_cola, {})
@@ -130,7 +144,7 @@ def main():
             for idioma in ("es", "en"):
                 clave = "|".join((n["id"], idioma, "largo"))
                 lista = cola["listas"][clave]
-                if len(lista) < a.largos and n.get("otra_" + idioma) and clave not in cola.setdefault("ampliadas", []):
+                if len(lista) < a.largos and n.get("otra_" + idioma) and clave not in cola.setdefault("ampliadas", []) + cola.get("angulos", []):
                     lista += [v for v in buscar(n, idioma, "largo", config["visitas_minimas"], True) if v not in lista]
                     cola["ampliadas"].append(clave)
                     guardar(p_cola, cola)

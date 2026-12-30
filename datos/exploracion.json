@@ -2,39 +2,42 @@
  "semana": 1,
  "activos": [
   {
-   "id": "exp-mitologia-griega-historia",
-   "termino": "mitologia griega historia",
-   "idioma": "es",
-   "semanas": 1
-  },
-  {
-   "id": "exp-megaprojects-engineering",
-   "termino": "megaprojects engineering",
-   "idioma": "en",
-   "semanas": 1
-  },
-  {
    "id": "exp-inventos-olvidados",
    "termino": "inventos olvidados",
    "idioma": "es",
    "semanas": 1
   },
   {
-   "id": "exp-urban-legends",
-   "termino": "urban legends",
+   "id": "exp-how-ancient-people-lived",
+   "termino": "how ancient people lived",
+   "idioma": "en",
+   "semanas": 1
+  },
+  {
+   "id": "exp-wrong-kid",
+   "termino": "wrong kid",
+   "idioma": "en",
+   "semanas": 0
+  },
+  {
+   "id": "exp-million-years",
+   "termino": "million years",
    "idioma": "en",
    "semanas": 0
   }
  ],
  "entran": [
-  "urban legends"
+  "wrong kid",
+  "million years"
  ],
  "salen": [
-  "how ancient people lived"
+  "megaprojects engineering",
+  "mitologia griega historia"
  ],
  "probados": {
-  "exp-how-ancient-people-lived": 1
+  "exp-mitologia-griega-historia": 1,
+  "exp-megaprojects-engineering": 1
  },
- "fecha": "2026-12-29",
+ "fecha": "2026-12-30",
  "previo": {}
 }

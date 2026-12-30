@@ -12,6 +12,8 @@ from radar.estilos import resumen as resumen_estilos
 FORMATOS = ("largo", "short")
 # Visitas/día que equivalen a 0 y a 100 puntos de demanda (escala logarítmica).
 ESCALA = {"largo": (10, 50000), "short": (30, 300000)}
+PRUEBAS_IA = 5           # vídeos con IA o animación necesarios para saber si a ese tipo de vídeo le va bien
+PESO_IA = 0.65           # lo que pesa su resultado frente al interés general por el tema
 MINIMO = 3               # con menos vídeos no se puntúa
 SEMANAS_TENDENCIA = 4    # histórico necesario para hablar de tendencia
 ENFRIAMIENTO = 8         # semanas sin repetir un tema descartado
@@ -22,7 +24,7 @@ se ser si sin sobre son su sus te tu tus un una uno y ya the a an and are as at 
 has have he her his how i if in into is it its just my no not of on one or our out over she so than that their them
 they this to too up us was we were what when where which who why will with you your video videos shorts short viral
 fyp parati youtube youtubeshorts shortsvideo trending documental documentary completo full historia history story facts
-datos curiosidades new nuevo ever never most top parte part episodio episode ai ia shortsfeed ytshorts reels tiktok""".split())
+every day days explained explicado explicada explicadas what happens happen pasaria datos curiosidades new nuevo ever never most top parte part episodio episode ai ia shortsfeed ytshorts reels tiktok""".split())
 MARCAS_ES = set("el la los las de del que en por para con una un se su como mas es y lo al fue".split())
 MARCAS_EN = set("the of and to in is that for with how what why this you your are was were it from on".split())
 # Palabras con grafía portuguesa: ninguna existe en español.
@@ -55,6 +57,17 @@ def subs_fiables(v):
 def completar(bruto, detalles):
     """Sustituye las fichas repetidas por su versión más completa, sin perder la búsqueda de origen."""
     return [dict(detalles[v["id"]], input=v.get("input")) if v.get("id") in detalles else v for v in bruto]
+
+
+def busquedas_retiradas(bruto, nichos):
+    """Un tema en prueba puede salir de la lista después de escanearlo: sus vídeos siguen valiendo, porque el tema lo decide la clasificación."""
+    conocidas = {simplificar(n[i]).strip() for n in nichos for i in ("es", "en") if n.get(i)}
+    idiomas = defaultdict(list)
+    for v in bruto:
+        frase = simplificar(v.get("input")).strip()
+        if frase and frase not in conocidas:
+            idiomas[frase].append(str(v.get("idioma_audio") or "")[:2])
+    return [{"id": "retirada", "es" if x.count("es") > x.count("en") else "en": frase} for frase, x in idiomas.items()]
 
 
 def fecha_de(texto):
@@ -189,6 +202,12 @@ def nota_demanda(videos, formato):
     return max(0, min(100, 100 * math.log(m / bajo) / math.log(alto / bajo)))
 
 
+def mezclar_demanda(tema, con_ia, formato):
+    """Interés por el tema + resultado de los vídeos que tú podrías hacer. Sin pruebas suficientes, solo el primero."""
+    propia = nota_demanda(con_ia, formato) if formato == "largo" and len(con_ia) >= PRUEBAS_IA else None
+    return (tema if tema is None or propia is None else (1 - PESO_IA) * tema + PESO_IA * propia), propia
+
+
 def nota_oportunidad(videos, minimo=MINIMO):
     pequenos = [v for v in videos if v["subs"] and v["subs"] <= 100000]
     if len(pequenos) < minimo:
@@ -269,11 +288,13 @@ def puntuar(videos, nichos, pesos, historico):
                 demanda = 0.6 * d_es + 0.4 * d_en
             else:
                 demanda = d_es if d_es is not None else d_en
+            con_ia = [v for v in todos if reproducible(v)]
+            demanda_tema = demanda
+            demanda, demanda_ia = mezclar_demanda(demanda_tema, con_ia, formato)
             previas = [s["demanda"][n["id"]][formato] for s in historico
                        if s["demanda"].get(n["id"], {}).get(formato) is not None]
-            con_ia = [v for v in todos if reproducible(v)]
             notas = {"demanda": demanda, "oportunidad": nota_oportunidad(con_ia, 1) if formato == "largo" else nota_oportunidad(todos),
-                     "hueco": nota_hueco(es, en, formato), "tendencia": nota_tendencia(demanda, previas),
+                     "hueco": nota_hueco(es, en, formato), "tendencia": nota_tendencia(demanda_tema, previas),
                      "facilidad": (n["facilidad_ia"] - 1) * 25, "ingresos": (n["ingresos"] - 1) * 25}
             total = None
             if demanda is not None:
@@ -285,6 +306,9 @@ def puntuar(videos, nichos, pesos, historico):
                 "busquedas": {i: n[i] for i in ("es", "en") if n.get(i)},
                 "total": None if total is None else round(total),
                 "notas": {k: None if x is None else round(x, 1) for k, x in notas.items()},
+                "demanda_tema": None if demanda_tema is None else round(demanda_tema, 1),
+                "demanda_ia": None if demanda_ia is None else round(demanda_ia, 1),
+                "pruebas": formato != "largo" or len(con_ia) >= PRUEBAS_IA,
                 "demanda_es": None if d_es is None else round(d_es, 1),
                 "demanda_en": None if d_en is None else round(d_en, 1),
                 "mediana_dia": round(median(v["por_dia"] for v in todos)) if todos else None,
@@ -300,7 +324,7 @@ def puntuar(videos, nichos, pesos, historico):
 
 def candidatos(videos, nichos, probados, semana):
     """Expresiones que se repiten en los vídeos que destacan, en al menos 3 canales distintos."""
-    usados = " | ".join(simplificar(n[i]) for n in nichos for i in ("es", "en") if n.get(i))
+    usados = " | ".join(simplificar(n[i]) for n in nichos for i in ("es", "en", "otra_es", "otra_en") if n.get(i))
     raices_usadas = set(re.findall(r"[a-z0-9]{4,}", usados))
     canales, fuerza = defaultdict(set), defaultdict(float)
     for v in {v["id"]: v for v in videos if destaca(v)}.values():
@@ -312,7 +336,7 @@ def candidatos(videos, nichos, probados, semana):
             fuerza[f, v["idioma"]] += math.log10(v["por_dia"] + 1)
     salida = []
     for (frase, idioma), c in canales.items():
-        if len(c) < 3 or set(frase.split()) <= raices_usadas:
+        if len(c) < 3 or set(frase.split()) & raices_usadas:
             continue
         if semana - probados.get("exp-" + slug(frase), -999) < ENFRIAMIENTO:
             continue
@@ -362,9 +386,16 @@ def main():
     nichos = lista_nichos(config, estado)
     bruto = leer(sys.argv[1] if len(sys.argv) > 1 else ruta("datos", "bruto.json"), [])
     bruto = completar(bruto, leer(ruta("datos", "bruto_detalles.json"), {}))
-    videos, descartes = limpiar(bruto, nichos, ahora, config["dias_maximos_video"], config["visitas_minimas"])
+    videos, descartes = limpiar(bruto, nichos + busquedas_retiradas(bruto, nichos), ahora, config["dias_maximos_video"], config["visitas_minimas"])
     print("Vídeos útiles: %d de %d · Descartes: %s" % (len(videos), len(bruto), descartes))
 
+    if descartes.get("búsqueda desconocida", 0) > 0.01 * len(bruto):
+        raise SystemExit("Se están tirando vídeos escaneados porque su búsqueda ya no está en la lista de nichos.")
+    # Lo descartado que más éxito tiene en canales pequeños: puede ser un nicho que falta.
+    categorias = leer(ruta("datos", "categorias.json"), {})
+    fuera = {v["id"]: v for v in videos if categorias.get(v["id"]) == "fuera" and v["formato"] == "largo" and destaca(v) and v["subs"] <= 100000 and v["visitas"] >= 100000}
+    for v in sorted(fuera.values(), key=lambda v: -v["visitas"])[:10]:
+        print("  Fuera, pero con éxito:", v["visitas"], v["subs"], v["titulo"][:80], "|", v["canal"][:20])
     videos, clasificacion = recategorizar(videos, leer(ruta("datos", "categorias.json"), {}))
     print("Clasificación:", clasificacion)
     if clasificacion.get("sin clasificar", 0) > 0.05 * (len(videos) + 1):
@@ -389,7 +420,7 @@ def main():
 
     demanda = defaultdict(dict)
     for r in resultado:
-        demanda[r["id"]][r["formato"]] = r["notas"]["demanda"]
+        demanda[r["id"]][r["formato"]] = r["demanda_tema"]
     historico.append({"fecha": hoy, "demanda": demanda,
                       "total": {"%s/%s" % (r["id"], r["formato"]): r["total"] for r in resultado}})
     historico = historico[-104:]
@@ -400,7 +431,7 @@ def main():
         semana = estado.get("semana", 0) + 1
         probados = estado.get("probados", {})
         nuevo = rotar(exploracion_activa(config, estado), resultado,
-                      candidatos(videos, nichos, probados, semana), probados, semana)
+                      candidatos([v for v in videos if reproducible(v)], nichos, probados, semana), probados, semana)
         nuevo["fecha"] = hoy
         nuevo["previo"] = {k: x for k, x in estado.items() if k != "previo"}
         guardar(ruta("datos", "exploracion.json"), nuevo)

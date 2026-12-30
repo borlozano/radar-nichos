@@ -1,135 +1,168 @@
 {
-  "que-pasaria-si": {
-    "largo": [
-      "Tu vida si hubieras nacido en 1348, el año de la peste: en segunda persona, de la infancia a la vejez, señalando qué está documentado y qué es reconstrucción.",
-      "¿Qué pasaría si la Luna desapareciera esta noche? Primera hora, primer año y primer millón de años, separando lo demostrado de lo que es especulación.",
-      "¿Qué pasaría si Internet se apagara durante 30 días? Cuenta la crisis por capas: pagos, comida, hospitales y energía.",
-      "¿Y si el Imperio romano hubiera tenido máquina de vapor? Parte de la eolípila de Herón y explica qué faltaba para una revolución industrial."
-    ],
-    "short": [
-      "Un solo efecto llevado al límite: la Tierra pierde el oxígeno durante cinco segundos.",
-      "¿Podrías sobrevivir un día en otro planeta? Un planeta por vídeo, con el dato que te mataría primero."
-    ]
-  },
-  "biografias": {
-    "largo": [
-      "El día que lo perdió todo: cuenta una vida histórica a partir de su peor decisión y vuelve atrás para explicar cómo llegó ahí.",
-      "La persona detrás del genio: qué dicen las cartas de Ada Lovelace y qué se ha exagerado después.",
-      "Alejandro Magno sin leyenda: tres episodios famosos, qué fuente los cuenta y cuánto podemos fiarnos."
-    ],
-    "short": [
-      "Una frase famosa que esa persona nunca dijo, y de dónde salió en realidad.",
-      "Una biografía contada con tres objetos que le pertenecieron."
-    ]
-  },
-  "espacio": {
-    "largo": [
-      "Por qué las distancias del espacio nos dejan solos: del viaje a la Luna a la estrella más cercana, con una misma escala que se entienda.",
-      "Viaje de la Tierra al borde del universo observable: en cada parada, qué sabemos, cómo lo sabemos y qué falta por saber.",
-      "¿Qué quedará de las Voyager dentro de un millón de años? La historia de una nave que nos sobrevivirá.",
-      "Cinco titulares sobre el telescopio James Webb, revisados: qué decía la noticia y qué decía el estudio."
-    ],
-    "short": [
-      "El tamaño del Sol comparado con objetos de tu casa, a escala real.",
-      "Qué verías si cayeras hacia un agujero negro, en 40 segundos."
-    ]
-  },
-  "edad-media": {
-    "largo": [
-      "Tu vida si nacieras campesino en la Castilla del siglo XIII: las decisiones que tomarías y las que otros tomarían por ti.",
-      "24 horas en una aldea medieval en pleno invierno: un día completo, de la primera luz a la última brasa, con las fuentes en pantalla.",
-      "¿Qué pasaba al cerrar las puertas de la ciudad? La noche medieval en Castilla: guardias, tabernas, incendios y miedo.",
-      "Cuánto costaba vivir en la Edad Media: sueldo, pan, ropa e impuestos de una familia, explicado con cuentas sencillas."
-    ],
-    "short": [
-      "Mito o verdad: ¿se bañaban en la Edad Media? Una prueba histórica y una respuesta.",
-      "Qué comía un campesino en un día normal, plato a plato."
-    ]
-  },
-  "cuerpo-humano": {
-    "largo": [
-      "Una noche dentro de tu cuerpo: qué ocurre hora a hora mientras duermes, con los estudios enlazados.",
-      "El viaje de un virus desde que entra hasta que te curas, contado como una batalla en varios frentes.",
-      "Qué le pasa a tu cuerpo durante un maratón, kilómetro a kilómetro."
-    ],
-    "short": [
-      "Por qué se te arrugan los dedos en el agua: la explicación más común es incompleta.",
-      "Tres cosas que tu cuerpo ha hecho mientras veías este vídeo."
-    ]
-  },
-  "leyendas-terror": {
-    "largo": [
-      "El origen real de La Llorona: cómo cambia la leyenda según el país y la época.",
-      "Monstruos de invierno: tres leyendas europeas poco contadas en español y el miedo que explican.",
-      "Un pueblo, una leyenda y un archivo: compara el relato popular con lo que aparece en los documentos."
-    ],
-    "short": [
-      "Una leyenda de tu región en 45 segundos, con el lugar real en el mapa.",
-      "La versión original de un cuento infantil, mucho más oscura."
-    ]
-  },
-  "imperio-romano": {
-    "largo": [
-      "Un paseo por la Roma del siglo II: qué verías, olerías y pagarías desde que cruzas la puerta hasta que anochece.",
-      "Un día en la Roma de los pobres: vivir en una ínsula sin cocina, con ruido e incendios.",
-      "El centurión: quién mandaba de verdad en la legión, contado a través de un ascenso y un castigo.",
-      "Bizancio, la Roma que siguió mil años más: por qué nos la saltamos en el colegio."
-    ],
-    "short": [
-      "Qué hacían los romanos para divertirse, aparte de los gladiadores.",
-      "Un grafiti real de Pompeya y lo que revela de su autor."
-    ]
-  },
-  "psicologia": {
-    "largo": [
-      "Experimentos famosos que no eran lo que nos contaron: Stanford, la nube de golosina y qué dicen las revisiones posteriores.",
-      "Por qué recordamos cosas que no ocurrieron: reconstruye un recuerdo falso paso a paso.",
-      "¿Se puede leer a una persona por sus gestos? Pon a prueba cinco consejos virales con estudios."
-    ],
-    "short": [
-      "Un truco mental de los supermercados, enseñado en una estantería animada.",
-      "Haz esta prueba de atención antes de que acabe el vídeo."
-    ]
-  },
-  "oceano-profundo": {
-    "largo": [
-      "Descenso a 11.000 metros: qué vive, qué presión hay y cuánta luz queda en cada parada.",
-      "El sonido Bloop: del misterio viral a la explicación de los científicos.",
-      "Cómo se explora el fondo del mar: la historia de las misiones que llegaron a la fosa de las Marianas."
-    ],
-    "short": [
-      "La presión a cada profundidad, explicada con una lata.",
-      "Una criatura abisal, su nombre científico y su truco para sobrevivir."
-    ]
-  },
-  "misterios-sin-resolver": {
-    "largo": [
-      "Misterios que sí se resolvieron: tres enigmas famosos y la prueba que los cerró.",
-      "El manuscrito Voynich: ordena las teorías por la solidez de sus pruebas, no por lo llamativas que son.",
-      "El faro de las islas Flannan: qué dice el informe de la época y qué añadieron después los relatos."
-    ],
-    "short": [
-      "Un misterio, dos teorías y la prueba que falla en cada una.",
-      "El detalle inventado que todos repiten sobre un caso famoso."
-    ]
-  },
-  "antiguo-egipto": {
-    "largo": [
-      "Tu vida si trabajaras en las tumbas del Valle de los Reyes: casa, sueldo, comida y conflictos en el poblado de Deir el-Medina.",
-      "La primera huelga documentada: por qué los artesanos de Ramsés III dejaron de trabajar.",
-      "Tres mentiras del cine sobre el antiguo Egipto y las pruebas que las desmontan."
-    ],
-    "short": [
-      "Qué comía un obrero egipcio, plato a plato.",
-      "Un objeto egipcio que parece moderno y para qué servía de verdad."
-    ]
-  },
-  "exp-how-ancient-people-lived": {
-    "largo": [
-      "¿Qué hacían los humanos prehistóricos cuando caía la noche? Fuego, sueño, miedo e historias, y cómo lo saben los arqueólogos.",
-      "¿Existía la intimidad antes de las puertas? De las cuevas a las casas romanas.",
-      "Un invierno en la prehistoria: comida, ropa y enfermedades, distinguiendo pruebas de suposiciones."
-    ],
-    "short": []
-  }
+ "que-pasaria-si": {
+  "largo": [
+   "Tu vida si hubieras nacido en 1348, el año de la peste: en segunda persona, de la infancia a la vejez, señalando qué está documentado y qué es reconstrucción.",
+   "¿Qué pasaría si la Luna desapareciera esta noche? Primera hora, primer año y primer millón de años, separando lo demostrado de lo que es especulación.",
+   "¿Qué pasaría si Internet se apagara durante 30 días? Cuenta la crisis por capas: pagos, comida, hospitales y energía.",
+   "¿Y si el Imperio romano hubiera tenido máquina de vapor? Parte de la eolípila de Herón y explica qué faltaba para una revolución industrial."
+  ],
+  "short": [
+   "Un solo efecto llevado al límite: la Tierra pierde el oxígeno durante cinco segundos.",
+   "¿Podrías sobrevivir un día en otro planeta? Un planeta por vídeo, con el dato que te mataría primero."
+  ]
+ },
+ "biografias": {
+  "largo": [
+   "El día que lo perdió todo: cuenta una vida histórica a partir de su peor decisión y vuelve atrás para explicar cómo llegó ahí.",
+   "La persona detrás del genio: qué dicen las cartas de Ada Lovelace y qué se ha exagerado después.",
+   "Alejandro Magno sin leyenda: tres episodios famosos, qué fuente los cuenta y cuánto podemos fiarnos."
+  ],
+  "short": [
+   "Una frase famosa que esa persona nunca dijo, y de dónde salió en realidad.",
+   "Una biografía contada con tres objetos que le pertenecieron."
+  ]
+ },
+ "espacio": {
+  "largo": [
+   "Por qué las distancias del espacio nos dejan solos: del viaje a la Luna a la estrella más cercana, con una misma escala que se entienda.",
+   "Viaje de la Tierra al borde del universo observable: en cada parada, qué sabemos, cómo lo sabemos y qué falta por saber.",
+   "¿Qué quedará de las Voyager dentro de un millón de años? La historia de una nave que nos sobrevivirá.",
+   "Cinco titulares sobre el telescopio James Webb, revisados: qué decía la noticia y qué decía el estudio."
+  ],
+  "short": [
+   "El tamaño del Sol comparado con objetos de tu casa, a escala real.",
+   "Qué verías si cayeras hacia un agujero negro, en 40 segundos."
+  ]
+ },
+ "edad-media": {
+  "largo": [
+   "Tu vida si nacieras campesino en la Castilla del siglo XIII: las decisiones que tomarías y las que otros tomarían por ti.",
+   "24 horas en una aldea medieval en pleno invierno: un día completo, de la primera luz a la última brasa, con las fuentes en pantalla.",
+   "¿Qué pasaba al cerrar las puertas de la ciudad? La noche medieval en Castilla: guardias, tabernas, incendios y miedo.",
+   "Cuánto costaba vivir en la Edad Media: sueldo, pan, ropa e impuestos de una familia, explicado con cuentas sencillas."
+  ],
+  "short": [
+   "Mito o verdad: ¿se bañaban en la Edad Media? Una prueba histórica y una respuesta.",
+   "Qué comía un campesino en un día normal, plato a plato."
+  ]
+ },
+ "cuerpo-humano": {
+  "largo": [
+   "Una noche dentro de tu cuerpo: qué ocurre hora a hora mientras duermes, con los estudios enlazados.",
+   "El viaje de un virus desde que entra hasta que te curas, contado como una batalla en varios frentes.",
+   "Qué le pasa a tu cuerpo durante un maratón, kilómetro a kilómetro."
+  ],
+  "short": [
+   "Por qué se te arrugan los dedos en el agua: la explicación más común es incompleta.",
+   "Tres cosas que tu cuerpo ha hecho mientras veías este vídeo."
+  ]
+ },
+ "leyendas-terror": {
+  "largo": [
+   "¿Sobrevivirían las leyendas japonesas en un pueblo de España? Animación con humor negro, personajes propios y una regla para cada leyenda.",
+   "El origen real de La Llorona: cómo cambia la leyenda según el país y la época.",
+   "Monstruos de invierno: tres leyendas europeas poco contadas en español y el miedo que explican.",
+   "Un pueblo, una leyenda y un archivo: compara el relato popular con lo que aparece en los documentos."
+  ],
+  "short": [
+   "Una leyenda de tu región en 45 segundos, con el lugar real en el mapa.",
+   "La versión original de un cuento infantil, mucho más oscura."
+  ]
+ },
+ "imperio-romano": {
+  "largo": [
+   "Un paseo por la Roma del siglo II: qué verías, olerías y pagarías desde que cruzas la puerta hasta que anochece.",
+   "Un día en la Roma de los pobres: vivir en una ínsula sin cocina, con ruido e incendios.",
+   "El centurión: quién mandaba de verdad en la legión, contado a través de un ascenso y un castigo.",
+   "Bizancio, la Roma que siguió mil años más: por qué nos la saltamos en el colegio."
+  ],
+  "short": [
+   "Qué hacían los romanos para divertirse, aparte de los gladiadores.",
+   "Un grafiti real de Pompeya y lo que revela de su autor."
+  ]
+ },
+ "psicologia": {
+  "largo": [
+   "Experimentos famosos que no eran lo que nos contaron: Stanford, la nube de golosina y qué dicen las revisiones posteriores.",
+   "Por qué recordamos cosas que no ocurrieron: reconstruye un recuerdo falso paso a paso.",
+   "¿Se puede leer a una persona por sus gestos? Pon a prueba cinco consejos virales con estudios."
+  ],
+  "short": [
+   "Un truco mental de los supermercados, enseñado en una estantería animada.",
+   "Haz esta prueba de atención antes de que acabe el vídeo."
+  ]
+ },
+ "oceano-profundo": {
+  "largo": [
+   "Descenso a 11.000 metros: qué vive, qué presión hay y cuánta luz queda en cada parada.",
+   "El sonido Bloop: del misterio viral a la explicación de los científicos.",
+   "Cómo se explora el fondo del mar: la historia de las misiones que llegaron a la fosa de las Marianas."
+  ],
+  "short": [
+   "La presión a cada profundidad, explicada con una lata.",
+   "Una criatura abisal, su nombre científico y su truco para sobrevivir."
+  ]
+ },
+ "misterios-sin-resolver": {
+  "largo": [
+   "Misterios que sí se resolvieron: tres enigmas famosos y la prueba que los cerró.",
+   "El manuscrito Voynich: ordena las teorías por la solidez de sus pruebas, no por lo llamativas que son.",
+   "El faro de las islas Flannan: qué dice el informe de la época y qué añadieron después los relatos."
+  ],
+  "short": [
+   "Un misterio, dos teorías y la prueba que falla en cada una.",
+   "El detalle inventado que todos repiten sobre un caso famoso."
+  ]
+ },
+ "antiguo-egipto": {
+  "largo": [
+   "Tu vida si trabajaras en las tumbas del Valle de los Reyes: casa, sueldo, comida y conflictos en el poblado de Deir el-Medina.",
+   "La primera huelga documentada: por qué los artesanos de Ramsés III dejaron de trabajar.",
+   "Tres mentiras del cine sobre el antiguo Egipto y las pruebas que las desmontan."
+  ],
+  "short": [
+   "Qué comía un obrero egipcio, plato a plato.",
+   "Un objeto egipcio que parece moderno y para qué servía de verdad."
+  ]
+ },
+ "exp-how-ancient-people-lived": {
+  "largo": [
+   "¿Qué hacían los humanos prehistóricos cuando caía la noche? Fuego, sueño, miedo e historias, y cómo lo saben los arqueólogos.",
+   "¿Existía la intimidad antes de las puertas? De las cuevas a las casas romanas.",
+   "Un invierno en la prehistoria: comida, ropa y enfermedades, distinguiendo pruebas de suposiciones."
+  ],
+  "short": []
+ },
+ "historias-y-si": {
+  "largo": [
+   "¿Y si volvieras al primer día de instituto sabiendo todo lo que sabes hoy? Un personaje propio, tres decisiones y una consecuencia que no espera.",
+   "¿Y si tu abuela hubiera sido espía toda su vida? Empieza con una pista en la cocina y va subiendo la apuesta en cada escena.",
+   "¿Y si entrenaras en secreto durante un año? Un reto, un fracaso a mitad de camino y un final que cierre la historia."
+  ],
+  "short": []
+ },
+ "historias-biblicas": {
+  "largo": [
+   "Cómo acabó cada rey de Israel, uno por uno, con el pasaje que lo cuenta en pantalla.",
+   "El personaje que solo aparece en un capítulo: su historia completa, separando lo que dice el texto de la tradición posterior.",
+   "Un día en Nazaret en el siglo I: casa, trabajo, comida y sinagoga según la arqueología."
+  ],
+  "short": []
+ },
+ "prehistoria": {
+  "largo": [
+   "Un día en la vida de una familia de Atapuerca, de la primera luz al fuego de la noche, indicando qué se sabe y qué es reconstrucción.",
+   "La criatura más extraña de cada periodo: una por época, con el fósil que la demuestra.",
+   "¿Sobreviviría un T. rex en cada era del planeta? Aire, temperatura, presas y rivales, etapa por etapa."
+  ],
+  "short": []
+ },
+ "estoicismo": {
+  "largo": [
+   "Lo que Séneca le escribió a un amigo sobre perder el tiempo: una carta real contada como una historia ilustrada.",
+   "El peor día de Marco Aurelio: guerra, peste y una traición, y qué anotó en su diario.",
+   "Epicteto, de esclavo a maestro: su vida en cinco escenas y una idea útil de cada una."
+  ],
+  "short": []
+ }
 }
