@@ -18,7 +18,7 @@ MINIMO = 3               # con menos vídeos no se puntúa
 SEMANAS_TENDENCIA = 4    # histórico necesario para hablar de tendencia
 ENFRIAMIENTO = 8         # semanas sin repetir un tema descartado
 
-VACIAS = set("""a al algo ante asi aun como con cual cuando de del desde donde dos el ella ellos en era es esa ese
+VACIAS = set("""a al algo ante asi aun como con cual cuando de del desde donde dos el ella ellos en era es esa ese years ago year anos hace 
 esta este esto estos fue ha han hasta hay la las le lo los mas me mi muy nadie no nos o para pero por porque que quien
 se ser si sin sobre son su sus te tu tus un una uno y ya the a an and are as at be but by can did do does for from had
 has have he her his how i if in into is it its just my no not of on one or our out over she so than that their them

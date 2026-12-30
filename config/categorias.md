@@ -13,7 +13,7 @@ etiquetas, capítulos y categoría de YouTube, y da un veredicto por vídeo: un 
 - **biografias**: vida de una persona histórica o ya fallecida. Famosos actuales, youtubers y "evolución" de fotos: fuera.
 - **espacio**: astronomía y exploración espacial.
 - **que-pasaria-si**: hipótesis de ciencia, historia o sociedad. Las historias de ficción van a historias-y-si; anime y noticias políticas: fuera.
-- **historias-y-si**: ficción animada con un personaje en una situación imposible («¿y si volvieras a la primaria con la mente de…?»). Juegos, anime ajeno y vídeos con actores: fuera. Si el centro es una leyenda, va a leyendas-terror.
+- **historias-y-si**: ficción animada con un personaje en una situación imposible («¿y si volvieras a la primaria con la mente de…?»). Juegos, personajes de otras marcas (anime, Marvel, Harry Potter) y vídeos con actores: fuera. Si el centro es una leyenda, va a leyendas-terror.
 - **cuerpo-humano**: funcionamiento y curiosidades del cuerpo.
 - **animales**: fauna. El mar profundo y la vida marina en general van a oceano-profundo.
 - **oceano-profundo**: mar, criaturas marinas y profundidades.

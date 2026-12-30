@@ -6,8 +6,8 @@ Analiza vídeos recientes de YouTube, puntúa nichos y publica una web.
 
 ## Hacer un escaneo nuevo
 Se hace en el Mac con yt-dlp, dentro de una zona aislada, sin cuentas ni descargas de vídeo. Unos 300 vídeos tardan algo más de una hora.
-1. `python3 -m radar.recoger_local --maximo 300 --largos 10 --shorts 10`
-2. Pide a Claude que clasifique los vídeos nuevos siguiendo `config/categorias.md`.
+1. `python3 -m radar.recoger_local --maximo 300 --largos 10 --shorts 10`. Para escanear solo algunos nichos, añade `--continuar --solo historias-y-si`. Para que pare a una hora, pon delante `RADAR_HASTA=2026-12-30T05:28`.
+2. Pide a Claude que clasifique tema, estilo y aspecto de IA siguiendo `CLAUDE.md` y `config/categorias.md`.
 3. `python3 -m radar.puntuar`
 4. Guarda los cambios en GitHub y republica la web.
 

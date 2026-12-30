@@ -14,28 +14,25 @@
    "semanas": 1
   },
   {
-   "id": "exp-wrong-kid",
-   "termino": "wrong kid",
-   "idioma": "en",
-   "semanas": 0
+   "id": "exp-mitologia-griega-historia",
+   "termino": "mitologia griega historia",
+   "idioma": "es",
+   "semanas": 1
   },
   {
-   "id": "exp-million-years",
-   "termino": "million years",
+   "id": "exp-wrong-kid",
+   "termino": "wrong kid",
    "idioma": "en",
    "semanas": 0
   }
  ],
  "entran": [
-  "wrong kid",
-  "million years"
+  "wrong kid"
  ],
  "salen": [
-  "megaprojects engineering",
-  "mitologia griega historia"
+  "megaprojects engineering"
  ],
  "probados": {
-  "exp-mitologia-griega-historia": 1,
   "exp-megaprojects-engineering": 1
  },
  "fecha": "2026-12-30",
